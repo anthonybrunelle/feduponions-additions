@@ -17,6 +17,14 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;
 import com.pantzer101.fuoadditions.rgblamp.RgbLampBlockEntity;
+import com.pantzer101.fuoadditions.fileserver.FileServerBlock;
+import com.pantzer101.fuoadditions.fileserver.FileServerBlockEntity;
+import com.pantzer101.fuoadditions.fileserver.FileServerItem;
+import com.pantzer101.fuoadditions.fileserver.FileServerPeripheral;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.level.material.PushReaction;
 import com.pantzer101.fuoadditions.rgblamp.RgbLampPeripheral;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -119,6 +127,32 @@ public class FedUpOnionsAdditions {
     public static final DeferredHolder<LootPoolEntryType, LootPoolEntryType> RANDOM_ORE_ENTRY =
             LOOT_POOL_ENTRY_TYPES.register("random_ore", () -> new LootPoolEntryType(RandomOreEntry.CODEC));
 
+    public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
+
+    // File Server: one shared folder for every computer on a wired network, sized by its Hard Drives.
+    // These components let a broken server keep its files, drives and folder name.
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FILE_SERVER_ID =
+            DATA_COMPONENTS.registerComponentType("file_server_id", builder -> builder
+                    .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FILE_SERVER_DRIVES =
+            DATA_COMPONENTS.registerComponentType("file_server_drives", builder -> builder
+                    .persistent(Codec.intRange(0, FileServerBlockEntity.MAX_DRIVES)).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FILE_SERVER_NAME =
+            DATA_COMPONENTS.registerComponentType("file_server_name", builder -> builder
+                    .persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+
+    public static final DeferredBlock<FileServerBlock> FILE_SERVER = BLOCKS.registerBlock("file_server", FileServerBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .pushReaction(PushReaction.BLOCK)); // two blocks tall: pistons would split it
+    public static final DeferredItem<FileServerItem> FILE_SERVER_ITEM = ITEMS.registerItem("file_server",
+            props -> new FileServerItem(FILE_SERVER.get(), props), new Item.Properties()); // stacks to 64; used servers never merge since their IDs differ
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FileServerBlockEntity>> FILE_SERVER_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("file_server", () -> BlockEntityType.Builder.of(FileServerBlockEntity::new, FILE_SERVER.get()).build(null));
+    public static final DeferredItem<Item> HARD_DRIVE = ITEMS.registerSimpleItem("hard_drive", new Item.Properties().stacksTo(16));
+
     // Creates a creative tab with the id "fuoadditions:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.fuoadditions")) //The language key for the title of your CreativeModeTab
@@ -132,6 +166,8 @@ public class FedUpOnionsAdditions {
                 output.accept(DEEPSLATE_PRISMATIC_ORE_ITEM.get());
                 output.accept(NETHERRACK_PRISMATIC_ORE_ITEM.get());
                 output.accept(END_STONE_PRISMATIC_ORE_ITEM.get());
+                output.accept(FILE_SERVER_ITEM.get());
+                output.accept(HARD_DRIVE.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -146,6 +182,10 @@ public class FedUpOnionsAdditions {
         ATTACHMENT_TYPES.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
         LOOT_POOL_ENTRY_TYPES.register(modEventBus);
+        DATA_COMPONENTS.register(modEventBus);
+
+        // Lets CC: Tweaked computers use File Servers
+        modEventBus.addListener(FileServerPeripheral::registerCapability);
 
         // Lets CC: Tweaked computers see the RGB Lamp as a peripheral
         modEventBus.addListener(RgbLampPeripheral::registerCapability);

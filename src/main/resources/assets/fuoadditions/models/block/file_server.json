@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "fuoadditions:block/file_server_front",
+    "side": "fuoadditions:block/file_server_side",
+    "top": "fuoadditions:block/file_server_top"
+  }
+}

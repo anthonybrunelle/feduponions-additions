@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fuoadditions:file_server",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "fuoadditions:file_server_id",
+                "fuoadditions:file_server_drives",
+                "fuoadditions:file_server_name"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        { "condition": "minecraft:survives_explosion" },
+        { "condition": "minecraft:block_state_property", "block": "fuoadditions:file_server", "properties": { "half": "lower" } }
+      ]
+    }
+  ]
+}

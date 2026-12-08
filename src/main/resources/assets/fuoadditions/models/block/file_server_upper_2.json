@@ -1,0 +1,4 @@
+{
+  "parent": "fuoadditions:block/file_server_upper_base",
+  "textures": { "lights": "fuoadditions:block/file_server_lights_2" }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ITI",
+    "IDI",
+    "ITI"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "T": { "item": "fuoadditions:tidestone" },
+    "D": { "item": "computercraft:disk_drive" }
+  },
+  "result": {
+    "id": "fuoadditions:file_server",
+    "count": 1
+  }
+}
