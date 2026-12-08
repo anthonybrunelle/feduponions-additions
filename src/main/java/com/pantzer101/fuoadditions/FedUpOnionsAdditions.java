@@ -22,6 +22,11 @@ import com.pantzer101.fuoadditions.fileserver.FileServerBlockEntity;
 import com.pantzer101.fuoadditions.fileserver.FileServerItem;
 import com.pantzer101.fuoadditions.fileserver.FileServerPeripheral;
 import com.mojang.serialization.Codec;
+import com.pantzer101.fuoadditions.crate.StorageCrateBlock;
+import com.pantzer101.fuoadditions.crate.StorageCrateBlockEntity;
+import com.pantzer101.fuoadditions.crate.StorageCrateMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.level.material.PushReaction;
@@ -163,7 +168,20 @@ public class FedUpOnionsAdditions {
             props -> new FileServerItem(FILE_SERVER.get(), props), new Item.Properties()); // stacks to 64; used servers never merge since their IDs differ
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FileServerBlockEntity>> FILE_SERVER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("file_server", () -> BlockEntityType.Builder.of(FileServerBlockEntity::new, FILE_SERVER.get()).build(null));
-    public static final DeferredItem<Item> HARD_DRIVE = ITEMS.registerSimpleItem("hard_drive", new Item.Properties().stacksTo(16));
+    public static final DeferredItem<Item> HARD_DRIVE = ITEMS.registerSimpleItem("hard_drive");
+
+    // Storage Crate: double chest size, 1024 per slot (16 for unstackable items), spills its items when broken
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
+    public static final DeferredBlock<StorageCrateBlock> STORAGE_CRATE = BLOCKS.registerBlock("storage_crate", StorageCrateBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.5f, 6.0f)
+                    .sound(SoundType.METAL));
+    public static final DeferredItem<BlockItem> STORAGE_CRATE_ITEM = ITEMS.registerSimpleBlockItem("storage_crate", STORAGE_CRATE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageCrateBlockEntity>> STORAGE_CRATE_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("storage_crate", () -> BlockEntityType.Builder.of(StorageCrateBlockEntity::new, STORAGE_CRATE.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<StorageCrateMenu>> STORAGE_CRATE_MENU =
+            MENUS.register("storage_crate", () -> IMenuTypeExtension.create(StorageCrateMenu::new));
 
     // Creates a creative tab with the id "fuoadditions:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
@@ -183,6 +201,7 @@ public class FedUpOnionsAdditions {
                 output.accept(END_STONE_PRISMATIC_ORE_ITEM.get());
                 output.accept(FILE_SERVER_ITEM.get());
                 output.accept(HARD_DRIVE.get());
+                output.accept(STORAGE_CRATE_ITEM.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -198,6 +217,9 @@ public class FedUpOnionsAdditions {
         BLOCK_ENTITY_TYPES.register(modEventBus);
         LOOT_POOL_ENTRY_TYPES.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
+        MENUS.register(modEventBus);
+        modEventBus.addListener(StorageCrateBlockEntity::registerCapability);
+        NeoForge.EVENT_BUS.addListener(StorageCrateBlock::onBreak);
 
         // Lets CC: Tweaked computers use File Servers
         modEventBus.addListener(FileServerPeripheral::registerCapability);

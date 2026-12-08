@@ -1,6 +1,8 @@
 package com.pantzer101.fuoadditions;
 
+import com.pantzer101.fuoadditions.crate.StorageCrateScreen;
 import com.pantzer101.fuoadditions.homekey.HomeKeyClient;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import com.pantzer101.fuoadditions.rgblamp.RgbLampClient;
 
 import net.minecraft.client.Minecraft;
@@ -32,6 +34,11 @@ public class FedUpOnionsAdditionsClient {
         // RGB Lamp tinting
         container.getEventBus().addListener(RgbLampClient::registerBlockColors);
         container.getEventBus().addListener(RgbLampClient::registerItemColors);
+    }
+
+    @SubscribeEvent
+    static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(FedUpOnionsAdditions.STORAGE_CRATE_MENU.get(), StorageCrateScreen::new);
     }
 
     @SubscribeEvent
