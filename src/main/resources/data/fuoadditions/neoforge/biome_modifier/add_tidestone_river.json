@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_river",
+  "features": "fuoadditions:disk_tidestone_river",
+  "step": "underground_ores"
+}

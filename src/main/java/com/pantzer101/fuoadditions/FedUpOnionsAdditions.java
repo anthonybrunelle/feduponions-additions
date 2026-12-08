@@ -123,7 +123,7 @@ public class FedUpOnionsAdditions {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.fuoadditions")) //The language key for the title of your CreativeModeTab
             // No ordering set: NeoForge places it after all the vanilla tabs, on a later page
-            .icon(() -> HOME_KEY.get().getDefaultInstance())
+            .icon(() -> TIDESTONE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(TIDESTONE_ITEM.get());
                 output.accept(HOME_KEY.get());

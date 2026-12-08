@@ -6,11 +6,11 @@
     "AB"
   ],
   "key": {
-    "B": { "item": "minecraft:stone_bricks" },
-    "A": { "item": "minecraft:amethyst_shard" }
+    "B": { "item": "minecraft:stone" },
+    "A": { "item": "minecraft:clay" }
   },
   "result": {
     "id": "fuoadditions:tidestone",
-    "count": 2
+    "count": 1
   }
 }
