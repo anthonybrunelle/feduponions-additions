@@ -1,0 +1,6 @@
+{
+  "parent": "fuoadditions:block/prismatic_ore_base",
+  "textures": {
+    "base": "minecraft:block/deepslate"
+  }
+}

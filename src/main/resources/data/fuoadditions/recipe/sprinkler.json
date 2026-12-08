@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "TIT",
+    " I "
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "minecraft:bucket" },
+    "T": { "item": "fuoadditions:tidestone" }
+  },
+  "result": {
+    "id": "fuoadditions:sprinkler",
+    "count": 1
+  }
+}

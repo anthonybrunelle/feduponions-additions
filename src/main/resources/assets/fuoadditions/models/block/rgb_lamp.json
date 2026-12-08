@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "fuoadditions:block/rgb_lamp",
+    "lamp": "fuoadditions:block/rgb_lamp"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#lamp", "tintindex": 0, "cullface": "north" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#lamp", "tintindex": 0, "cullface": "south" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#lamp", "tintindex": 0, "cullface": "east" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#lamp", "tintindex": 0, "cullface": "west" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#lamp", "tintindex": 0, "cullface": "up" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#lamp", "tintindex": 0, "cullface": "down" }
+      }
+    }
+  ]
+}

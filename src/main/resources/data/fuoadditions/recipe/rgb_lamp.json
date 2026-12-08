@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TRT",
+    "GLB",
+    "TDT"
+  ],
+  "key": {
+    "T": { "item": "fuoadditions:tidestone" },
+    "R": { "item": "minecraft:red_dye" },
+    "G": { "item": "minecraft:green_dye" },
+    "B": { "item": "minecraft:blue_dye" },
+    "L": { "item": "minecraft:redstone_lamp" },
+    "D": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "id": "fuoadditions:rgb_lamp",
+    "count": 1
+  }
+}

@@ -1,0 +1,179 @@
+package com.pantzer101.fuoadditions;
+
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
+
+import com.pantzer101.fuoadditions.homekey.HomeKeyItem;
+import com.pantzer101.fuoadditions.homekey.HomeLocation;
+import com.pantzer101.fuoadditions.homekey.UseHomeKeyPayload;
+import com.pantzer101.fuoadditions.prismatic.PrismaticOreData;
+import com.pantzer101.fuoadditions.prismatic.RandomOreEntry;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import com.pantzer101.fuoadditions.sprinkler.SprinklerBlock;
+import com.pantzer101.fuoadditions.sprinkler.SprinklerBlockEntity;
+import com.pantzer101.fuoadditions.rgblamp.RgbLampBlock;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;
+import com.pantzer101.fuoadditions.rgblamp.RgbLampBlockEntity;
+import com.pantzer101.fuoadditions.rgblamp.RgbLampPeripheral;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+// The value here should match an entry in the META-INF/neoforge.mods.toml file
+@Mod(FedUpOnionsAdditions.MODID)
+public class FedUpOnionsAdditions {
+    // Define mod id in a common place for everything to reference
+    public static final String MODID = "fuoadditions";
+    // Directly reference a slf4j logger
+    public static final Logger LOGGER = LogUtils.getLogger();
+    // Create a Deferred Register to hold Blocks which will all be registered under the "fuoadditions" namespace
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
+    // Create a Deferred Register to hold Items which will all be registered under the "fuoadditions" namespace
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "fuoadditions" namespace
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MODID);
+
+    // Each player's single home. Saved with the player and kept on death.
+    // The default is never used: we only read it through getExistingData.
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<HomeLocation>> HOME =
+            ATTACHMENT_TYPES.register("home", () -> AttachmentType.<HomeLocation>builder(() -> {
+                throw new IllegalStateException("Home has no default; use HomeData.get");
+            }).serialize(HomeLocation.CODEC).copyOnDeath().build());
+
+    // Central crafting block used across the mod's recipes
+    public static final DeferredBlock<Block> TIDESTONE = BLOCKS.registerSimpleBlock("tidestone",BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .requiresCorrectToolForDrops()
+            .strength(1.5f, 6.0f)
+            .sound(SoundType.STONE));
+    public static final DeferredItem<BlockItem> TIDESTONE_ITEM = ITEMS.registerSimpleBlockItem("tidestone", TIDESTONE);
+
+    public static final DeferredItem<HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", HomeKeyItem::new, new Item.Properties().stacksTo(1));
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+
+    // RGB Lamp: color from dye or CC: Tweaked, brightness from redstone or CC: Tweaked
+    public static final DeferredBlock<RgbLampBlock> RGB_LAMP = BLOCKS.registerBlock("rgb_lamp", RgbLampBlock::new, BlockBehaviour.Properties.of()
+            .mapColor(MapColor.QUARTZ)
+            .strength(0.3f)
+            .sound(SoundType.GLASS)
+            .lightLevel(state -> state.getValue(RgbLampBlock.BRIGHTNESS)));
+    public static final DeferredItem<BlockItem> RGB_LAMP_ITEM = ITEMS.registerSimpleBlockItem("rgb_lamp", RGB_LAMP);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RgbLampBlockEntity>> RGB_LAMP_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("rgb_lamp", () -> BlockEntityType.Builder.of(RgbLampBlockEntity::new, RGB_LAMP.get()).build(null));
+
+    // Sprinkler: waters farmland and speeds up nearby crops, fed with water
+    public static final DeferredBlock<SprinklerBlock> SPRINKLER = BLOCKS.registerBlock("sprinkler", SprinklerBlock::new, BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_BLACK)
+            .strength(1.5f, 6.0f)
+            .sound(SoundType.METAL)
+            .noOcclusion());
+    public static final DeferredItem<BlockItem> SPRINKLER_ITEM = ITEMS.registerSimpleBlockItem("sprinkler", SPRINKLER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("sprinkler", () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, SPRINKLER.get()).build(null));
+
+    // Prismatic Ore: rare ore that drops what a random other ore (vanilla or modded) would drop
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_PRISMATIC_ORE = BLOCKS.registerBlock("deepslate_prismatic_ore",
+            props -> new DropExperienceBlock(UniformInt.of(3, 7), props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE));
+    public static final DeferredBlock<DropExperienceBlock> NETHERRACK_PRISMATIC_ORE = BLOCKS.registerBlock("netherrack_prismatic_ore",
+            props -> new DropExperienceBlock(UniformInt.of(3, 7), props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_GOLD_ORE).strength(3.0f, 3.0f));
+    public static final DeferredBlock<DropExperienceBlock> END_STONE_PRISMATIC_ORE = BLOCKS.registerBlock("end_stone_prismatic_ore",
+            props -> new DropExperienceBlock(UniformInt.of(3, 7), props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).requiresCorrectToolForDrops().strength(3.0f, 9.0f));
+    public static final DeferredItem<BlockItem> DEEPSLATE_PRISMATIC_ORE_ITEM = ITEMS.registerSimpleBlockItem("deepslate_prismatic_ore", DEEPSLATE_PRISMATIC_ORE);
+    public static final DeferredItem<BlockItem> NETHERRACK_PRISMATIC_ORE_ITEM = ITEMS.registerSimpleBlockItem("netherrack_prismatic_ore", NETHERRACK_PRISMATIC_ORE);
+    public static final DeferredItem<BlockItem> END_STONE_PRISMATIC_ORE_ITEM = ITEMS.registerSimpleBlockItem("end_stone_prismatic_ore", END_STONE_PRISMATIC_ORE);
+
+    public static final DeferredRegister<LootPoolEntryType> LOOT_POOL_ENTRY_TYPES = DeferredRegister.create(Registries.LOOT_POOL_ENTRY_TYPE, MODID);
+    public static final DeferredHolder<LootPoolEntryType, LootPoolEntryType> RANDOM_ORE_ENTRY =
+            LOOT_POOL_ENTRY_TYPES.register("random_ore", () -> new LootPoolEntryType(RandomOreEntry.CODEC));
+
+    // Creates a creative tab with the id "fuoadditions:example_tab" for the example item, that is placed after the combat tab
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.fuoadditions")) //The language key for the title of your CreativeModeTab
+            // No ordering set: NeoForge places it after all the vanilla tabs, on a later page
+            .icon(() -> HOME_KEY.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                output.accept(TIDESTONE_ITEM.get());
+                output.accept(HOME_KEY.get());
+                output.accept(RGB_LAMP_ITEM.get());
+                output.accept(SPRINKLER_ITEM.get());
+                output.accept(DEEPSLATE_PRISMATIC_ORE_ITEM.get());
+                output.accept(NETHERRACK_PRISMATIC_ORE_ITEM.get());
+                output.accept(END_STONE_PRISMATIC_ORE_ITEM.get());
+            }).build());
+
+    // The constructor for the mod class is the first code that is run when your mod is loaded.
+    // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
+    public FedUpOnionsAdditions(IEventBus modEventBus, ModContainer modContainer) {
+        // Register the Deferred Register to the mod event bus so blocks get registered
+        BLOCKS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so items get registered
+        ITEMS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so tabs get registered
+        CREATIVE_MODE_TABS.register(modEventBus);
+        ATTACHMENT_TYPES.register(modEventBus);
+        BLOCK_ENTITY_TYPES.register(modEventBus);
+        LOOT_POOL_ENTRY_TYPES.register(modEventBus);
+
+        // Lets CC: Tweaked computers see the RGB Lamp as a peripheral
+        modEventBus.addListener(RgbLampPeripheral::registerCapability);
+
+        // Lets buckets and pipes fill the Sprinkler
+        modEventBus.addListener(SprinklerBlockEntity::registerCapability);
+
+        // Network packet for the Home Key keybind
+        modEventBus.addListener(UseHomeKeyPayload::register);
+
+        // Register ourselves for server and other game events we are interested in.
+        // Note that this is necessary if and only if we want *this* class (FedUpOnionsAdditions) to respond directly to events.
+        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
+        NeoForge.EVENT_BUS.register(this);
+
+
+        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        // Rebuild Prismatic Ore odds and blocklist when the config changes
+        modEventBus.addListener((ModConfigEvent.Reloading event) -> PrismaticOreData.clear());
+    }
+
+
+    // You can use SubscribeEvent and let the Event Bus discover methods to call
+    @SubscribeEvent
+    public void onServerStarting(ServerStartingEvent event) {
+        // Do something when the server starts
+        LOGGER.info("HELLO from server starting");
+    }
+}

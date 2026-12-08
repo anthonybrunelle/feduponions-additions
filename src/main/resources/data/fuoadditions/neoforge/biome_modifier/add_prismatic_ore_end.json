@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": [
+    "fuoadditions:ore_prismatic_end_small",
+    "fuoadditions:ore_prismatic_end_medium",
+    "fuoadditions:ore_prismatic_end_large",
+    "fuoadditions:ore_prismatic_end_buried"
+  ],
+  "step": "underground_ores"
+}

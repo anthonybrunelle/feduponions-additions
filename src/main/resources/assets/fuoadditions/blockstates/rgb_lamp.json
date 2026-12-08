@@ -1,0 +1,5 @@
+{
+  "multipart": [
+    { "apply": { "model": "fuoadditions:block/rgb_lamp" } }
+  ]
+}

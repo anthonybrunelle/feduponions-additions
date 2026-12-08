@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BA",
+    "AB"
+  ],
+  "key": {
+    "B": { "item": "minecraft:stone_bricks" },
+    "A": { "item": "minecraft:amethyst_shard" }
+  },
+  "result": {
+    "id": "fuoadditions:tidestone",
+    "count": 2
+  }
+}

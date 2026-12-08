@@ -1,0 +1,6 @@
+{
+  "size": 1,
+  "order": 210,
+  "icon": "fuoadditions:slot/empty_home_key_slot",
+  "validators": ["curios:tag"]
+}
