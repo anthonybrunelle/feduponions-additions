@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [ "GG", "GG" ],
+  "key": { "G": { "item": "fuoadditions:sea_glass_shard" } },
+  "result": { "id": "fuoadditions:sea_glass", "count": 1 }
+}

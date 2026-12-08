@@ -1,0 +1,9 @@
+{
+  "asset_name": "fuoadditions_sea_glass",
+  "description": {
+    "color": "#84C8BA",
+    "translate": "trim_material.fuoadditions.sea_glass"
+  },
+  "ingredient": "fuoadditions:sea_glass_shard",
+  "item_model_index": 0.85
+}

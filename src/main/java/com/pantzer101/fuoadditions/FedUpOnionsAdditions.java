@@ -25,6 +25,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.block.TransparentBlock;
 import com.pantzer101.fuoadditions.rgblamp.RgbLampPeripheral;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -84,6 +85,12 @@ public class FedUpOnionsAdditions {
             .strength(1.5f, 6.0f)
             .sound(SoundType.STONE));
     public static final DeferredItem<BlockItem> TIDESTONE_ITEM = ITEMS.registerSimpleBlockItem("tidestone", TIDESTONE);
+
+    // Sea Glass: smelted from Tidestone; the mod's crafting material and armor trim material
+    public static final DeferredItem<Item> SEA_GLASS_SHARD = ITEMS.registerSimpleItem("sea_glass_shard");
+    public static final DeferredBlock<TransparentBlock> SEA_GLASS = BLOCKS.registerBlock("sea_glass",
+            TransparentBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_CYAN));
+    public static final DeferredItem<BlockItem> SEA_GLASS_ITEM = ITEMS.registerSimpleBlockItem("sea_glass", SEA_GLASS);
 
     public static final DeferredItem<HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", HomeKeyItem::new, new Item.Properties().stacksTo(1));
 
@@ -160,6 +167,8 @@ public class FedUpOnionsAdditions {
             .icon(() -> TIDESTONE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(TIDESTONE_ITEM.get());
+                output.accept(SEA_GLASS_SHARD.get());
+                output.accept(SEA_GLASS_ITEM.get());
                 output.accept(HOME_KEY.get());
                 output.accept(RGB_LAMP_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());

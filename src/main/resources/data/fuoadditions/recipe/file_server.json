@@ -8,7 +8,7 @@
   ],
   "key": {
     "I": { "item": "minecraft:iron_ingot" },
-    "T": { "item": "fuoadditions:tidestone" },
+    "T": { "item": "fuoadditions:sea_glass" },
     "D": { "item": "computercraft:disk_drive" }
   },
   "result": {

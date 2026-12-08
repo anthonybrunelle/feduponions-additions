@@ -1,6 +1,9 @@
 {
   "itemGroup.fuoadditions": "FedUpOnion's Additions",
   "block.fuoadditions.tidestone": "Tidestone",
+  "item.fuoadditions.sea_glass_shard": "Sea Glass Shard",
+  "block.fuoadditions.sea_glass": "Sea Glass",
+  "trim_material.fuoadditions.sea_glass": "Sea Glass Material",
   "block.fuoadditions.rgb_lamp": "RGB Lamp",
   "block.fuoadditions.sprinkler": "Sprinkler",
   "message.fuoadditions.sprinkler.water": "Water: %s / %s mB",

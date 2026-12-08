@@ -9,7 +9,7 @@
   "key": {
     "I": { "item": "minecraft:iron_ingot" },
     "B": { "item": "minecraft:bucket" },
-    "T": { "item": "fuoadditions:tidestone" }
+    "T": { "item": "fuoadditions:sea_glass_shard" }
   },
   "result": {
     "id": "fuoadditions:sprinkler",

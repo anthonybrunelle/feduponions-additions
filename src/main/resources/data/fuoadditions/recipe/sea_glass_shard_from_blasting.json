@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": { "item": "fuoadditions:tidestone" },
+  "result": { "id": "fuoadditions:sea_glass_shard" },
+  "experience": 0.7,
+  "cookingtime": 100
+}
