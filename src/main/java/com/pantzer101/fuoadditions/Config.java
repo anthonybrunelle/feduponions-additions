@@ -61,7 +61,13 @@ public class Config {
             .comment("Water used per spray, in millibuckets")
             .defineInRange("waterPerSpray", 10, 0, 1000);
 
-    static final ModConfigSpec SPEC = BUILDER.pop().build();
+    // Top level, after the sections
+    public static final ModConfigSpec.BooleanValue PREVENT_TRAMPLING = BUILDER
+            .pop()
+            .comment("Stop players and mobs from trampling farmland")
+            .define("preventTrampling", true);
+
+    static final ModConfigSpec SPEC = BUILDER.build();
 
     /** Accepts "namespace:path" or "#namespace:path". Whether the block or tag exists is checked later, when it's used. */
     private static boolean isBlockOrTagId(Object entry) {

@@ -43,6 +43,7 @@
   "fuoadditions.configuration.title": "FedUpOnion's Additions Configs",
   "fuoadditions.configuration.section.fuoadditions.common.toml": "FedUpOnion's Additions Configs",
   "fuoadditions.configuration.section.fuoadditions.common.toml.title": "FedUpOnion's Additions Configs",
+  "fuoadditions.configuration.preventTrampling": "Prevent Crop Trampling",
   "fuoadditions.configuration.homeKey": "Home Key",
   "fuoadditions.configuration.channelSeconds": "Channel Time (seconds)",
   "fuoadditions.configuration.cooldownSeconds": "Cooldown (seconds)",
