@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "fuoadditions:sea_glass"
+    }
+  },
+  "result": {
+    "id": "fuoadditions:sea_glass_pane",
+    "count": 16
+  }
+}

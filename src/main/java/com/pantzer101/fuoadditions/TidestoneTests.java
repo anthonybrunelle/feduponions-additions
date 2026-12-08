@@ -32,6 +32,17 @@ public class TidestoneTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void seaGlassPaneConnectsLikeGlass(GameTestHelper helper) {
+        BlockPos pane = new BlockPos(1, 1, 1);
+        helper.setBlock(pane, FedUpOnionsAdditions.SEA_GLASS_PANE.get());
+        helper.setBlock(pane.east(), Blocks.GLASS_PANE);
+        helper.assertBlockProperty(pane, net.minecraft.world.level.block.IronBarsBlock.EAST, true);
+        helper.assertTrue(helper.getLevel().getRecipeManager()
+                .byKey(ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "sea_glass_pane")).isPresent(), "Missing Sea Glass Pane recipe");
+        helper.succeed();
+    }
+
     /** Create's crushing wheels turn Tidestone into Sea Glass Shards (only when Create is installed). */
     @GameTest(template = "empty")
     public static void createCrushesTidestoneIntoShards(GameTestHelper helper) {

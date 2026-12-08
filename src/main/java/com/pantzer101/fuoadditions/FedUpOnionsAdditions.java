@@ -26,6 +26,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import com.pantzer101.fuoadditions.rgblamp.RgbLampPeripheral;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -91,6 +92,9 @@ public class FedUpOnionsAdditions {
     public static final DeferredBlock<TransparentBlock> SEA_GLASS = BLOCKS.registerBlock("sea_glass",
             TransparentBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_CYAN));
     public static final DeferredItem<BlockItem> SEA_GLASS_ITEM = ITEMS.registerSimpleBlockItem("sea_glass", SEA_GLASS);
+    public static final DeferredBlock<IronBarsBlock> SEA_GLASS_PANE = BLOCKS.registerBlock("sea_glass_pane",
+            IronBarsBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE).mapColor(MapColor.COLOR_CYAN));
+    public static final DeferredItem<BlockItem> SEA_GLASS_PANE_ITEM = ITEMS.registerSimpleBlockItem("sea_glass_pane", SEA_GLASS_PANE);
 
     public static final DeferredItem<HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", HomeKeyItem::new, new Item.Properties().stacksTo(1));
 
@@ -164,11 +168,12 @@ public class FedUpOnionsAdditions {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.fuoadditions")) //The language key for the title of your CreativeModeTab
             // No ordering set: NeoForge places it after all the vanilla tabs, on a later page
-            .icon(() -> TIDESTONE_ITEM.get().getDefaultInstance())
+            .icon(() -> SEA_GLASS_SHARD.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(TIDESTONE_ITEM.get());
                 output.accept(SEA_GLASS_SHARD.get());
                 output.accept(SEA_GLASS_ITEM.get());
+                output.accept(SEA_GLASS_PANE_ITEM.get());
                 output.accept(HOME_KEY.get());
                 output.accept(RGB_LAMP_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());
