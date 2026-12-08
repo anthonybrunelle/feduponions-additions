@@ -32,6 +32,23 @@ public class TidestoneTests {
         helper.succeed();
     }
 
+    /** Create's crushing wheels turn Tidestone into Sea Glass Shards (only when Create is installed). */
+    @GameTest(template = "empty")
+    public static void createCrushesTidestoneIntoShards(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("create")) {
+            helper.succeed(); // the recipe only exists with Create installed
+            return;
+        }
+        var recipe = helper.getLevel().getRecipeManager()
+                .byKey(ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "sea_glass_shard_from_crushing"));
+        helper.assertTrue(recipe.isPresent(), "Create didn't load the Tidestone crushing recipe");
+        helper.assertTrue("create:crushing".equals(net.minecraft.core.registries.BuiltInRegistries.RECIPE_TYPE
+                .getKey(recipe.get().value().getType()).toString()), "The recipe isn't a Create crushing recipe");
+        helper.assertTrue(recipe.get().value().getResultItem(helper.getLevel().registryAccess()).is(FedUpOnionsAdditions.SEA_GLASS_SHARD.get()),
+                "Crushing Tidestone doesn't give a Sea Glass Shard");
+        helper.succeed();
+    }
+
     /** Crafting shards into a block and back must give the same number of shards, or players can duplicate them. */
     @GameTest(template = "empty")
     public static void seaGlassBlockRoundTripIsFair(GameTestHelper helper) {
