@@ -1,0 +1,9 @@
+{
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "create" } ],
+  "type": "create:splashing",
+  "ingredients": [ { "item": "fuoadditions:crushed_raw_tidestar" } ],
+  "results": [
+    { "id": "fuoadditions:tidestar_nugget", "count": 9 },
+    { "id": "minecraft:amethyst_shard", "chance": 0.75 }
+  ]
+}

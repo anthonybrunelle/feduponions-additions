@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": { "item": "fuoadditions:raw_tidestar" },
+  "result": { "id": "fuoadditions:tidestar_ingot" },
+  "experience": 2,
+  "cookingtime": 200
+}

@@ -8,5 +8,5 @@
     { "item": "minecraft:amethyst_shard" }, { "item": "minecraft:amethyst_shard" },
     { "item": "minecraft:nether_star" }
   ],
-  "result": { "id": "fuoadditions:tidestar_ingot", "count": 1 }
+  "result": { "id": "fuoadditions:raw_tidestar", "count": 1 }
 }

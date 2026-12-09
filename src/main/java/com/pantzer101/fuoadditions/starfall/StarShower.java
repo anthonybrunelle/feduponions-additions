@@ -38,7 +38,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 public class StarShower extends Entity {
     public static final int STARS = 7;
     /** Radius of the circle the stars land in. */
-    public static final double SPREAD = 3.5;
+    public static final double SPREAD = 5.0;
     /** Ticks of charge-up before the first star. */
     public static final int CHARGE = 20;
     private static final int LAUNCH_EVERY = 4;
@@ -160,7 +160,7 @@ public class StarShower extends Entity {
         Vec3 c = position().add(0, 0.08, 0);
         double turn = tickCount * 0.05;
 
-        int ringPoints = Math.max(1, Math.round(18 * strength));
+        int ringPoints = Math.max(1, Math.round(26 * strength));
         for (int i = 0; i < ringPoints; i++) {
             double a = turn + (i + random.nextDouble()) * Mth.TWO_PI / ringPoints;
             spark(c.add(Math.cos(a) * SPREAD, 0, Math.sin(a) * SPREAD), -Math.sin(a) * 0.04, 0.005, Math.cos(a) * 0.04);

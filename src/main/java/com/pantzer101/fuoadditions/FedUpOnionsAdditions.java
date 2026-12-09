@@ -120,11 +120,14 @@ public class FedUpOnionsAdditions {
 
     // Metals: sea glass shards + iron → Raw Sea Metal → (smelt) Sea Metal Ingot → (+ nether star, amethyst) Tidestar Ingot
     public static final DeferredItem<Item> RAW_SEA_METAL = ITEMS.registerSimpleItem("raw_sea_metal");
+    public static final DeferredItem<Item> CRUSHED_RAW_SEA_METAL = ITEMS.registerSimpleItem("crushed_raw_sea_metal");
     public static final DeferredItem<Item> SEA_METAL_INGOT = ITEMS.registerSimpleItem("sea_metal_ingot");
     public static final DeferredItem<Item> SEA_METAL_NUGGET = ITEMS.registerSimpleItem("sea_metal_nugget");
     public static final DeferredBlock<Block> SEA_METAL_BLOCK = BLOCKS.registerSimpleBlock("sea_metal_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_CYAN));
     public static final DeferredItem<BlockItem> SEA_METAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("sea_metal_block", SEA_METAL_BLOCK);
+    public static final DeferredItem<Item> RAW_TIDESTAR = ITEMS.registerSimpleItem("raw_tidestar");
+    public static final DeferredItem<Item> CRUSHED_RAW_TIDESTAR = ITEMS.registerSimpleItem("crushed_raw_tidestar");
     public static final DeferredItem<Item> TIDESTAR_INGOT = ITEMS.registerSimpleItem("tidestar_ingot");
     public static final DeferredItem<Item> TIDESTAR_NUGGET = ITEMS.registerSimpleItem("tidestar_nugget");
     public static final DeferredBlock<Block> TIDESTAR_BLOCK = BLOCKS.registerSimpleBlock("tidestar_block",
@@ -266,16 +269,19 @@ public class FedUpOnionsAdditions {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.fuoadditions")) //The language key for the title of your CreativeModeTab
             // No ordering set: NeoForge places it after all the vanilla tabs, on a later page
-            .icon(() -> SEA_GLASS_SHARD.get().getDefaultInstance())
+            .icon(() -> TIDESTAR_INGOT.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(TIDESTONE_ITEM.get());
                 output.accept(SEA_GLASS_SHARD.get());
                 output.accept(SEA_GLASS_ITEM.get());
                 output.accept(SEA_GLASS_PANE_ITEM.get());
                 output.accept(RAW_SEA_METAL.get());
+                output.accept(CRUSHED_RAW_SEA_METAL.get());
                 output.accept(SEA_METAL_NUGGET.get());
                 output.accept(SEA_METAL_INGOT.get());
                 output.accept(SEA_METAL_BLOCK_ITEM.get());
+                output.accept(RAW_TIDESTAR.get());
+                output.accept(CRUSHED_RAW_TIDESTAR.get());
                 output.accept(TIDESTAR_NUGGET.get());
                 output.accept(TIDESTAR_INGOT.get());
                 output.accept(TIDESTAR_BLOCK_ITEM.get());

@@ -173,11 +173,8 @@ public class StarfallBowItem extends BowItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        // Kept short; the recharge shows above the hotbar while held
         tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.desc").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.shower").withStyle(ChatFormatting.GOLD));
-        int cooldown = cooldown(stack);
-        if (cooldown > 0) {
-            tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.recharging", (cooldown + 19) / 20).withStyle(ChatFormatting.AQUA));
-        }
     }
 }

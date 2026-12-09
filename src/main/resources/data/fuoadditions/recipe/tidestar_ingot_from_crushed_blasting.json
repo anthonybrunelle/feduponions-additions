@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": { "item": "fuoadditions:crushed_raw_tidestar" },
+  "result": { "id": "fuoadditions:tidestar_ingot" },
+  "experience": 0.1,
+  "cookingtime": 100
+}

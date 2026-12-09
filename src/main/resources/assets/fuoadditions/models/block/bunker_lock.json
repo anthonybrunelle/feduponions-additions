@@ -1,8 +1,9 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
     "front": "fuoadditions:block/bunker_lock_front",
     "side": "fuoadditions:block/bunker_wall",
-    "top": "fuoadditions:block/bunker_wall"
+    "top": "fuoadditions:block/bunker_wall_top",
+    "bottom": "fuoadditions:block/bunker_wall_top"
   }
 }
