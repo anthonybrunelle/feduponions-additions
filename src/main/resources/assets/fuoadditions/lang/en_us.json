@@ -23,6 +23,8 @@
   "message.fuoadditions.file_server.no_drives": "This server has no drives",
   "message.fuoadditions.file_server.too_full": "Can't remove a drive: delete %s KB of files first",
   "block.fuoadditions.storage_crate": "Storage Crate",
+  "block.fuoadditions.bunker_wall": "Bunker Wall",
+  "block.fuoadditions.bunker_lock": "Vault Lock",
   "message.fuoadditions.storage_crate.too_full": "Too full to break safely. Sneak while breaking to spill everything anyway.",
 
   "tooltip.fuoadditions.home_key.unbound": "Sneak and use to set your home where you stand",

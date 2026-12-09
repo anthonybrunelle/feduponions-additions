@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fuoadditions:block/bunker_lock" },
+    "facing=east": { "model": "fuoadditions:block/bunker_lock", "y": 90 },
+    "facing=south": { "model": "fuoadditions:block/bunker_lock", "y": 180 },
+    "facing=west": { "model": "fuoadditions:block/bunker_lock", "y": 270 }
+  }
+}

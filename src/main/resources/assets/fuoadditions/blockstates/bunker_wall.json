@@ -1,0 +1,1 @@
+{ "variants": { "sealed=false": { "model": "fuoadditions:block/bunker_wall" }, "sealed=true": { "model": "fuoadditions:block/bunker_wall" } } }

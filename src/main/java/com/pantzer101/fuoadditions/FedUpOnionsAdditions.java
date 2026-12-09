@@ -22,6 +22,13 @@ import com.pantzer101.fuoadditions.fileserver.FileServerBlockEntity;
 import com.pantzer101.fuoadditions.fileserver.FileServerItem;
 import com.pantzer101.fuoadditions.fileserver.FileServerPeripheral;
 import com.mojang.serialization.Codec;
+import com.pantzer101.fuoadditions.bunker.BunkerFeature;
+import com.pantzer101.fuoadditions.bunker.BunkerLockBlock;
+import com.pantzer101.fuoadditions.bunker.BunkerLockBlockEntity;
+import com.pantzer101.fuoadditions.bunker.BunkerLockPeripheral;
+import com.pantzer101.fuoadditions.bunker.BunkerProtection;
+import com.pantzer101.fuoadditions.bunker.BunkerWallBlock;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import com.pantzer101.fuoadditions.crate.StorageCrateBlock;
 import com.pantzer101.fuoadditions.crate.StorageCrateBlockEntity;
 import com.pantzer101.fuoadditions.crate.StorageCrateMenu;
@@ -183,6 +190,35 @@ public class FedUpOnionsAdditions {
     public static final DeferredHolder<MenuType<?>, MenuType<StorageCrateMenu>> STORAGE_CRATE_MENU =
             MENUS.register("storage_crate", () -> IMenuTypeExtension.create(StorageCrateMenu::new));
 
+    // Bunkers: sealed underground boxes opened by solving a puzzle on the CC computer outside
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
+    public static final DeferredBlock<BunkerWallBlock> BUNKER_WALL = BLOCKS.registerBlock("bunker_wall", BunkerWallBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(10.0f, 6.0f) // once unsealed; sealed walls are unbreakable (see BunkerWallBlock)
+                    .requiresCorrectToolForDrops()
+                    .pushReaction(PushReaction.BLOCK)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .isValidSpawn(Blocks::never));
+    public static final DeferredItem<BlockItem> BUNKER_WALL_ITEM = ITEMS.registerSimpleBlockItem("bunker_wall", BUNKER_WALL);
+    public static final DeferredBlock<BunkerLockBlock> BUNKER_LOCK = BLOCKS.registerBlock("bunker_lock", BunkerLockBlock::new,
+            bunkerProperties().lightLevel(state -> 5));
+    public static final DeferredItem<BlockItem> BUNKER_LOCK_ITEM = ITEMS.registerSimpleBlockItem("bunker_lock", BUNKER_LOCK);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BunkerLockBlockEntity>> BUNKER_LOCK_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("bunker_lock", () -> BlockEntityType.Builder.of(BunkerLockBlockEntity::new, BUNKER_LOCK.get()).build(null));
+    public static final DeferredHolder<Feature<?>, BunkerFeature> BUNKER_FEATURE = FEATURES.register("bunker", BunkerFeature::new);
+
+    /** Unbreakable like bedrock, can't be pushed, and mobs can't spawn on it. */
+    private static BlockBehaviour.Properties bunkerProperties() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_GRAY)
+                .strength(-1.0f, 3600000.0f)
+                .noLootTable()
+                .pushReaction(PushReaction.BLOCK)
+                .sound(SoundType.NETHERITE_BLOCK)
+                .isValidSpawn(Blocks::never);
+    }
+
     // Creates a creative tab with the id "fuoadditions:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.fuoadditions")) //The language key for the title of your CreativeModeTab
@@ -202,6 +238,8 @@ public class FedUpOnionsAdditions {
                 output.accept(FILE_SERVER_ITEM.get());
                 output.accept(HARD_DRIVE.get());
                 output.accept(STORAGE_CRATE_ITEM.get());
+                output.accept(BUNKER_WALL_ITEM.get());
+                output.accept(BUNKER_LOCK_ITEM.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -220,6 +258,9 @@ public class FedUpOnionsAdditions {
         MENUS.register(modEventBus);
         modEventBus.addListener(StorageCrateBlockEntity::registerCapability);
         NeoForge.EVENT_BUS.addListener(StorageCrateBlock::onBreak);
+        FEATURES.register(modEventBus);
+        modEventBus.addListener(BunkerLockPeripheral::registerCapability);
+        BunkerProtection.register();
 
         // Lets CC: Tweaked computers use File Servers
         modEventBus.addListener(FileServerPeripheral::registerCapability);
