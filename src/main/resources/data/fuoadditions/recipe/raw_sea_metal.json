@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "fuoadditions:sea_glass_shard" }, { "item": "fuoadditions:sea_glass_shard" },
+    { "item": "fuoadditions:sea_glass_shard" }, { "item": "fuoadditions:sea_glass_shard" },
+    { "item": "minecraft:iron_nugget" }, { "item": "minecraft:iron_nugget" },
+    { "item": "minecraft:iron_nugget" }, { "item": "minecraft:iron_nugget" }
+  ],
+  "result": { "id": "fuoadditions:raw_sea_metal", "count": 1 }
+}

@@ -2,13 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "GIG",
+    "III",
     "IBI",
-    "GIG"
+    "III"
   ],
   "key": {
-    "G": { "item": "fuoadditions:sea_glass" },
-    "I": { "item": "minecraft:iron_ingot" },
+    "I": { "item": "fuoadditions:sea_metal_ingot" },
     "B": { "item": "minecraft:barrel" }
   },
   "result": { "id": "fuoadditions:storage_crate", "count": 1 }

@@ -1,0 +1,183 @@
+package com.pantzer101.fuoadditions.starfall;
+
+import java.util.List;
+
+import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
+
+/**
+ * Starfall Bow: an endgame bow that fires arrows of starlight (no ammo needed).
+ * A full-power shot calls down a star shower where it lands, then needs 10 seconds to recharge.
+ *
+ * <p>Visuals: a ring of sparkles closes in around the player while drawing, sparkles stream into the
+ * arrow tip, and a burst plus a chime marks full charge. The recharge shows above the hotbar while it's held.
+ */
+public class StarfallBowItem extends BowItem {
+    /** Ticks between star showers (10 seconds). */
+    public static final int SHOWER_COOLDOWN = 200;
+    private static final float ARROW_SPEED = 4.0f;   // vanilla bow: 3.0
+    private static final double ARROW_DAMAGE = 3.0;  // vanilla arrow: 2.0
+
+    public StarfallBowItem(Properties properties) {
+        super(properties);
+    }
+
+    // ------------------------------------------------------------------ shooting
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        InteractionResultHolder<ItemStack> event = EventHooks.onArrowNock(stack, level, player, hand, true);
+        if (event != null) return event;
+        player.startUsingItem(hand); // no arrows needed
+        return InteractionResultHolder.consume(stack);
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity shooter, int timeLeft) {
+        if (!(shooter instanceof Player player)) return;
+        int charge = EventHooks.onArrowLoose(stack, level, player, getUseDuration(stack, shooter) - timeLeft, true);
+        if (charge < 0) return;
+        float power = getPowerForTime(charge);
+        if (power < 0.1f) return;
+
+        if (level instanceof ServerLevel server) {
+            boolean full = power >= 1.0f;
+            boolean shower = full && cooldown(stack) == 0;
+            StarArrow arrow = new StarArrow(level, player, stack, shower);
+            arrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, power * ARROW_SPEED, 0.5f);
+            arrow.setBaseDamage(ARROW_DAMAGE);
+            arrow.setCritArrow(full);
+            server.addFreshEntity(arrow);
+            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+            if (shower) stack.set(FedUpOnionsAdditions.STARFALL_COOLDOWN.get(), SHOWER_COOLDOWN);
+
+            // Burst of light at the bow
+            Vec3 muzzle = player.getEyePosition().add(player.getLookAngle().scale(1.0)).subtract(0, 0.1, 0);
+            server.sendParticles(FedUpOnionsAdditions.STAR_SPARKLE.get(), muzzle.x, muzzle.y, muzzle.z,
+                    full ? 16 : 6, 0.1, 0.1, 0.1, full ? 0.12 : 0.05);
+            server.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS,
+                    1.0f, 1.0f / (level.getRandom().nextFloat() * 0.4f + 1.2f) + power * 0.5f);
+            server.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS,
+                    0.8f, 1.2f + power * 0.6f);
+            if (shower) {
+                server.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0f, 0.7f);
+            }
+        }
+        player.awardStat(Stats.ITEM_USED.get(this));
+    }
+
+    // ------------------------------------------------------------------ drawing visuals
+
+    @Override
+    public void onUseTick(Level level, LivingEntity user, ItemStack stack, int remainingUseDuration) {
+        int used = getUseDuration(stack, user) - remainingUseDuration;
+        if (level.isClientSide) {
+            chargeParticles(level, user, used, cooldown(stack) == 0);
+        } else if (used == MAX_DRAW_DURATION) {
+            // Fully drawn
+            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.5f, 1.6f);
+            if (cooldown(stack) == 0) {
+                level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 1.8f);
+            }
+        }
+    }
+
+    /** A ring of sparkles that closes in as the bow draws, plus sparkles streaming into the arrow tip. */
+    private static void chargeParticles(Level level, LivingEntity user, int used, boolean showerReady) {
+        var sparkle = FedUpOnionsAdditions.STAR_SPARKLE.get();
+        var random = level.getRandom();
+        float power = getPowerForTime(used);
+
+        double radius = 1.7 - power * 0.9;
+        double spin = used * 0.3;
+        int points = showerReady ? 4 : 3;
+        for (int i = 0; i < points; i++) {
+            double angle = spin + i * Mth.TWO_PI / points;
+            double y = user.getY() + 0.2 + power * 1.0 + Math.sin(used * 0.25 + i) * 0.1;
+            level.addParticle(sparkle, user.getX() + Math.cos(angle) * radius, y, user.getZ() + Math.sin(angle) * radius, 0, 0.01, 0);
+        }
+
+        Vec3 tip = user.getEyePosition().add(user.getLookAngle().scale(0.9)).subtract(0, 0.15, 0);
+        if (used % 2 == 0) {
+            Vec3 from = tip.add((random.nextDouble() - 0.5) * 1.2, (random.nextDouble() - 0.5) * 1.2, (random.nextDouble() - 0.5) * 1.2);
+            Vec3 toward = tip.subtract(from).scale(0.18);
+            level.addParticle(sparkle, from.x, from.y, from.z, toward.x, toward.y, toward.z);
+        }
+        if (used == MAX_DRAW_DURATION) {
+            // Fully drawn: a ring bursts outward
+            for (int i = 0; i < 24; i++) {
+                double angle = i * Mth.TWO_PI / 24;
+                level.addParticle(sparkle, user.getX(), user.getY() + 1.0, user.getZ(), Math.cos(angle) * 0.3, 0.02, Math.sin(angle) * 0.3);
+            }
+        } else if (power >= 1.0f && used % 3 == 0) {
+            level.addParticle(sparkle, tip.x, tip.y, tip.z, 0, 0.02, 0);
+        }
+    }
+
+    // ------------------------------------------------------------------ star shower recharge
+
+    public static int cooldown(ItemStack stack) {
+        return stack.getOrDefault(FedUpOnionsAdditions.STARFALL_COOLDOWN.get(), 0);
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        int cooldown = cooldown(stack);
+        if (level.isClientSide || cooldown <= 0 || level.getGameTime() % 5 != 0) return;
+        cooldown = Math.max(0, cooldown - 5);
+        if (cooldown > 0) {
+            stack.set(FedUpOnionsAdditions.STARFALL_COOLDOWN.get(), cooldown); // shown by StarfallClient's HUD line
+            return;
+        }
+        stack.remove(FedUpOnionsAdditions.STARFALL_COOLDOWN.get());
+        if (entity instanceof Player player) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.2f);
+            player.displayClientMessage(Component.translatable("message.fuoadditions.starfall_ready").withStyle(ChatFormatting.GOLD), true);
+        }
+    }
+
+    /** The recharge counting down shouldn't make the bow bob in your hand every few ticks. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !ItemStack.isSameItem(oldStack, newStack);
+    }
+
+    /** "✦ Star Shower ■■■■■■□□□□ 4s", drawn above the hotbar while the bow is held and recharging. */
+    static Component rechargeMessage(int cooldown) {
+        int segments = 10;
+        int filled = Math.round(segments * (1.0f - (float) cooldown / SHOWER_COOLDOWN));
+        return Component.translatable("message.fuoadditions.starfall_recharging").withStyle(ChatFormatting.GOLD)
+                .append(Component.literal(" " + "■".repeat(filled)).withStyle(ChatFormatting.AQUA))
+                .append(Component.literal("■".repeat(segments - filled)).withStyle(ChatFormatting.DARK_GRAY))
+                .append(Component.literal(" " + (cooldown + 19) / 20 + "s").withStyle(ChatFormatting.GRAY));
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.desc").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.shower").withStyle(ChatFormatting.GOLD));
+        int cooldown = cooldown(stack);
+        if (cooldown > 0) {
+            tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.recharging", (cooldown + 19) / 20).withStyle(ChatFormatting.AQUA));
+        }
+    }
+}

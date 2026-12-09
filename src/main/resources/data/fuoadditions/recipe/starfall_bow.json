@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "B": { "item": "minecraft:bow" },
+    "I": { "item": "fuoadditions:tidestar_nugget" }
+  },
+  "result": { "id": "fuoadditions:starfall_bow", "count": 1 }
+}

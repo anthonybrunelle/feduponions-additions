@@ -2,14 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " B ",
-    "TIT",
-    " I "
+    " I ",
+    "III",
+    " B "
   ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "B": { "item": "minecraft:bucket" },
-    "T": { "item": "fuoadditions:sea_glass_shard" }
+    "I": { "item": "fuoadditions:sea_metal_ingot" },
+    "B": { "item": "minecraft:bucket" }
   },
   "result": {
     "id": "fuoadditions:sprinkler",

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ { "item": "fuoadditions:tidestar_ingot" } ],
+  "result": { "id": "fuoadditions:tidestar_nugget", "count": 9 }
+}

@@ -2,13 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    "ITI",
     "IDI",
-    "ITI"
+    "IDI",
+    "IDI"
   ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "T": { "item": "fuoadditions:sea_glass" },
+    "I": { "item": "fuoadditions:sea_metal_ingot" },
     "D": { "item": "computercraft:disk_drive" }
   },
   "result": {

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ { "item": "fuoadditions:sea_metal_block" } ],
+  "result": { "id": "fuoadditions:sea_metal_ingot", "count": 9 }
+}

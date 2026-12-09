@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "GH",
-    "GH",
+    "IN",
+    "IN",
     "P "
   ],
   "key": {
-    "H": { "item": "fuoadditions:sea_glass_shard" },
+    "N": { "item": "fuoadditions:sea_metal_nugget" },
     "P": { "item": "minecraft:ender_pearl" },
-    "G": { "item": "minecraft:gold_ingot" }
+    "I": { "item": "fuoadditions:sea_metal_ingot" }
   },
   "result": {
     "id": "fuoadditions:home_key",

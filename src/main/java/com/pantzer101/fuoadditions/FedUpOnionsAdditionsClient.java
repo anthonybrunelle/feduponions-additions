@@ -4,6 +4,7 @@ import com.pantzer101.fuoadditions.crate.StorageCrateScreen;
 import com.pantzer101.fuoadditions.homekey.HomeKeyClient;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import com.pantzer101.fuoadditions.rgblamp.RgbLampClient;
+import com.pantzer101.fuoadditions.starfall.StarfallClient;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.common.NeoForge;
@@ -34,6 +35,13 @@ public class FedUpOnionsAdditionsClient {
         // RGB Lamp tinting
         container.getEventBus().addListener(RgbLampClient::registerBlockColors);
         container.getEventBus().addListener(RgbLampClient::registerItemColors);
+
+        // Starfall Bow: arrow and star renderers, sparkle particle, draw animation, zoom while drawing
+        container.getEventBus().addListener(StarfallClient::registerRenderers);
+        container.getEventBus().addListener(StarfallClient::registerParticles);
+        container.getEventBus().addListener(StarfallClient::clientSetup);
+        container.getEventBus().addListener(StarfallClient::registerGuiLayers);
+        NeoForge.EVENT_BUS.addListener(StarfallClient::onComputeFov);
     }
 
     @SubscribeEvent

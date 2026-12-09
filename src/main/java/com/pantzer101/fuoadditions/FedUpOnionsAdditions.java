@@ -28,6 +28,15 @@ import com.pantzer101.fuoadditions.bunker.BunkerLockBlockEntity;
 import com.pantzer101.fuoadditions.bunker.BunkerLockPeripheral;
 import com.pantzer101.fuoadditions.bunker.BunkerProtection;
 import com.pantzer101.fuoadditions.bunker.BunkerWallBlock;
+import com.pantzer101.fuoadditions.starfall.FallingStar;
+import com.pantzer101.fuoadditions.starfall.StarArrow;
+import com.pantzer101.fuoadditions.starfall.StarShower;
+import com.pantzer101.fuoadditions.starfall.StarfallBowItem;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import com.pantzer101.fuoadditions.crate.StorageCrateBlock;
 import com.pantzer101.fuoadditions.crate.StorageCrateBlockEntity;
@@ -108,6 +117,19 @@ public class FedUpOnionsAdditions {
     public static final DeferredBlock<IronBarsBlock> SEA_GLASS_PANE = BLOCKS.registerBlock("sea_glass_pane",
             IronBarsBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE).mapColor(MapColor.COLOR_CYAN));
     public static final DeferredItem<BlockItem> SEA_GLASS_PANE_ITEM = ITEMS.registerSimpleBlockItem("sea_glass_pane", SEA_GLASS_PANE);
+
+    // Metals: sea glass shards + iron → Raw Sea Metal → (smelt) Sea Metal Ingot → (+ nether star, amethyst) Tidestar Ingot
+    public static final DeferredItem<Item> RAW_SEA_METAL = ITEMS.registerSimpleItem("raw_sea_metal");
+    public static final DeferredItem<Item> SEA_METAL_INGOT = ITEMS.registerSimpleItem("sea_metal_ingot");
+    public static final DeferredItem<Item> SEA_METAL_NUGGET = ITEMS.registerSimpleItem("sea_metal_nugget");
+    public static final DeferredBlock<Block> SEA_METAL_BLOCK = BLOCKS.registerSimpleBlock("sea_metal_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_CYAN));
+    public static final DeferredItem<BlockItem> SEA_METAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("sea_metal_block", SEA_METAL_BLOCK);
+    public static final DeferredItem<Item> TIDESTAR_INGOT = ITEMS.registerSimpleItem("tidestar_ingot");
+    public static final DeferredItem<Item> TIDESTAR_NUGGET = ITEMS.registerSimpleItem("tidestar_nugget");
+    public static final DeferredBlock<Block> TIDESTAR_BLOCK = BLOCKS.registerSimpleBlock("tidestar_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).mapColor(MapColor.COLOR_PURPLE));
+    public static final DeferredItem<BlockItem> TIDESTAR_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("tidestar_block", TIDESTAR_BLOCK);
 
     public static final DeferredItem<HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", HomeKeyItem::new, new Item.Properties().stacksTo(1));
 
@@ -208,6 +230,27 @@ public class FedUpOnionsAdditions {
             BLOCK_ENTITY_TYPES.register("bunker_lock", () -> BlockEntityType.Builder.of(BunkerLockBlockEntity::new, BUNKER_LOCK.get()).build(null));
     public static final DeferredHolder<Feature<?>, BunkerFeature> BUNKER_FEATURE = FEATURES.register("bunker", BunkerFeature::new);
 
+    // Starfall Bow: endgame bow, fires star arrows without ammo; full-power shots call down a star shower
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> STAR_SPARKLE =
+            PARTICLE_TYPES.register("star_sparkle", () -> new SimpleParticleType(false));
+    /** Ticks until the bow's next star shower. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STARFALL_COOLDOWN =
+            DATA_COMPONENTS.registerComponentType("starfall_cooldown", builder -> builder
+                    .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredItem<StarfallBowItem> STARFALL_BOW = ITEMS.registerItem("starfall_bow", StarfallBowItem::new,
+            new Item.Properties().durability(1500).rarity(Rarity.EPIC).fireResistant());
+    public static final DeferredHolder<EntityType<?>, EntityType<StarArrow>> STAR_ARROW = ENTITY_TYPES.register("star_arrow",
+            () -> EntityType.Builder.<StarArrow>of(StarArrow::new, MobCategory.MISC)
+                    .sized(0.5f, 0.5f).eyeHeight(0.13f).clientTrackingRange(4).updateInterval(20).build("star_arrow"));
+    public static final DeferredHolder<EntityType<?>, EntityType<FallingStar>> FALLING_STAR = ENTITY_TYPES.register("falling_star",
+            () -> EntityType.Builder.<FallingStar>of(FallingStar::new, MobCategory.MISC)
+                    .sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(2).build("falling_star"));
+    public static final DeferredHolder<EntityType<?>, EntityType<StarShower>> STAR_SHOWER = ENTITY_TYPES.register("star_shower",
+            () -> EntityType.Builder.<StarShower>of(StarShower::new, MobCategory.MISC)
+                    .sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(20).build("star_shower"));
+
     /** Unbreakable like bedrock, can't be pushed, and mobs can't spawn on it. */
     private static BlockBehaviour.Properties bunkerProperties() {
         return BlockBehaviour.Properties.of()
@@ -229,6 +272,13 @@ public class FedUpOnionsAdditions {
                 output.accept(SEA_GLASS_SHARD.get());
                 output.accept(SEA_GLASS_ITEM.get());
                 output.accept(SEA_GLASS_PANE_ITEM.get());
+                output.accept(RAW_SEA_METAL.get());
+                output.accept(SEA_METAL_NUGGET.get());
+                output.accept(SEA_METAL_INGOT.get());
+                output.accept(SEA_METAL_BLOCK_ITEM.get());
+                output.accept(TIDESTAR_NUGGET.get());
+                output.accept(TIDESTAR_INGOT.get());
+                output.accept(TIDESTAR_BLOCK_ITEM.get());
                 output.accept(HOME_KEY.get());
                 output.accept(RGB_LAMP_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());
@@ -240,6 +290,7 @@ public class FedUpOnionsAdditions {
                 output.accept(STORAGE_CRATE_ITEM.get());
                 output.accept(BUNKER_WALL_ITEM.get());
                 output.accept(BUNKER_LOCK_ITEM.get());
+                output.accept(STARFALL_BOW.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -261,6 +312,8 @@ public class FedUpOnionsAdditions {
         FEATURES.register(modEventBus);
         modEventBus.addListener(BunkerLockPeripheral::registerCapability);
         BunkerProtection.register();
+        ENTITY_TYPES.register(modEventBus);
+        PARTICLE_TYPES.register(modEventBus);
 
         // Lets CC: Tweaked computers use File Servers
         modEventBus.addListener(FileServerPeripheral::registerCapability);

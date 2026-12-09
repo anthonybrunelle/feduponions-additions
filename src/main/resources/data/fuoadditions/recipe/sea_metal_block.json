@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "###", "###", "###" ],
+  "key": { "#": { "item": "fuoadditions:sea_metal_ingot" } },
+  "result": { "id": "fuoadditions:sea_metal_block", "count": 1 }
+}
