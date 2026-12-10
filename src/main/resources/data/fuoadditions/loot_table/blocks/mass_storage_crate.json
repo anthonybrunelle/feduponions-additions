@@ -3,7 +3,7 @@
   "pools": [
     {
       "rolls": 1,
-      "entries": [ { "type": "minecraft:item", "name": "fuoadditions:storage_crate" } ],
+      "entries": [ { "type": "minecraft:item", "name": "fuoadditions:mass_storage_crate" } ],
       "conditions": [ { "condition": "minecraft:survives_explosion" } ]
     }
   ]

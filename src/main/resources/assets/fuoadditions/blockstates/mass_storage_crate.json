@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "fuoadditions:block/mass_storage_crate" }
+  }
+}

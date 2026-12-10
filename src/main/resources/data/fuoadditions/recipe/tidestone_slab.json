@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fuoadditions:tidestone"
+    }
+  },
+  "result": {
+    "id": "fuoadditions:tidestone_slab",
+    "count": 6
+  }
+}

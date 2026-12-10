@@ -45,6 +45,11 @@ public class TidestoneTests {
                 .getKey(recipe.get().value().getType()).toString()), "The recipe isn't a Create crushing recipe");
         helper.assertTrue(recipe.get().value().getResultItem(helper.getLevel().registryAccess()).is(FedUpOnionsAdditions.SEA_GLASS_SHARD.get()),
                 "Crushing Tidestone doesn't give a Sea Glass Shard");
+        var board = helper.getLevel().getRecipeManager()
+                .byKey(ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "crushed_raw_sea_metal_from_broken_circuit_board_crushing"));
+        helper.assertTrue(board.isPresent(), "Create didn't load the Broken Circuit Board crushing recipe");
+        helper.assertTrue(board.get().value().getResultItem(helper.getLevel().registryAccess()).is(FedUpOnionsAdditions.CRUSHED_RAW_SEA_METAL.get()),
+                "Crushing a Broken Circuit Board doesn't give Crushed Raw Sea Metal");
         helper.succeed();
     }
 
@@ -75,6 +80,30 @@ public class TidestoneTests {
             helper.assertTrue(recipe.get().value().assemble(input, level.registryAccess()).is(FedUpOnionsAdditions.SEA_GLASS_SHARD.get()),
                     type + " of Tidestone doesn't give Sea Glass");
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void polishedTidestone(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var tidestone = new ItemStack(FedUpOnionsAdditions.TIDESTONE_ITEM.get());
+        // 2x2 of Tidestone -> 4 Polished
+        var grid = net.minecraft.world.item.crafting.CraftingInput.of(2, 2, java.util.List.of(tidestone, tidestone, tidestone, tidestone));
+        var crafted = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level)
+                .map(r -> r.value().assemble(grid, level.registryAccess())).orElse(ItemStack.EMPTY);
+        helper.assertTrue(crafted.is(FedUpOnionsAdditions.POLISHED_TIDESTONE_ITEM.get()) && crafted.getCount() == 4,
+                "4 Tidestone should craft 4 Polished Tidestone, got " + crafted);
+        // Stonecutter: 1 -> 1
+        var single = new SingleRecipeInput(tidestone);
+        boolean cuts = level.getRecipeManager().getRecipesFor(RecipeType.STONECUTTING, single, level).stream()
+                .anyMatch(r -> r.value().assemble(single, level.registryAccess()).is(FedUpOnionsAdditions.POLISHED_TIDESTONE_ITEM.get()));
+        helper.assertTrue(cuts, "The stonecutter should make Polished Tidestone");
+        // Mined with a pickaxe, it drops itself
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, FedUpOnionsAdditions.POLISHED_TIDESTONE.get());
+        var drops = net.minecraft.world.level.block.Block.getDrops(helper.getBlockState(pos), level, helper.absolutePos(pos), null, null,
+                new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+        helper.assertTrue(drops.size() == 1 && drops.get(0).is(FedUpOnionsAdditions.POLISHED_TIDESTONE_ITEM.get()), "Should drop itself, got " + drops);
         helper.succeed();
     }
 

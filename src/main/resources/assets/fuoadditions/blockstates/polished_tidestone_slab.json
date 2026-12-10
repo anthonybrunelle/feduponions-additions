@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fuoadditions:block/polished_tidestone_slab"
+    },
+    "type=top": {
+      "model": "fuoadditions:block/polished_tidestone_slab_top"
+    },
+    "type=double": {
+      "model": "fuoadditions:block/polished_tidestone"
+    }
+  }
+}

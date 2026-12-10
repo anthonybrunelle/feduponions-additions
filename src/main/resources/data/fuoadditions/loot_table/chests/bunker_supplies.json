@@ -10,7 +10,7 @@
           "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 3 } } ] },
         { "type": "minecraft:item", "name": "computercraft:wireless_modem_normal", "weight": 4 },
         { "type": "minecraft:item", "name": "computercraft:pocket_computer_normal", "weight": 2 },
-        { "type": "minecraft:item", "name": "fuoadditions:storage_crate", "weight": 3 },
+        { "type": "minecraft:item", "name": "fuoadditions:mass_storage_crate", "weight": 3 },
         { "type": "minecraft:item", "name": "fuoadditions:home_key", "weight": 2 },
         { "type": "minecraft:item", "name": "fuoadditions:file_server", "weight": 1 }
       ]

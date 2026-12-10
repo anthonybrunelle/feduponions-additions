@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fuoadditions:tidestone"
+    }
+  },
+  "result": {
+    "id": "fuoadditions:tidestone_wall",
+    "count": 6
+  }
+}

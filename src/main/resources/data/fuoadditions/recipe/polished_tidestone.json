@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [ "TT", "TT" ],
+  "key": { "T": { "item": "fuoadditions:tidestone" } },
+  "result": { "id": "fuoadditions:polished_tidestone", "count": 4 }
+}

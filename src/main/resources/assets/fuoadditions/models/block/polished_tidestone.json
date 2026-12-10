@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "fuoadditions:block/storage_crate"
+    "all": "fuoadditions:block/polished_tidestone"
   }
 }

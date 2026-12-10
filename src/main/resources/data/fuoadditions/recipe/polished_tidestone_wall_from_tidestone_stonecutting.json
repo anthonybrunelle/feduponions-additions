@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fuoadditions:tidestone"
+  },
+  "result": {
+    "id": "fuoadditions:polished_tidestone_wall",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "fuoadditions:block/tidestone",
+    "top": "fuoadditions:block/tidestone",
+    "side": "fuoadditions:block/tidestone"
+  }
+}

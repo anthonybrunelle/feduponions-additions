@@ -1,12 +1,19 @@
 {
   "values": [
     "fuoadditions:tidestone",
+    "fuoadditions:polished_tidestone",
+    "fuoadditions:tidestone_stairs",
+    "fuoadditions:tidestone_slab",
+    "fuoadditions:tidestone_wall",
+    "fuoadditions:polished_tidestone_stairs",
+    "fuoadditions:polished_tidestone_slab",
+    "fuoadditions:polished_tidestone_wall",
     "fuoadditions:sprinkler",
     "fuoadditions:deepslate_prismatic_ore",
     "fuoadditions:netherrack_prismatic_ore",
     "fuoadditions:end_stone_prismatic_ore",
     "fuoadditions:file_server",
-    "fuoadditions:storage_crate",
+    "fuoadditions:mass_storage_crate",
     "fuoadditions:bunker_wall",
     "fuoadditions:sea_metal_block",
     "fuoadditions:tidestar_block"

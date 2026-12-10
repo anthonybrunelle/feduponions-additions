@@ -63,6 +63,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -112,6 +115,42 @@ public class FedUpOnionsAdditions {
             .strength(1.5f, 6.0f)
             .sound(SoundType.STONE));
     public static final DeferredItem<BlockItem> TIDESTONE_ITEM = ITEMS.registerSimpleBlockItem("tidestone", TIDESTONE);
+    /** Building block: Tidestone polished smooth, like polished diorite. */
+    public static final DeferredBlock<Block> POLISHED_TIDESTONE = BLOCKS.registerSimpleBlock("polished_tidestone", BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .requiresCorrectToolForDrops()
+            .strength(1.5f, 6.0f)
+            .sound(SoundType.STONE));
+    public static final DeferredItem<BlockItem> POLISHED_TIDESTONE_ITEM = ITEMS.registerSimpleBlockItem("polished_tidestone", POLISHED_TIDESTONE);
+
+    // Stairs, slabs and walls for both, with the same properties as their full block
+    public static final DeferredBlock<StairBlock> TIDESTONE_STAIRS = BLOCKS.register("tidestone_stairs",
+            () -> new StairBlock(TIDESTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(TIDESTONE.get())));
+    public static final DeferredBlock<SlabBlock> TIDESTONE_SLAB = BLOCKS.register("tidestone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(TIDESTONE.get())));
+    public static final DeferredBlock<WallBlock> TIDESTONE_WALL = BLOCKS.register("tidestone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(TIDESTONE.get()).forceSolidOn()));
+    public static final DeferredBlock<StairBlock> POLISHED_TIDESTONE_STAIRS = BLOCKS.register("polished_tidestone_stairs",
+            () -> new StairBlock(POLISHED_TIDESTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_TIDESTONE.get())));
+    public static final DeferredBlock<SlabBlock> POLISHED_TIDESTONE_SLAB = BLOCKS.register("polished_tidestone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_TIDESTONE.get())));
+    public static final DeferredBlock<WallBlock> POLISHED_TIDESTONE_WALL = BLOCKS.register("polished_tidestone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_TIDESTONE.get()).forceSolidOn()));
+    public static final DeferredItem<BlockItem> TIDESTONE_STAIRS_ITEM = ITEMS.registerSimpleBlockItem("tidestone_stairs", TIDESTONE_STAIRS);
+    public static final DeferredItem<BlockItem> TIDESTONE_SLAB_ITEM = ITEMS.registerSimpleBlockItem("tidestone_slab", TIDESTONE_SLAB);
+    public static final DeferredItem<BlockItem> TIDESTONE_WALL_ITEM = ITEMS.registerSimpleBlockItem("tidestone_wall", TIDESTONE_WALL);
+    public static final DeferredItem<BlockItem> POLISHED_TIDESTONE_STAIRS_ITEM = ITEMS.registerSimpleBlockItem("polished_tidestone_stairs", POLISHED_TIDESTONE_STAIRS);
+    public static final DeferredItem<BlockItem> POLISHED_TIDESTONE_SLAB_ITEM = ITEMS.registerSimpleBlockItem("polished_tidestone_slab", POLISHED_TIDESTONE_SLAB);
+    public static final DeferredItem<BlockItem> POLISHED_TIDESTONE_WALL_ITEM = ITEMS.registerSimpleBlockItem("polished_tidestone_wall", POLISHED_TIDESTONE_WALL);
+
+    /** Two matching slabs (any slab, vanilla or modded) craft back into their full block. */
+    public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>,
+            net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<com.pantzer101.fuoadditions.building.SlabToBlockRecipe>> SLAB_TO_BLOCK =
+            RECIPE_SERIALIZERS.register("slab_to_block", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(
+                    com.pantzer101.fuoadditions.building.SlabToBlockRecipe::new));
 
     // Sea Glass: smelted from Tidestone; the mod's crafting material
     public static final DeferredItem<Item> SEA_GLASS_SHARD = ITEMS.registerSimpleItem("sea_glass_shard");
@@ -208,16 +247,16 @@ public class FedUpOnionsAdditions {
 
     // Storage Crate: double chest size, 1024 per slot (16 for unstackable items), spills its items when broken
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
-    public static final DeferredBlock<StorageCrateBlock> STORAGE_CRATE = BLOCKS.registerBlock("storage_crate", StorageCrateBlock::new,
+    public static final DeferredBlock<StorageCrateBlock> STORAGE_CRATE = BLOCKS.registerBlock("mass_storage_crate", StorageCrateBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2.5f, 6.0f)
                     .sound(SoundType.METAL));
-    public static final DeferredItem<BlockItem> STORAGE_CRATE_ITEM = ITEMS.registerSimpleBlockItem("storage_crate", STORAGE_CRATE);
+    public static final DeferredItem<BlockItem> STORAGE_CRATE_ITEM = ITEMS.registerSimpleBlockItem("mass_storage_crate", STORAGE_CRATE);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageCrateBlockEntity>> STORAGE_CRATE_BLOCK_ENTITY =
-            BLOCK_ENTITY_TYPES.register("storage_crate", () -> BlockEntityType.Builder.of(StorageCrateBlockEntity::new, STORAGE_CRATE.get()).build(null));
+            BLOCK_ENTITY_TYPES.register("mass_storage_crate", () -> BlockEntityType.Builder.of(StorageCrateBlockEntity::new, STORAGE_CRATE.get()).build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<StorageCrateMenu>> STORAGE_CRATE_MENU =
-            MENUS.register("storage_crate", () -> IMenuTypeExtension.create(StorageCrateMenu::new));
+            MENUS.register("mass_storage_crate", () -> IMenuTypeExtension.create(StorageCrateMenu::new));
 
     // Bunkers: sealed underground boxes opened by solving a puzzle on the CC computer outside
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
@@ -301,6 +340,13 @@ public class FedUpOnionsAdditions {
             .icon(() -> TIDESTAR_INGOT.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(TIDESTONE_ITEM.get());
+                output.accept(TIDESTONE_STAIRS_ITEM.get());
+                output.accept(TIDESTONE_SLAB_ITEM.get());
+                output.accept(TIDESTONE_WALL_ITEM.get());
+                output.accept(POLISHED_TIDESTONE_ITEM.get());
+                output.accept(POLISHED_TIDESTONE_STAIRS_ITEM.get());
+                output.accept(POLISHED_TIDESTONE_SLAB_ITEM.get());
+                output.accept(POLISHED_TIDESTONE_WALL_ITEM.get());
                 output.accept(SEA_GLASS_SHARD.get());
                 output.accept(SEA_GLASS_ITEM.get());
                 output.accept(SEA_GLASS_PANE_ITEM.get());
@@ -370,6 +416,7 @@ public class FedUpOnionsAdditions {
         BunkerProtection.register();
         ENTITY_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
+        RECIPE_SERIALIZERS.register(modEventBus);
         modEventBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) -> {
             event.put(BUNKER_GUARD.get(), com.pantzer101.fuoadditions.bunker.BunkerGuard.createAttributes().build());
             event.put(CINDER_SENTRY.get(), com.pantzer101.fuoadditions.robot.CinderSentry.createAttributes().build());

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "fuoadditions:block/polished_tidestone",
+    "top": "fuoadditions:block/polished_tidestone",
+    "side": "fuoadditions:block/polished_tidestone"
+  }
+}

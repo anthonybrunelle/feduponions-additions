@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "fuoadditions:block/mass_storage_crate"
+  }
+}

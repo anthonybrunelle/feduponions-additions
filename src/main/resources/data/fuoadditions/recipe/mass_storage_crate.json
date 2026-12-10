@@ -3,12 +3,13 @@
   "category": "misc",
   "pattern": [
     "III",
-    "IBI",
+    "BCB",
     "III"
   ],
   "key": {
     "I": { "item": "fuoadditions:sea_metal_ingot" },
-    "B": { "item": "minecraft:barrel" }
+    "B": { "item": "minecraft:barrel" },
+    "C": { "item": "fuoadditions:circuit_board" }
   },
-  "result": { "id": "fuoadditions:storage_crate", "count": 1 }
+  "result": { "id": "fuoadditions:mass_storage_crate", "count": 1 }
 }
