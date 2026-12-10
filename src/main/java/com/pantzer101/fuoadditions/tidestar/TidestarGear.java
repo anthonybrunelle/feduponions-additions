@@ -70,10 +70,10 @@ public final class TidestarGear {
     public static final Tier TIER = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2600, 10.5f, 5.0f, 18,
             () -> Ingredient.of(FedUpOnionsAdditions.TIDESTAR_INGOT.get()));
 
-    public static final DeferredItem<ArmorItem> HELMET = armor("tidestar_helmet", ArmorItem.Type.HELMET);
-    public static final DeferredItem<ArmorItem> CHESTPLATE = armor("tidestar_chestplate", ArmorItem.Type.CHESTPLATE);
-    public static final DeferredItem<ArmorItem> LEGGINGS = armor("tidestar_leggings", ArmorItem.Type.LEGGINGS);
-    public static final DeferredItem<ArmorItem> BOOTS = armor("tidestar_boots", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<TidestarArmorItem> HELMET = armor("tidestar_helmet", ArmorItem.Type.HELMET);
+    public static final DeferredItem<TidestarArmorItem> CHESTPLATE = armor("tidestar_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<TidestarArmorItem> LEGGINGS = armor("tidestar_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<TidestarArmorItem> BOOTS = armor("tidestar_boots", ArmorItem.Type.BOOTS);
 
     // Same attack/speed modifiers as the netherite tools; the tier adds one more damage
     public static final DeferredItem<SwordItem> SWORD = ITEMS.register("tidestar_sword",
@@ -104,8 +104,8 @@ public final class TidestarGear {
         ARMOR_MATERIALS.register(modEventBus);
     }
 
-    private static DeferredItem<ArmorItem> armor(String name, ArmorItem.Type type) {
-        return ITEMS.register(name, () -> new ArmorItem(ARMOR_MATERIAL, type,
+    private static DeferredItem<TidestarArmorItem> armor(String name, ArmorItem.Type type) {
+        return ITEMS.register(name, () -> new TidestarArmorItem(ARMOR_MATERIAL, type,
                 new Item.Properties().durability(type.getDurability(ARMOR_DURABILITY)).fireResistant()));
     }
 

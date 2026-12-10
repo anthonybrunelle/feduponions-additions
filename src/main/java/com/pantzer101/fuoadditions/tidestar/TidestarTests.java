@@ -81,6 +81,22 @@ public class TidestarTests {
         return total[0];
     }
 
+    /** The worn armor cycles through its frames, and every frame texture exists (a missing one shows as a checkerboard). */
+    @GameTest(template = "empty")
+    public static void wornArmorAnimates(GameTestHelper helper) {
+        var frames = new java.util.HashSet<Integer>();
+        for (long t = 0; t < 3L * TidestarArmorItem.FRAMES; t++) frames.add(TidestarArmorItem.frame(t));
+        helper.assertTrue(frames.size() == TidestarArmorItem.FRAMES, "One loop should show every frame once");
+        helper.assertTrue(TidestarArmorItem.frame(3L * TidestarArmorItem.FRAMES) == 0, "The animation should loop");
+        for (int layer = 1; layer <= 2; layer++) {
+            for (int frame = 0; frame < TidestarArmorItem.FRAMES; frame++) {
+                String path = "/assets/" + FedUpOnionsAdditions.MODID + "/textures/models/armor/tidestar_layer_" + layer + "_" + frame + ".png";
+                helper.assertTrue(TidestarTests.class.getResource(path) != null, "Missing armor frame " + path);
+            }
+        }
+        helper.succeed();
+    }
+
     /** Bunkers can hand out the template, and it can be duplicated. */
     @GameTest(template = "empty")
     public static void templateCanBeFoundAndDuplicated(GameTestHelper helper) {
