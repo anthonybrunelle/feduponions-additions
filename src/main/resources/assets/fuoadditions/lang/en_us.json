@@ -1,5 +1,6 @@
 {
   "itemGroup.fuoadditions": "FedUpOnion's Additions",
+  "block.fuoadditions.feeding_trough": "Feeding Trough",
   "block.fuoadditions.tidestone": "Tidestone",
   "block.fuoadditions.polished_tidestone": "Polished Tidestone",
   "block.fuoadditions.tidestone_stairs": "Tidestone Stairs",
@@ -8,6 +9,11 @@
   "block.fuoadditions.polished_tidestone_stairs": "Polished Tidestone Stairs",
   "block.fuoadditions.polished_tidestone_slab": "Polished Tidestone Slab",
   "block.fuoadditions.polished_tidestone_wall": "Polished Tidestone Wall",
+  "block.fuoadditions.tidestone_bricks": "Tidestone Bricks",
+  "block.fuoadditions.cracked_tidestone_bricks": "Cracked Tidestone Bricks",
+  "block.fuoadditions.tidestone_brick_stairs": "Tidestone Brick Stairs",
+  "block.fuoadditions.tidestone_brick_slab": "Tidestone Brick Slab",
+  "block.fuoadditions.tidestone_brick_wall": "Tidestone Brick Wall",
   "item.fuoadditions.sea_glass_shard": "Sea Glass Shard",
   "block.fuoadditions.sea_glass": "Sea Glass",
   "block.fuoadditions.sea_glass_pane": "Sea Glass Pane",
@@ -135,7 +141,7 @@
   "key.fuoadditions.open_satchel": "Open Workstation Satchel",
   "station.fuoadditions.chipped": "Chipped Workbench",
   "advancements.fuoadditions.root.title": "FedUpOnion's Additions",
-  "advancements.fuoadditions.root.description": "Treasures from the deep, the stars and sealed bunkers",
+  "advancements.fuoadditions.root.description": "Harness the deep sea and the stars",
   "advancements.fuoadditions.raw_sea_metal.title": "Sea Change",
   "advancements.fuoadditions.raw_sea_metal.description": "Find some Raw Sea Metal",
   "advancements.fuoadditions.sea_metal_ingot.title": "Forged by the Tide",
@@ -158,10 +164,8 @@
   "advancements.fuoadditions.starfall.shower.description": "Call down a Star Shower",
   "advancements.fuoadditions.starfall.comet.title": "Extinction Event",
   "advancements.fuoadditions.starfall.comet.description": "Finish off a mob with a Star Shower's comet",
-  "advancements.fuoadditions.geodude.title": "Geo-Dude!",
+  "advancements.fuoadditions.geodude.title": "It's Geo, Dude!",
   "advancements.fuoadditions.geodude.description": "Find a giant Geodude in the mountains",
   "advancements.fuoadditions.circuits.repair.title": "Good as New",
-  "advancements.fuoadditions.circuits.repair.description": "Repair a Broken Circuit Board with copper and redstone",
-  "advancements.fuoadditions.circuits.scratch.title": "Built from Scratch",
-  "advancements.fuoadditions.circuits.scratch.description": "Craft a Circuit Board without salvage"
+  "advancements.fuoadditions.circuits.repair.description": "Repair a Broken Circuit Board with copper and redstone"
 }

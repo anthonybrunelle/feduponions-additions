@@ -92,4 +92,39 @@ public class BuildingTests {
         helper.assertTrue(count == 2, "A double slab should drop 2, got " + count);
         helper.succeed();
     }
+
+    /** Bunker Walls can be crafted (unsealed, so just a tough building block). Checked by id so the ingredients can change. */
+    @GameTest(template = "empty")
+    public static void bunkerWallRecipe(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var recipe = level.getRecipeManager().byKey(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "bunker_wall"));
+        helper.assertTrue(recipe.isPresent(), "No Bunker Wall recipe");
+        ItemStack result = recipe.get().value().getResultItem(level.registryAccess());
+        helper.assertTrue(result.is(FedUpOnionsAdditions.BUNKER_WALL_ITEM.get()), "The recipe should make Bunker Walls, got " + result);
+        helper.assertFalse(FedUpOnionsAdditions.BUNKER_WALL.get().defaultBlockState()
+                .getValue(com.pantzer101.fuoadditions.bunker.BunkerWallBlock.SEALED), "Placed Bunker Walls shouldn't be sealed");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void tidestoneBricks(GameTestHelper helper) {
+        var level = helper.getLevel();
+        Item polished = FedUpOnionsAdditions.POLISHED_TIDESTONE_ITEM.get(), bricks = FedUpOnionsAdditions.TIDESTONE_BRICKS_ITEM.get();
+        Item slab = FedUpOnionsAdditions.TIDESTONE_BRICK_SLAB_ITEM.get();
+        ItemStack made = craft(helper, polished, polished, null, polished, polished);
+        helper.assertTrue(made.is(bricks) && made.getCount() == 4, "4 Polished Tidestone -> 4 bricks, got " + made);
+        expect(helper, craft(helper, slab, slab), bricks, "Brick slabs side by side");
+        // Smelting cracks them
+        var smelt = new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(bricks));
+        var cracked = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, smelt, level)
+                .map(r -> r.value().assemble(smelt, level.registryAccess())).orElse(ItemStack.EMPTY);
+        expect(helper, cracked, FedUpOnionsAdditions.CRACKED_TIDESTONE_BRICKS_ITEM.get(), "Smelted bricks");
+        for (Block block : List.of(FedUpOnionsAdditions.TIDESTONE_BRICKS.get(), FedUpOnionsAdditions.CRACKED_TIDESTONE_BRICKS.get(),
+                FedUpOnionsAdditions.TIDESTONE_BRICK_STAIRS.get(),
+                FedUpOnionsAdditions.TIDESTONE_BRICK_SLAB.get(), FedUpOnionsAdditions.TIDESTONE_BRICK_WALL.get())) {
+            helper.assertTrue(block.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE), block + " should need a pickaxe");
+        }
+        helper.succeed();
+    }
 }

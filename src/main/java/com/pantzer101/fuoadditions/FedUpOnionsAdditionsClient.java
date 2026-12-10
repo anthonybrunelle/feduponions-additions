@@ -53,6 +53,9 @@ public class FedUpOnionsAdditionsClient {
         container.getEventBus().addListener(StarfallClient::registerRenderers);
         container.getEventBus().addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) ->
                 com.pantzer101.fuoadditions.robot.RobotRenderer.register(event));
+        container.getEventBus().addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(FedUpOnionsAdditions.FEEDING_TROUGH_BLOCK_ENTITY.get(),
+                        com.pantzer101.fuoadditions.trough.FeedingTroughRenderer::new));
         container.getEventBus().addListener(StarfallClient::registerParticles);
         container.getEventBus().addListener(StarfallClient::clientSetup);
         container.getEventBus().addListener(StarfallClient::registerGuiLayers);

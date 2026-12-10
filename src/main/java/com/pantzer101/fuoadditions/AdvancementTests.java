@@ -26,7 +26,7 @@ public class AdvancementTests {
         var advancements = helper.getLevel().getServer().getAdvancements();
         var ours = advancements.getAllAdvancements().stream()
                 .filter(a -> a.id().getNamespace().equals(FedUpOnionsAdditions.MODID)).toList();
-        helper.assertTrue(ours.size() == 15, "Expected 15 advancements, found " + ours.size());
+        helper.assertTrue(ours.size() == 14, "Expected 14 advancements, found " + ours.size());
         for (var holder : ours) {
             var root = advancements.tree().get(holder).root().holder().id();
             helper.assertTrue(root.getPath().equals("root"), holder.id() + " isn't in the mod's tab");

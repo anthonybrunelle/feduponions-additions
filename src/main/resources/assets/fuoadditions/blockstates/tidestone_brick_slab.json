@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fuoadditions:block/tidestone_brick_slab"
+    },
+    "type=top": {
+      "model": "fuoadditions:block/tidestone_brick_slab_top"
+    },
+    "type=double": {
+      "model": "fuoadditions:block/tidestone_bricks"
+    }
+  }
+}

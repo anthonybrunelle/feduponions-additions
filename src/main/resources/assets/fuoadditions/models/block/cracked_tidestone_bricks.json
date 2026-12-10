@@ -1,0 +1,1 @@
+{ "parent": "minecraft:block/cube_all", "textures": { "all": "fuoadditions:block/cracked_tidestone_bricks" } }

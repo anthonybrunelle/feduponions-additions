@@ -144,6 +144,23 @@ public class FedUpOnionsAdditions {
     public static final DeferredItem<BlockItem> POLISHED_TIDESTONE_SLAB_ITEM = ITEMS.registerSimpleBlockItem("polished_tidestone_slab", POLISHED_TIDESTONE_SLAB);
     public static final DeferredItem<BlockItem> POLISHED_TIDESTONE_WALL_ITEM = ITEMS.registerSimpleBlockItem("polished_tidestone_wall", POLISHED_TIDESTONE_WALL);
 
+    // Tidestone Bricks: from Polished Tidestone; cracked by smelting
+    public static final DeferredBlock<Block> TIDESTONE_BRICKS = BLOCKS.register("tidestone_bricks",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(TIDESTONE.get())));
+    public static final DeferredBlock<Block> CRACKED_TIDESTONE_BRICKS = BLOCKS.register("cracked_tidestone_bricks",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(TIDESTONE.get())));
+    public static final DeferredBlock<StairBlock> TIDESTONE_BRICK_STAIRS = BLOCKS.register("tidestone_brick_stairs",
+            () -> new StairBlock(TIDESTONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(TIDESTONE_BRICKS.get())));
+    public static final DeferredBlock<SlabBlock> TIDESTONE_BRICK_SLAB = BLOCKS.register("tidestone_brick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(TIDESTONE_BRICKS.get())));
+    public static final DeferredBlock<WallBlock> TIDESTONE_BRICK_WALL = BLOCKS.register("tidestone_brick_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(TIDESTONE_BRICKS.get()).forceSolidOn()));
+    public static final DeferredItem<BlockItem> TIDESTONE_BRICKS_ITEM = ITEMS.registerSimpleBlockItem("tidestone_bricks", TIDESTONE_BRICKS);
+    public static final DeferredItem<BlockItem> CRACKED_TIDESTONE_BRICKS_ITEM = ITEMS.registerSimpleBlockItem("cracked_tidestone_bricks", CRACKED_TIDESTONE_BRICKS);
+    public static final DeferredItem<BlockItem> TIDESTONE_BRICK_STAIRS_ITEM = ITEMS.registerSimpleBlockItem("tidestone_brick_stairs", TIDESTONE_BRICK_STAIRS);
+    public static final DeferredItem<BlockItem> TIDESTONE_BRICK_SLAB_ITEM = ITEMS.registerSimpleBlockItem("tidestone_brick_slab", TIDESTONE_BRICK_SLAB);
+    public static final DeferredItem<BlockItem> TIDESTONE_BRICK_WALL_ITEM = ITEMS.registerSimpleBlockItem("tidestone_brick_wall", TIDESTONE_BRICK_WALL);
+
     /** Two matching slabs (any slab, vanilla or modded) craft back into their full block. */
     public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
@@ -200,6 +217,19 @@ public class FedUpOnionsAdditions {
     public static final DeferredItem<BlockItem> SPRINKLER_ITEM = ITEMS.registerSimpleBlockItem("sprinkler", SPRINKLER);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("sprinkler", () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, SPRINKLER.get()).build(null));
+
+    // Feeding Trough: holds food and breeds animals around it
+    public static final DeferredBlock<com.pantzer101.fuoadditions.trough.FeedingTroughBlock> FEEDING_TROUGH = BLOCKS.registerBlock("feeding_trough",
+            com.pantzer101.fuoadditions.trough.FeedingTroughBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.0f, 3.0f)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
+                    .noOcclusion());
+    public static final DeferredItem<BlockItem> FEEDING_TROUGH_ITEM = ITEMS.registerSimpleBlockItem("feeding_trough", FEEDING_TROUGH);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.pantzer101.fuoadditions.trough.FeedingTroughBlockEntity>> FEEDING_TROUGH_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("feeding_trough", () -> BlockEntityType.Builder
+                    .of(com.pantzer101.fuoadditions.trough.FeedingTroughBlockEntity::new, FEEDING_TROUGH.get()).build(null));
 
     // Prismatic Ore: rare ore that drops what a random other ore (vanilla or modded) would drop
     public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_PRISMATIC_ORE = BLOCKS.registerBlock("deepslate_prismatic_ore",
@@ -347,6 +377,11 @@ public class FedUpOnionsAdditions {
                 output.accept(POLISHED_TIDESTONE_STAIRS_ITEM.get());
                 output.accept(POLISHED_TIDESTONE_SLAB_ITEM.get());
                 output.accept(POLISHED_TIDESTONE_WALL_ITEM.get());
+                output.accept(TIDESTONE_BRICKS_ITEM.get());
+                output.accept(TIDESTONE_BRICK_STAIRS_ITEM.get());
+                output.accept(TIDESTONE_BRICK_SLAB_ITEM.get());
+                output.accept(TIDESTONE_BRICK_WALL_ITEM.get());
+                output.accept(CRACKED_TIDESTONE_BRICKS_ITEM.get());
                 output.accept(SEA_GLASS_SHARD.get());
                 output.accept(SEA_GLASS_ITEM.get());
                 output.accept(SEA_GLASS_PANE_ITEM.get());
@@ -377,6 +412,7 @@ public class FedUpOnionsAdditions {
                 output.accept(WorkstationSatchel.SATCHEL.get());
                 output.accept(RGB_LAMP_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());
+                output.accept(FEEDING_TROUGH_ITEM.get());
                 output.accept(DEEPSLATE_PRISMATIC_ORE_ITEM.get());
                 output.accept(NETHERRACK_PRISMATIC_ORE_ITEM.get());
                 output.accept(END_STONE_PRISMATIC_ORE_ITEM.get());
@@ -438,6 +474,9 @@ public class FedUpOnionsAdditions {
 
         // Lets buckets and pipes fill the Sprinkler
         modEventBus.addListener(SprinklerBlockEntity::registerCapability);
+
+        // Lets hoppers fill the Feeding Trough
+        modEventBus.addListener(com.pantzer101.fuoadditions.trough.FeedingTroughBlockEntity::registerCapability);
 
         // Network packet for the Home Key keybind
         modEventBus.addListener(UseHomeKeyPayload::register);
