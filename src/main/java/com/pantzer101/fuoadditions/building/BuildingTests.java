@@ -107,6 +107,17 @@ public class BuildingTests {
         helper.succeed();
     }
 
+    /** Tidestone is in the common stone tag (like granite or diorite), not the cobblestone ones. */
+    @GameTest(template = "empty")
+    public static void tidestoneIsStone(GameTestHelper helper) {
+        Item t = FedUpOnionsAdditions.TIDESTONE_ITEM.get();
+        helper.assertTrue(new ItemStack(t).is(net.neoforged.neoforge.common.Tags.Items.STONES), "Tidestone should be in #c:stones");
+        helper.assertTrue(FedUpOnionsAdditions.TIDESTONE.get().defaultBlockState().is(net.neoforged.neoforge.common.Tags.Blocks.STONES),
+                "Tidestone (block) should be in #c:stones");
+        helper.assertTrue(craft(helper, t, t, t, t, null, t, t, t, t).isEmpty(), "Tidestone shouldn't make a furnace like cobblestone");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void tidestoneBricks(GameTestHelper helper) {
         var level = helper.getLevel();
