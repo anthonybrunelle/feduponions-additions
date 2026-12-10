@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:starfall/bow",
+  "display": {
+    "icon": { "id": "minecraft:nether_star" },
+    "title": { "translate": "advancements.fuoadditions.starfall.shower.title" },
+    "description": { "translate": "advancements.fuoadditions.starfall.shower.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

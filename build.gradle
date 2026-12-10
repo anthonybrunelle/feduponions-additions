@@ -168,6 +168,9 @@ dependencies {
     compileOnly "maven.modrinth:universal-sawmill:${sawmill_version}"
     localRuntime "maven.modrinth:universal-sawmill:${sawmill_version}"
     localRuntime "maven.modrinth:moonlight:${moonlight_version}"
+    // Farmer's Delight: optional; adds the Sea Metal and Tidestar knives
+    compileOnly "maven.modrinth:farmers-delight:${farmers_delight_version}"
+    localRuntime "maven.modrinth:farmers-delight:${farmers_delight_version}"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

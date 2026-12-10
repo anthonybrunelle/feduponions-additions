@@ -46,6 +46,8 @@ import com.pantzer101.fuoadditions.crate.StorageCrateMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.TransparentBlock;
@@ -130,11 +132,11 @@ public class FedUpOnionsAdditions {
     public static final DeferredItem<BlockItem> SEA_METAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("sea_metal_block", SEA_METAL_BLOCK);
     public static final DeferredItem<Item> RAW_TIDESTAR = ITEMS.registerSimpleItem("raw_tidestar");
     public static final DeferredItem<Item> CRUSHED_RAW_TIDESTAR = ITEMS.registerSimpleItem("crushed_raw_tidestar");
-    public static final DeferredItem<Item> TIDESTAR_INGOT = ITEMS.registerSimpleItem("tidestar_ingot");
-    public static final DeferredItem<Item> TIDESTAR_NUGGET = ITEMS.registerSimpleItem("tidestar_nugget");
+    public static final DeferredItem<Item> TIDESTAR_INGOT = ITEMS.registerSimpleItem("tidestar_ingot", new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> TIDESTAR_NUGGET = ITEMS.registerSimpleItem("tidestar_nugget", new Item.Properties().fireResistant());
     public static final DeferredBlock<Block> TIDESTAR_BLOCK = BLOCKS.registerSimpleBlock("tidestar_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).mapColor(MapColor.COLOR_PURPLE));
-    public static final DeferredItem<BlockItem> TIDESTAR_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("tidestar_block", TIDESTAR_BLOCK);
+    public static final DeferredItem<BlockItem> TIDESTAR_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("tidestar_block", TIDESTAR_BLOCK, new Item.Properties().fireResistant());
 
     public static final DeferredItem<HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", HomeKeyItem::new, new Item.Properties().stacksTo(1));
 
@@ -245,7 +247,8 @@ public class FedUpOnionsAdditions {
             DATA_COMPONENTS.registerComponentType("starfall_cooldown", builder -> builder
                     .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredItem<StarfallBowItem> STARFALL_BOW = ITEMS.registerItem("starfall_bow", StarfallBowItem::new,
-            new Item.Properties().durability(1500).rarity(Rarity.EPIC).fireResistant());
+            new Item.Properties().durability(1500).rarity(Rarity.EPIC).fireResistant()
+                    .component(DataComponents.UNBREAKABLE, new Unbreakable(true)));
     public static final DeferredHolder<EntityType<?>, EntityType<StarArrow>> STAR_ARROW = ENTITY_TYPES.register("star_arrow",
             () -> EntityType.Builder.<StarArrow>of(StarArrow::new, MobCategory.MISC)
                     .sized(0.5f, 0.5f).eyeHeight(0.13f).clientTrackingRange(4).updateInterval(20).build("star_arrow"));
@@ -297,6 +300,10 @@ public class FedUpOnionsAdditions {
                 output.accept(TidestarGear.AXE.get());
                 output.accept(TidestarGear.SHOVEL.get());
                 output.accept(TidestarGear.HOE.get());
+                if (com.pantzer101.fuoadditions.compat.FarmersDelightCompat.loaded()) {
+                    output.accept(com.pantzer101.fuoadditions.compat.FarmersDelightCompat.SEA_METAL_KNIFE.get());
+                    output.accept(com.pantzer101.fuoadditions.compat.FarmersDelightCompat.TIDESTAR_KNIFE.get());
+                }
                 output.accept(HOME_KEY.get());
                 output.accept(WorkstationSatchel.SATCHEL.get());
                 output.accept(RGB_LAMP_ITEM.get());
@@ -320,6 +327,7 @@ public class FedUpOnionsAdditions {
         // Register the Deferred Register to the mod event bus so items get registered
         TidestarGear.register(modEventBus); // also loads its items onto ITEMS, so it must come first
         WorkstationSatchel.register(modEventBus); // same
+        com.pantzer101.fuoadditions.compat.FarmersDelightCompat.register(); // same; knives only with Farmer's Delight
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
@@ -335,6 +343,7 @@ public class FedUpOnionsAdditions {
         BunkerProtection.register();
         ENTITY_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.tidestar.TidestarArmorItem::onChangeTarget);
 
         // Lets CC: Tweaked computers use File Servers
         modEventBus.addListener(FileServerPeripheral::registerCapability);
@@ -354,8 +363,8 @@ public class FedUpOnionsAdditions {
         NeoForge.EVENT_BUS.register(this);
 
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        // Gameplay settings, saved per world and sent to players as they join (the client config is registered client-side)
+        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
 
         // Rebuild Prismatic Ore odds and blocklist when the config changes
         modEventBus.addListener((ModConfigEvent.Reloading event) -> PrismaticOreData.clear());
@@ -372,6 +381,6 @@ public class FedUpOnionsAdditions {
     /** Farmland never turns back into dirt when walked or jumped on. */
     @SubscribeEvent
     public void onFarmlandTrample(BlockEvent.FarmlandTrampleEvent event) {
-        if (Config.PREVENT_TRAMPLING.get()) event.setCanceled(true);
+        if (ServerConfig.PREVENT_TRAMPLING.get()) event.setCanceled(true);
     }
 }

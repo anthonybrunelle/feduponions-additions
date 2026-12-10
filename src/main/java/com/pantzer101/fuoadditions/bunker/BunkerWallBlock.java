@@ -1,5 +1,7 @@
 package com.pantzer101.fuoadditions.bunker;
 
+import com.pantzer101.fuoadditions.ServerConfig;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -29,11 +31,16 @@ public class BunkerWallBlock extends Block {
 
     @Override
     protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        return state.getValue(SEALED) ? 0.0f : super.getDestroyProgress(state, player, level, pos);
+        return locked(state) ? 0.0f : super.getDestroyProgress(state, player, level, pos);
     }
 
     @Override
     public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
-        return state.getValue(SEALED) ? SEALED_RESISTANCE : super.getExplosionResistance(state, level, pos, explosion);
+        return locked(state) ? SEALED_RESISTANCE : super.getExplosionResistance(state, level, pos, explosion);
+    }
+
+    /** Sealed, and the server config keeps sealed walls unbreakable. */
+    private static boolean locked(BlockState state) {
+        return state.getValue(SEALED) && (!ServerConfig.loaded() ||ServerConfig.SEALED_WALLS_UNBREAKABLE.get());
     }
 }

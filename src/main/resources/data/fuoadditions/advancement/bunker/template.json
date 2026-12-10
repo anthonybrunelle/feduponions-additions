@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:bunker/open",
+  "display": {
+    "icon": { "id": "fuoadditions:tidestar_upgrade_smithing_template" },
+    "title": { "translate": "advancements.fuoadditions.bunker.template.title" },
+    "description": { "translate": "advancements.fuoadditions.bunker.template.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "fuoadditions:tidestar_upgrade_smithing_template" } ] } }
+  }
+}

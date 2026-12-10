@@ -44,6 +44,11 @@ public class BunkerLockPeripheral implements IPeripheral {
         computer.mount("bunker", new BunkerMount(lock.puzzle().files()));
         // CraftOS runs every program in /startup on boot, so the file browser opens by itself
         computer.mount("startup", new BunkerMount(Map.of("vault.lua", BunkerPuzzle.BROWSER)));
+        // Whoever hooked the computer up gets "Hacker Voice" (attach can run off the server thread)
+        if (lock.getLevel() instanceof net.minecraft.server.level.ServerLevel server) {
+            server.getServer().execute(() -> com.pantzer101.fuoadditions.ModAdvancements.awardNearby(server, lock.getBlockPos(), 8,
+                    com.pantzer101.fuoadditions.ModAdvancements.BUNKER_CONNECT));
+        }
     }
 
     @Override

@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:raw_tidestar",
+  "display": {
+    "icon": { "id": "fuoadditions:tidestar_ingot" },
+    "title": { "translate": "advancements.fuoadditions.tidestar_ingot.title" },
+    "description": { "translate": "advancements.fuoadditions.tidestar_ingot.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "fuoadditions:tidestar_ingot" } ] } }
+  }
+}

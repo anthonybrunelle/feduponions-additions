@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:root",
+  "display": {
+    "icon": { "id": "fuoadditions:bunker_lock" },
+    "title": { "translate": "advancements.fuoadditions.bunker.connect.title" },
+    "description": { "translate": "advancements.fuoadditions.bunker.connect.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

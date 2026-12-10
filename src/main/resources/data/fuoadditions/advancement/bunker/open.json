@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:bunker/connect",
+  "display": {
+    "icon": { "id": "fuoadditions:bunker_wall" },
+    "title": { "translate": "advancements.fuoadditions.bunker.open.title" },
+    "description": { "translate": "advancements.fuoadditions.bunker.open.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

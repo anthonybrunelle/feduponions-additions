@@ -1,0 +1,14 @@
+{
+  "display": {
+    "icon": { "id": "fuoadditions:tidestar_ingot" },
+    "title": { "translate": "advancements.fuoadditions.root.title" },
+    "description": { "translate": "advancements.fuoadditions.root.description" },
+    "background": "fuoadditions:textures/block/tidestone.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:tick" }
+  }
+}

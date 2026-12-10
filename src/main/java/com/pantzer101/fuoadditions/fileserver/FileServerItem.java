@@ -1,5 +1,7 @@
 package com.pantzer101.fuoadditions.fileserver;
 
+import com.pantzer101.fuoadditions.ServerConfig;
+
 import java.util.List;
 
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
@@ -31,7 +33,7 @@ public class FileServerItem extends BlockItem {
         int drives = stack.getOrDefault(FedUpOnionsAdditions.FILE_SERVER_DRIVES.get(), 0);
         tooltip.add(Component.translatable("tooltip.fuoadditions.file_server.folder", "/" + name).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.fuoadditions.file_server.drives", drives, FileServerBlockEntity.MAX_DRIVES,
-                FileServerBlock.megabytes(drives * FileServerBlockEntity.BYTES_PER_DRIVE)).withStyle(ChatFormatting.GRAY));
+                FileServerBlock.megabytes(drives * ServerConfig.bytesPerDrive())).withStyle(ChatFormatting.GRAY));
         Integer id = stack.get(FedUpOnionsAdditions.FILE_SERVER_ID.get());
         if (id != null) {
             tooltip.add(Component.translatable("tooltip.fuoadditions.file_server.id", id).withStyle(ChatFormatting.GRAY));

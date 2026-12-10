@@ -35,7 +35,7 @@ public class SatchelInstallRecipe extends CustomRecipe {
                 station = found;
             }
         }
-        if (satchel.isEmpty() || station == null || WorkstationSatchel.stations(satchel).contains(station)) {
+        if (satchel.isEmpty() || station == null || !station.usable() || WorkstationSatchel.hasPacked(satchel, station)) {
             return ItemStack.EMPTY;
         }
         return WorkstationSatchel.withStation(satchel, station);

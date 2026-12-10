@@ -47,9 +47,9 @@ public class StarfallTests {
     @GameTest(template = "empty")
     public static void rechargeDoesNotUseTheDurabilityBar(GameTestHelper helper) {
         ItemStack bow = new ItemStack(FedUpOnionsAdditions.STARFALL_BOW.get());
-        bow.set(FedUpOnionsAdditions.STARFALL_COOLDOWN.get(), StarfallBowItem.SHOWER_COOLDOWN / 2);
+        bow.set(FedUpOnionsAdditions.STARFALL_COOLDOWN.get(), com.pantzer101.fuoadditions.ServerConfig.showerCooldownTicks() / 2);
         helper.assertFalse(bow.isBarVisible(), "An undamaged bow shouldn't show a bar while recharging");
-        String message = StarfallBowItem.rechargeMessage(StarfallBowItem.SHOWER_COOLDOWN / 2).getString();
+        String message = StarfallBowItem.rechargeMessage(com.pantzer101.fuoadditions.ServerConfig.showerCooldownTicks() / 2).getString();
         helper.assertTrue(message.contains("■■■■■") && message.endsWith("5s"), "Half recharged should show half the squares: " + message);
         helper.succeed();
     }

@@ -3,6 +3,7 @@ package com.pantzer101.fuoadditions.starfall;
 import java.util.List;
 
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
+import com.pantzer101.fuoadditions.ServerConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -31,10 +32,8 @@ import net.neoforged.neoforge.event.EventHooks;
  * arrow tip, and a burst plus a chime marks full charge. The recharge shows above the hotbar while it's held.
  */
 public class StarfallBowItem extends BowItem {
-    /** Ticks between star showers (10 seconds). */
-    public static final int SHOWER_COOLDOWN = 200;
+    // Star Shower recharge time and arrow damage are in ServerConfig
     private static final float ARROW_SPEED = 4.0f;   // vanilla bow: 3.0
-    private static final double ARROW_DAMAGE = 3.0;  // vanilla arrow: 2.0
 
     public StarfallBowItem(Properties properties) {
         super(properties);
@@ -64,11 +63,11 @@ public class StarfallBowItem extends BowItem {
             boolean shower = full && cooldown(stack) == 0;
             StarArrow arrow = new StarArrow(level, player, stack, shower);
             arrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, power * ARROW_SPEED, 0.5f);
-            arrow.setBaseDamage(ARROW_DAMAGE);
+            arrow.setBaseDamage(ServerConfig.ARROW_DAMAGE.get());
             arrow.setCritArrow(full);
             server.addFreshEntity(arrow);
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
-            if (shower) stack.set(FedUpOnionsAdditions.STARFALL_COOLDOWN.get(), SHOWER_COOLDOWN);
+            if (shower) stack.set(FedUpOnionsAdditions.STARFALL_COOLDOWN.get(), ServerConfig.showerCooldownTicks());
 
             // Burst of light at the bow
             Vec3 muzzle = player.getEyePosition().add(player.getLookAngle().scale(1.0)).subtract(0, 0.1, 0);
@@ -171,7 +170,8 @@ public class StarfallBowItem extends BowItem {
     /** "✦ Star Shower ✦ ■■■■■■□□□□ 4s", drawn above the hotbar while the bow is held and recharging. */
     static Component rechargeMessage(int cooldown) {
         int segments = 10;
-        int filled = Math.round(segments * (1.0f - (float) cooldown / SHOWER_COOLDOWN));
+        int total = Math.max(cooldown, ServerConfig.showerCooldownTicks()); // the setting may have been lowered mid-recharge
+        int filled = Math.round(segments * (1.0f - (float) cooldown / total));
         return Component.translatable("message.fuoadditions.starfall_recharging").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(" " + "■".repeat(filled)).withStyle(ChatFormatting.AQUA))
                 .append(Component.literal("■".repeat(segments - filled)).withStyle(ChatFormatting.DARK_GRAY))

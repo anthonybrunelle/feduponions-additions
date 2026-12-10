@@ -168,13 +168,24 @@ public class BunkerTests {
         BunkerLockBlockEntity lock = build(helper, BunkerPuzzle.Kind.PASSWORD);
         BunkerLockPeripheral peripheral = lock.peripheral();
         String answer = lock.puzzle().answer();
+        var delay = com.pantzer101.fuoadditions.ServerConfig.WRONG_ANSWER_SECONDS;
+        int configured = delay.get();
+        delay.set(1); // the default 20 seconds is longer than a test may run
         try {
             peripheral.unlock(new ObjectArguments("definitely wrong"));
             helper.fail("A wrong password should be refused");
         } catch (LuaException expected) {
             // refused
+        } finally {
+            delay.set(configured);
         }
         helper.assertBlockPresent(FedUpOnionsAdditions.BUNKER_WALL.get(), new BlockPos(0, 1, 4));
+        try {
+            peripheral.unlock(new ObjectArguments(answer));
+            helper.fail("Right after a wrong answer the lock should refuse even the right one");
+        } catch (LuaException expected) {
+            // still resetting
+        }
 
         helper.runAfterDelay(25, () -> { // after the 1 second wrong-answer delay
             try {

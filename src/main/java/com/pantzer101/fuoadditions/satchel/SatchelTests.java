@@ -154,6 +154,28 @@ public class SatchelTests {
         helper.succeed();
     }
 
+    /** A station disabled in the server config can't be packed in or opened, but stays packed for when it's turned back on. */
+    @GameTest(template = "empty")
+    public static void disabledStationsAreHidden(GameTestHelper helper) {
+        var setting = com.pantzer101.fuoadditions.ServerConfig.DISABLED_STATIONS;
+        var before = List.copyOf(setting.get());
+        ServerPlayer player = player(helper);
+        ItemStack satchel = WorkstationSatchel.withStation(new ItemStack(WorkstationSatchel.SATCHEL.get()), Station.LOOM);
+        player.getInventory().add(satchel.copy()); // add() empties the stack it's given
+        try {
+            setting.set(List.of("loom", "grindstone"));
+            helper.assertFalse(SatchelMenus.canOpen(player, Station.LOOM), "A disabled station shouldn't open");
+            helper.assertFalse(WorkstationSatchel.stations(satchel).contains(Station.LOOM), "A disabled station shouldn't show on the wheel");
+            helper.assertTrue(craft(helper, satchel, new ItemStack(Items.GRINDSTONE)).isEmpty(), "A disabled station shouldn't pack in");
+            ItemStack withTable = craft(helper, satchel, new ItemStack(Items.CRAFTING_TABLE));
+            helper.assertTrue(WorkstationSatchel.hasPacked(withTable, Station.LOOM), "Adding a station shouldn't drop a disabled one");
+        } finally {
+            setting.set(before);
+        }
+        helper.assertTrue(SatchelMenus.canOpen(player, Station.LOOM), "Turned back on, the loom should open again");
+        helper.succeed();
+    }
+
     /** Items left in a station's slots go back to the player when it closes, for both anvils too. */
     @GameTest(template = "empty")
     public static void closingReturnsItems(GameTestHelper helper) {

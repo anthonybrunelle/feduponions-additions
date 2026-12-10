@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:starfall/shower",
+  "display": {
+    "icon": { "id": "minecraft:fire_charge" },
+    "title": { "translate": "advancements.fuoadditions.starfall.comet.title" },
+    "description": { "translate": "advancements.fuoadditions.starfall.comet.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

@@ -7,6 +7,7 @@ import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.SimpleTier;
@@ -106,11 +108,13 @@ public final class TidestarGear {
 
     private static DeferredItem<TidestarArmorItem> armor(String name, ArmorItem.Type type) {
         return ITEMS.register(name, () -> new TidestarArmorItem(ARMOR_MATERIAL, type,
-                new Item.Properties().durability(type.getDurability(ARMOR_DURABILITY)).fireResistant()));
+                new Item.Properties().durability(type.getDurability(ARMOR_DURABILITY)).fireResistant()
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(true))));
     }
 
+    /** Tidestar gear never wears out; the tooltip says "Unbreakable". */
     private static Item.Properties tool() {
-        return new Item.Properties().fireResistant();
+        return new Item.Properties().fireResistant().component(DataComponents.UNBREAKABLE, new Unbreakable(true));
     }
 
     private static Component description(String key, ChatFormatting style) {

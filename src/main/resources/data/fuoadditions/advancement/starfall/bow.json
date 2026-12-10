@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:root",
+  "display": {
+    "icon": { "id": "fuoadditions:starfall_bow" },
+    "title": { "translate": "advancements.fuoadditions.starfall.bow.title" },
+    "description": { "translate": "advancements.fuoadditions.starfall.bow.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "fuoadditions:starfall_bow" } ] } }
+  }
+}

@@ -5,6 +5,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
+import com.pantzer101.fuoadditions.ServerConfig;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,6 +21,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -32,10 +34,9 @@ import net.minecraft.world.phys.Vec3;
  * hurting mobs nearby (never its owner or the owner's pets). It doesn't break blocks.
  */
 public class FallingStar extends Entity {
-    public static final float DAMAGE = 6.0f;
+    // Damage is in ServerConfig (starDamage, cometDamage)
     public static final double BLAST_RADIUS = 3.25;
     /** The comet that ends every shower hits harder and wider. */
-    public static final float COMET_DAMAGE = 10.0f;
     public static final double COMET_BLAST_RADIUS = 4.5;
     private static final int MAX_LIFE = 100;
 
@@ -144,12 +145,14 @@ public class FallingStar extends Entity {
             server.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 2.0f, 0.6f);
         }
 
-        float damage = comet ? COMET_DAMAGE : DAMAGE;
+        float damage = (float) (comet ? ServerConfig.COMET_DAMAGE.get() : ServerConfig.STAR_DAMAGE.get()).doubleValue();
         Entity owner = owner();
         DamageSource source = server.damageSources().source(DamageTypes.FIREWORKS, this, owner);
         AABB area = new AABB(at, at).inflate(radius);
         for (LivingEntity target : server.getEntitiesOfClass(LivingEntity.class, area, this::canHurt)) {
-            if (target.distanceToSqr(at) <= radius * radius) target.hurt(source, damage);
+            if (target.distanceToSqr(at) <= radius * radius && target.hurt(source, damage) && comet && target.isDeadOrDying()) {
+                com.pantzer101.fuoadditions.ModAdvancements.award(owner, com.pantzer101.fuoadditions.ModAdvancements.COMET_KILL);
+            }
         }
     }
 
@@ -177,6 +180,7 @@ public class FallingStar extends Entity {
         Entity owner = owner();
         if (owner == null) return true;
         if (target == owner || target.isAlliedTo(owner)) return false;
+        if (target instanceof Player && !ServerConfig.SHOWER_HURTS_PLAYERS.get()) return false;
         return !(target instanceof OwnableEntity pet && owner.equals(pet.getOwner()));
     }
 

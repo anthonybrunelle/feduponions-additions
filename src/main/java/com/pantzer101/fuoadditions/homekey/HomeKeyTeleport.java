@@ -1,6 +1,6 @@
 package com.pantzer101.fuoadditions.homekey;
 
-import com.pantzer101.fuoadditions.Config;
+import com.pantzer101.fuoadditions.ServerConfig;
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
 import net.minecraft.ChatFormatting;
@@ -26,7 +26,7 @@ public final class HomeKeyTeleport {
             player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.cooldown").withStyle(ChatFormatting.RED), true);
             return false;
         }
-        if (!Config.HOME_KEY_CROSS_DIMENSION.getAsBoolean() && !home.pos().dimension().equals(player.level().dimension())) {
+        if (!ServerConfig.HOME_KEY_CROSS_DIMENSION.getAsBoolean() && !home.pos().dimension().equals(player.level().dimension())) {
             player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.wrong_dimension").withStyle(ChatFormatting.RED), true);
             return false;
         }
@@ -56,7 +56,7 @@ public final class HomeKeyTeleport {
         player.resetFallDistance();
         target.playSound(null, pos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
 
-        int cooldownTicks = Config.HOME_KEY_COOLDOWN_SECONDS.getAsInt() * 20;
+        int cooldownTicks = ServerConfig.HOME_KEY_COOLDOWN_SECONDS.getAsInt() * 20;
         if (cooldownTicks > 0) {
             player.getCooldowns().addCooldown(FedUpOnionsAdditions.HOME_KEY.get(), cooldownTicks);
         }
@@ -68,6 +68,6 @@ public final class HomeKeyTeleport {
     }
 
     public static int channelTicks() {
-        return Config.HOME_KEY_CHANNEL_SECONDS.getAsInt() * 20;
+        return ServerConfig.HOME_KEY_CHANNEL_SECONDS.getAsInt() * 20;
     }
 }

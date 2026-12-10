@@ -53,22 +53,31 @@ public final class WorkstationSatchel {
         modEventBus.addListener(OpenStationPayload::register);
     }
 
-    /** The stations packed in this satchel, in wheel order. */
+    /** The stations packed in this satchel that can be used right now. */
     public static Set<Station> stations(ItemStack stack) {
         Set<Station> stations = EnumSet.noneOf(Station.class);
-        List<String> ids = stack.getOrDefault(STATIONS.get(), List.<String>of());
-        for (String id : ids) {
-            Station.byId(id).filter(Station::available).ifPresent(stations::add); // skip stations whose mod was removed
+        for (String id : packedIds(stack)) {
+            Station.byId(id).filter(Station::usable).ifPresent(stations::add);
         }
         return stations;
     }
 
-    /** A copy of the satchel with one more station. */
+    /** True if the station is packed in, even if it can't be used right now. */
+    public static boolean hasPacked(ItemStack stack, Station station) {
+        return packedIds(stack).contains(station.id());
+    }
+
+    private static List<String> packedIds(ItemStack stack) {
+        return stack.getOrDefault(STATIONS.get(), List.<String>of());
+    }
+
+    /**
+     * A copy of the satchel with one more station. Stations that are disabled or whose mod was removed stay packed
+     * in, so they come back if they're turned on again.
+     */
     public static ItemStack withStation(ItemStack stack, Station station) {
-        Set<Station> stations = stations(stack);
-        stations.add(station);
-        List<String> ids = new ArrayList<>();
-        for (Station s : stations) ids.add(s.id());
+        List<String> ids = new ArrayList<>(packedIds(stack));
+        if (!ids.contains(station.id())) ids.add(station.id());
         ItemStack copy = stack.copyWithCount(1);
         copy.set(STATIONS.get(), List.copyOf(ids));
         return copy;

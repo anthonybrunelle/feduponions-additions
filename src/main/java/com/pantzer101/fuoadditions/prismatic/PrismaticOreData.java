@@ -12,7 +12,7 @@ import java.util.TreeMap;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
-import com.pantzer101.fuoadditions.Config;
+import com.pantzer101.fuoadditions.ServerConfig;
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
 import net.minecraft.core.Holder;
@@ -111,7 +111,7 @@ public final class PrismaticOreData {
 
         // 3. Fallback for ores we couldn't measure, then apply the exponent
         double fallback = raw.values().stream().filter(w -> w > 0).mapToDouble(Double::doubleValue).min().orElse(1.0);
-        double exponent = Config.PRISMATIC_WEIGHT_EXPONENT.getAsDouble();
+        double exponent = ServerConfig.PRISMATIC_WEIGHT_EXPONENT.getAsDouble();
         Map<String, Double> weights = new LinkedHashMap<>();
         for (String material : oresByMaterial.keySet()) {
             double w = raw.getOrDefault(material, 0.0);
@@ -125,7 +125,7 @@ public final class PrismaticOreData {
 
     /** Splits the config blocklist into block IDs and #tags, warning about entries that don't exist. */
     private static void readBlocklist(Set<Block> blocks, List<TagKey<Block>> tags) {
-        for (String entry : Config.PRISMATIC_BLOCKLIST.get()) {
+        for (String entry : ServerConfig.PRISMATIC_BLOCKLIST.get()) {
             boolean isTag = entry.startsWith("#");
             ResourceLocation id = ResourceLocation.tryParse(isTag ? entry.substring(1) : entry);
             if (id == null) continue;

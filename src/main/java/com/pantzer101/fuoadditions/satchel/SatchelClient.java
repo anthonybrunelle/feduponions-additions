@@ -6,6 +6,8 @@ import org.lwjgl.glfw.GLFW;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import com.pantzer101.fuoadditions.ClientConfig;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -60,7 +62,8 @@ public final class SatchelClient {
             choose(stations.get(0));
         } else {
             playOpenSound(minecraft);
-            minecraft.setScreen(new WheelScreen(stations, fromKey));
+            // Hold mode (the default) picks on release; otherwise the key just opens it and you click
+            minecraft.setScreen(new WheelScreen(stations, fromKey && ClientConfig.SATCHEL_HOLD_KEY.get()));
         }
     }
 
@@ -108,7 +111,7 @@ public final class SatchelClient {
                     : InputConstants.isKeyDown(window, key.getValue());
             if (!held) {
                 if (hovered >= 0) pick(hovered);
-                else fromKey = false; // a quick tap: stay open and pick with a click instead
+                else onClose(); // let go pointing at nothing: cancel
             }
         }
 

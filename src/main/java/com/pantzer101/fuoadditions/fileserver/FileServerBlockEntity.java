@@ -1,5 +1,7 @@
 package com.pantzer101.fuoadditions.fileserver;
 
+import com.pantzer101.fuoadditions.ServerConfig;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,7 +30,6 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class FileServerBlockEntity extends BlockEntity {
     public static final int MAX_DRIVES = 4;
-    public static final long BYTES_PER_DRIVE = 1_000_000;
     public static final String DEFAULT_NAME = "shared";
     private static final Pattern VALID_NAME = Pattern.compile("[a-z0-9_-]{1,24}");
     private static final String SAVE_DIR = "fuoadditions_fileserver";
@@ -65,7 +66,7 @@ public class FileServerBlockEntity extends BlockEntity {
     }
 
     public long getCapacity() {
-        return drives * BYTES_PER_DRIVE;
+        return drives * ServerConfig.bytesPerDrive();
     }
 
     /** Bytes currently used by files on the server. */
@@ -102,7 +103,7 @@ public class FileServerBlockEntity extends BlockEntity {
     /** Space the files need beyond what would be left, or 0 if a drive can be removed safely. */
     public long bytesBlockingRemoval() {
         if (drives == 0) return 0;
-        return Math.max(0, getUsedSpace() - (drives - 1) * BYTES_PER_DRIVE);
+        return Math.max(0, getUsedSpace() - (drives - 1) * ServerConfig.bytesPerDrive());
     }
 
     /** Removes one Hard Drive, but only if the files still fit in the space left. */

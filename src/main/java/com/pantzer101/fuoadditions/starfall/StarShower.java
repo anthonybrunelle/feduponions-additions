@@ -79,6 +79,7 @@ public class StarShower extends Entity {
         shower.entityData.set(SIDE, side);
         shower.entityData.set(SKY, (float) sky);
         level.addFreshEntity(shower);
+        com.pantzer101.fuoadditions.ModAdvancements.award(owner, com.pantzer101.fuoadditions.ModAdvancements.STAR_SHOWER);
 
         level.playSound(null, center.x, center.y, center.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 2.0f, 0.6f);
         level.playSound(null, center.x, center.y, center.z, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.2f, 1.8f);

@@ -1,5 +1,7 @@
 package com.pantzer101.fuoadditions.bunker;
 
+import com.pantzer101.fuoadditions.ServerConfig;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -26,8 +28,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * checks answers, and opens the bunker when the right one comes in.
  */
 public class BunkerLockBlockEntity extends BlockEntity {
-    /** Wrong answers lock the terminal out for this long (1 second), so guessing is slow. */
-    private static final int WRONG_ANSWER_DELAY = 20;
+    // Wrong answers lock the terminal out for ServerConfig.wrongAnswerSeconds, so guessing is slow
+
     /** A bunker is a 5x5x4 box; never unseal more than this many blocks. */
     private static final int MAX_SHELL_BLOCKS = 200;
     /** Ticks between the right answer and the bunker opening. */
@@ -76,7 +78,7 @@ public class BunkerLockBlockEntity extends BlockEntity {
         long now = level.getGameTime();
         if (now < nextAttempt) throw new LuaException("Lock is resetting. Wait a moment and try again.");
         if (!puzzle().isCorrect(answer)) {
-            nextAttempt = now + WRONG_ANSWER_DELAY;
+            nextAttempt = now + ServerConfig.WRONG_ANSWER_SECONDS.get() * 20L;
             throw new LuaException("ACCESS DENIED");
         }
         // Open after a short pause, so "ACCESS GRANTED" shows before the computer breaks
@@ -93,6 +95,9 @@ public class BunkerLockBlockEntity extends BlockEntity {
      */
     void open() {
         if (level == null || level.isClientSide) return;
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            com.pantzer101.fuoadditions.ModAdvancements.awardNearby(server, worldPosition, 16, com.pantzer101.fuoadditions.ModAdvancements.BUNKER_OPEN);
+        }
         for (BlockPos pos : findShell()) {
             BlockState state = level.getBlockState(pos);
             if (state.hasProperty(BunkerWallBlock.SEALED)) level.setBlock(pos, state.setValue(BunkerWallBlock.SEALED, false), Block.UPDATE_ALL);

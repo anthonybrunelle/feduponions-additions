@@ -1,5 +1,6 @@
 package com.pantzer101.fuoadditions.tidestar;
 
+import java.util.List;
 import java.util.Map;
 
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
@@ -71,6 +72,68 @@ public class TidestarTests {
                 "The Tidestar pickaxe should mine faster");
         helper.assertTrue(pick.isCorrectToolForDrops(Blocks.ANCIENT_DEBRIS.defaultBlockState()), "The Tidestar pickaxe should mine ancient debris");
         helper.succeed();
+    }
+
+    /** Tidestar gear and the Starfall Bow never break, even upgraded from worn netherite, and survive fire and lava. */
+    @GameTest(template = "empty")
+    public static void gearIsUnbreakableAndFireproof(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        List<ItemStack> stacks = new java.util.ArrayList<>();
+        upgrades().values().forEach(item -> stacks.add(new ItemStack(item)));
+        stacks.add(new ItemStack(FedUpOnionsAdditions.STARFALL_BOW.get()));
+        ItemStack worn = new ItemStack(Items.NETHERITE_SWORD);
+        worn.setDamageValue(500);
+        var input = new SmithingRecipeInput(new ItemStack(TidestarGear.UPGRADE_TEMPLATE.get()), worn, new ItemStack(FedUpOnionsAdditions.TIDESTAR_INGOT.get()));
+        stacks.add(level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow().value().assemble(input, level.registryAccess()));
+
+        for (ItemStack stack : stacks) {
+            int before = stack.getDamageValue();
+            stack.hurtAndBreak(1000, level, player, item -> {});
+            helper.assertTrue(!stack.isEmpty() && stack.getDamageValue() == before, stack.getItem() + " took damage");
+            helper.assertFalse(stack.isBarVisible(), stack.getItem() + " shouldn't show a durability bar");
+            var entity = new net.minecraft.world.entity.item.ItemEntity(level, 0, 0, 0, stack);
+            helper.assertTrue(entity.fireImmune(), stack.getItem() + " should survive fire and lava when dropped");
+        }
+        for (var item : List.of(FedUpOnionsAdditions.TIDESTAR_INGOT.get(), FedUpOnionsAdditions.TIDESTAR_NUGGET.get(), FedUpOnionsAdditions.TIDESTAR_BLOCK_ITEM.get())) {
+            var entity = new net.minecraft.world.entity.item.ItemEntity(level, 0, 0, 0, new ItemStack(item));
+            helper.assertTrue(entity.fireImmune(), item + " should survive fire and lava when dropped, like netherite");
+        }
+        helper.succeed();
+    }
+
+    /** Each armor piece has its bonus: helmet ender mask, chestplate piglin-neutral, leggings phantom-proof, boots swim speed. */
+    @GameTest(template = "empty")
+    public static void armorPiecesHaveTheirBonuses(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var enderman = helper.spawn(net.minecraft.world.entity.EntityType.ENDERMAN, 1, 2, 1);
+        ItemStack helmet = new ItemStack(TidestarGear.HELMET.get());
+        helper.assertTrue(helmet.isEnderMask(player, enderman), "The helmet should let you look at endermen");
+        helper.assertFalse(new ItemStack(TidestarGear.BOOTS.get()).isEnderMask(player, enderman), "Only the helmet hides your gaze");
+
+        var wearer = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 3, 2, 3);
+        helper.assertFalse(net.minecraft.world.entity.monster.piglin.PiglinAi.isWearingGold(wearer), "Nothing worn yet");
+        wearer.setItemSlot(EquipmentSlot.CHEST, new ItemStack(TidestarGear.CHESTPLATE.get()));
+        helper.assertTrue(net.minecraft.world.entity.monster.piglin.PiglinAi.isWearingGold(wearer), "The chestplate should keep piglins neutral");
+
+        var phantom = helper.spawn(net.minecraft.world.entity.EntityType.PHANTOM, 1, 5, 3);
+        phantom.setTarget(wearer);
+        helper.assertTrue(phantom.getTarget() == wearer, "A phantom should target someone without the leggings");
+        phantom.setTarget(null);
+        wearer.setItemSlot(EquipmentSlot.LEGS, new ItemStack(TidestarGear.LEGGINGS.get()));
+        phantom.setTarget(wearer);
+        helper.assertTrue(phantom.getTarget() == null, "Phantoms shouldn't target someone wearing the leggings");
+
+        var swim = wearer.getAttribute(net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED);
+        double before = swim.getValue();
+        wearer.setItemSlot(EquipmentSlot.FEET, new ItemStack(TidestarGear.BOOTS.get()));
+        // Worn gear's attributes apply on the wearer's next tick
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(Math.abs(swim.getValue() - before * (1 + TidestarArmorItem.SWIM_BONUS)) < 1e-6,
+                    "The boots should add swim speed, got " + swim.getValue() + " from " + before);
+            helper.succeed();
+        });
     }
 
     private static double attack(ItemStack stack) {

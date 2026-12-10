@@ -1,5 +1,7 @@
 package com.pantzer101.fuoadditions.satchel;
 
+import com.pantzer101.fuoadditions.ServerConfig;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -41,8 +43,9 @@ public final class SatchelMenus {
         return WorkstationSatchel.carried(player).contains(station);
     }
 
+    /** Easy Anvils is installed and the server config wants its screen. */
     static boolean easyAnvils() {
-        return ModList.get().isLoaded("easyanvils");
+        return ModList.get().isLoaded("easyanvils") && ServerConfig.USE_EASY_ANVILS.get();
     }
 
     static AbstractContainerMenu create(Station station, int id, Inventory inventory, Player player, boolean easyAnvils) {

@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:tidestar_ingot",
+  "display": {
+    "icon": { "id": "fuoadditions:tidestar_chestplate" },
+    "title": { "translate": "advancements.fuoadditions.tidestar_armor.title" },
+    "description": { "translate": "advancements.fuoadditions.tidestar_armor.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "fuoadditions:tidestar_helmet" }, { "items": "fuoadditions:tidestar_chestplate" }, { "items": "fuoadditions:tidestar_leggings" }, { "items": "fuoadditions:tidestar_boots" } ] } }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:root",
+  "display": {
+    "icon": { "id": "fuoadditions:raw_sea_metal" },
+    "title": { "translate": "advancements.fuoadditions.raw_sea_metal.title" },
+    "description": { "translate": "advancements.fuoadditions.raw_sea_metal.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "fuoadditions:raw_sea_metal" } ] } }
+  }
+}

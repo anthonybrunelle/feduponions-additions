@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-import com.pantzer101.fuoadditions.Config;
+import com.pantzer101.fuoadditions.ServerConfig;
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
 import net.minecraft.core.BlockPos;
@@ -68,17 +68,17 @@ public class PrismaticOreTests {
 
     @GameTest(template = "empty")
     public static void configBlocklistRemovesOres(GameTestHelper helper) {
-        List<? extends String> original = Config.PRISMATIC_BLOCKLIST.get();
+        List<? extends String> original = ServerConfig.PRISMATIC_BLOCKLIST.get();
         try {
             // One block ID and one tag, to test both forms
-            Config.PRISMATIC_BLOCKLIST.set(List.of("minecraft:coal_ore", "minecraft:deepslate_coal_ore", "#c:ores/diamond"));
+            ServerConfig.PRISMATIC_BLOCKLIST.set(List.of("minecraft:coal_ore", "minecraft:deepslate_coal_ore", "#c:ores/diamond"));
             PrismaticOreData.clear();
             Map<String, Integer> counts = tally(helper, FedUpOnionsAdditions.DEEPSLATE_PRISMATIC_ORE.get(), new ItemStack(Items.DIAMOND_PICKAXE));
             FedUpOnionsAdditions.LOGGER.info("Prismatic Ore, coal and diamond blocked, {} rolls: {}", ROLLS, counts);
             helper.assertFalse(counts.containsKey("minecraft:coal"), "Blocked coal ore still dropped");
             helper.assertFalse(counts.containsKey("minecraft:diamond"), "Blocked diamond ore still dropped");
         } finally {
-            Config.PRISMATIC_BLOCKLIST.set(original);
+            ServerConfig.PRISMATIC_BLOCKLIST.set(original);
             PrismaticOreData.clear();
         }
         helper.succeed();

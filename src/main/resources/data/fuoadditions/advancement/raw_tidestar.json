@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:sea_metal_ingot",
+  "display": {
+    "icon": { "id": "fuoadditions:raw_tidestar" },
+    "title": { "translate": "advancements.fuoadditions.raw_tidestar.title" },
+    "description": { "translate": "advancements.fuoadditions.raw_tidestar.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "fuoadditions:raw_tidestar" } ] } }
+  }
+}

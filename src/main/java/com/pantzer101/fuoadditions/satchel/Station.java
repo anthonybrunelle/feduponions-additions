@@ -5,6 +5,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+import com.pantzer101.fuoadditions.ServerConfig;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -48,6 +50,11 @@ public enum Station {
     /** False when the station's mod isn't installed: it can't be packed in, shown, or opened. */
     public boolean available() {
         return ModList.get().isLoaded(items.get(0).getNamespace());
+    }
+
+    /** Its mod is installed and the server config doesn't disable it. */
+    public boolean usable() {
+        return available() && !ServerConfig.stationDisabled(this);
     }
 
     /** The screen title, e.g. "Crafting". */
