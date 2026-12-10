@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "#T#", "#S#", "###" ],
+  "key": {
+    "#": { "item": "minecraft:diamond" },
+    "T": { "item": "fuoadditions:tidestar_upgrade_smithing_template" },
+    "S": { "item": "fuoadditions:sea_metal_block" }
+  },
+  "result": { "id": "fuoadditions:tidestar_upgrade_smithing_template", "count": 2 }
+}

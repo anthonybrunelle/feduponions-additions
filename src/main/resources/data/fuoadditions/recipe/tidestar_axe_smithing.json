@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": { "item": "fuoadditions:tidestar_upgrade_smithing_template" },
+  "base": { "item": "minecraft:netherite_axe" },
+  "addition": { "item": "fuoadditions:tidestar_ingot" },
+  "result": { "id": "fuoadditions:tidestar_axe", "count": 1 }
+}

@@ -32,6 +32,7 @@ import com.pantzer101.fuoadditions.starfall.FallingStar;
 import com.pantzer101.fuoadditions.starfall.StarArrow;
 import com.pantzer101.fuoadditions.starfall.StarShower;
 import com.pantzer101.fuoadditions.starfall.StarfallBowItem;
+import com.pantzer101.fuoadditions.tidestar.TidestarGear;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.entity.EntityType;
@@ -109,7 +110,7 @@ public class FedUpOnionsAdditions {
             .sound(SoundType.STONE));
     public static final DeferredItem<BlockItem> TIDESTONE_ITEM = ITEMS.registerSimpleBlockItem("tidestone", TIDESTONE);
 
-    // Sea Glass: smelted from Tidestone; the mod's crafting material and armor trim material
+    // Sea Glass: smelted from Tidestone; the mod's crafting material
     public static final DeferredItem<Item> SEA_GLASS_SHARD = ITEMS.registerSimpleItem("sea_glass_shard");
     public static final DeferredBlock<TransparentBlock> SEA_GLASS = BLOCKS.registerBlock("sea_glass",
             TransparentBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_CYAN));
@@ -285,6 +286,16 @@ public class FedUpOnionsAdditions {
                 output.accept(TIDESTAR_NUGGET.get());
                 output.accept(TIDESTAR_INGOT.get());
                 output.accept(TIDESTAR_BLOCK_ITEM.get());
+                output.accept(TidestarGear.UPGRADE_TEMPLATE.get());
+                output.accept(TidestarGear.HELMET.get());
+                output.accept(TidestarGear.CHESTPLATE.get());
+                output.accept(TidestarGear.LEGGINGS.get());
+                output.accept(TidestarGear.BOOTS.get());
+                output.accept(TidestarGear.SWORD.get());
+                output.accept(TidestarGear.PICKAXE.get());
+                output.accept(TidestarGear.AXE.get());
+                output.accept(TidestarGear.SHOVEL.get());
+                output.accept(TidestarGear.HOE.get());
                 output.accept(HOME_KEY.get());
                 output.accept(RGB_LAMP_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());
@@ -305,6 +316,7 @@ public class FedUpOnionsAdditions {
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
+        TidestarGear.register(modEventBus); // also loads its items onto ITEMS, so it must come first
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);

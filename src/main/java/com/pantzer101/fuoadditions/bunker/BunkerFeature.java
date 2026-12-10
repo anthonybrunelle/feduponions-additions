@@ -47,15 +47,46 @@ public class BunkerFeature extends Feature<NoneFeatureConfiguration> {
         super(NoneFeatureConfiguration.CODEC);
     }
 
+    /** Keep in step with the height range in worldgen/placed_feature/bunker.json. */
+    private static final int MIN_Y = -52, MAX_Y = 0;
+    /** Nearby spots tried when the chosen one isn't beside a cave, so needing a cave doesn't make bunkers rarer. */
+    private static final int TRIES = 24;
+
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         BlockPos origin = context.origin();
         RandomSource random = context.random();
-        if (!canPlace(level, origin)) return false;
-        BunkerPuzzle.Kind[] kinds = BunkerPuzzle.Kind.values();
-        placeBunker(level, origin, random, kinds[random.nextInt(kinds.length)]);
-        return true;
+        for (int i = 0; i < TRIES; i++) {
+            BlockPos pos = i == 0 ? origin : origin.offset(random.nextInt(9) - 4, random.nextInt(17) - 8, random.nextInt(9) - 4);
+            if (pos.getY() < MIN_Y || pos.getY() > MAX_Y) continue;
+            if (!canPlace(level, pos) || !touchesCave(level, pos)) continue;
+            BunkerPuzzle.Kind[] kinds = BunkerPuzzle.Kind.values();
+            placeBunker(level, pos, random, kinds[random.nextInt(kinds.length)]);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Like a dungeon, a bunker must open onto a cave so players can find it: the open sides of its entrance room
+     * (the front, and the left and right of the room) need 1 to 6 two-block-tall gaps of air. More than that and
+     * it's sitting in a big open cave.
+     */
+    static boolean touchesCave(WorldGenLevel level, BlockPos origin) {
+        int openings = 0;
+        for (int x = 1; x <= 3; x++) {
+            if (isGap(level, origin.offset(x, 1, -1))) openings++; // in front of the room
+        }
+        for (int z = 0; z <= 2; z++) {
+            if (isGap(level, origin.offset(0, 1, z))) openings++;  // left of the room
+            if (isGap(level, origin.offset(4, 1, z))) openings++;  // right of the room
+        }
+        return openings >= 1 && openings <= 6;
+    }
+
+    private static boolean isGap(WorldGenLevel level, BlockPos pos) {
+        return level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above());
     }
 
     /** Only in solid ground: no water or lava, not in a big cave, not over other structures' containers. */

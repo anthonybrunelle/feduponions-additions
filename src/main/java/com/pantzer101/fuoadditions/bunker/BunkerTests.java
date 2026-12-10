@@ -94,6 +94,34 @@ public class BunkerTests {
         helper.succeed();
     }
 
+    /** Like a dungeon, a bunker needs a cave opening onto its entrance room, but not a huge open cave. */
+    @GameTest(template = "empty_large")
+    public static void bunkerMustTouchACave(GameTestHelper helper) {
+        BlockPos origin = new BlockPos(1, 0, 1); // leaves room for the block in front of the entrance (z = 0)
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 4, 8))) helper.setBlock(pos, Blocks.STONE);
+        var level = helper.getLevel();
+        BlockPos at = helper.absolutePos(origin);
+        helper.assertFalse(BunkerFeature.touchesCave(level, at), "Sealed in solid rock: players could never find it");
+
+        // A 2-tall tunnel reaching the front of the entrance room
+        helper.setBlock(origin.offset(2, 1, -1), Blocks.AIR);
+        helper.setBlock(origin.offset(2, 2, -1), Blocks.AIR);
+        helper.assertTrue(BunkerFeature.touchesCave(level, at), "A tunnel in front of the entrance should count as a cave");
+        helper.assertTrue(BunkerFeature.canPlace(level, at), "A small tunnel shouldn't stop the bunker");
+
+        // A 1-tall crack isn't an opening
+        helper.setBlock(origin.offset(2, 2, -1), Blocks.STONE);
+        helper.assertFalse(BunkerFeature.touchesCave(level, at), "A 1-block crack isn't a way in");
+
+        // Wide open on every side of the entrance: a big cave, not a hidden bunker
+        for (int x = 1; x <= 3; x++) { helper.setBlock(origin.offset(x, 1, -1), Blocks.AIR); helper.setBlock(origin.offset(x, 2, -1), Blocks.AIR); }
+        for (int z = 0; z <= 2; z++) {
+            for (int x : new int[] { 0, 4 }) { helper.setBlock(origin.offset(x, 1, z), Blocks.AIR); helper.setBlock(origin.offset(x, 2, z), Blocks.AIR); }
+        }
+        helper.assertFalse(BunkerFeature.touchesCave(level, at), "Open on all 9 sides is a big cave");
+        helper.succeed();
+    }
+
     /** The clue files must really lead to the answer, for many different bunkers. */
     @GameTest(template = "empty")
     public static void everyPuzzleIsSolvableFromItsFiles(GameTestHelper helper) {

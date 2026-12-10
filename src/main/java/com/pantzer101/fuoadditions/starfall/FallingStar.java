@@ -33,10 +33,10 @@ import net.minecraft.world.phys.Vec3;
  */
 public class FallingStar extends Entity {
     public static final float DAMAGE = 6.0f;
-    public static final double BLAST_RADIUS = 2.5;
+    public static final double BLAST_RADIUS = 3.25;
     /** The comet that ends every shower hits harder and wider. */
     public static final float COMET_DAMAGE = 10.0f;
-    public static final double COMET_BLAST_RADIUS = 3.5;
+    public static final double COMET_BLAST_RADIUS = 4.5;
     private static final int MAX_LIFE = 100;
 
     private static final EntityDataAccessor<Boolean> COMET = SynchedEntityData.defineId(FallingStar.class, EntityDataSerializers.BOOLEAN);
@@ -124,17 +124,20 @@ public class FallingStar extends Entity {
     private void explode(Vec3 at) {
         if (!(level() instanceof ServerLevel server)) return;
         boolean comet = isComet();
+        double radius = comet ? COMET_BLAST_RADIUS : BLAST_RADIUS;
         var sparkle = FedUpOnionsAdditions.STAR_SPARKLE.get();
         server.sendParticles(ParticleTypes.FLASH, at.x, at.y, at.z, 1, 0, 0, 0, 0);
         server.sendParticles(sparkle, at.x, at.y + 0.2, at.z, comet ? 120 : 40, 0.3, 0.3, 0.3, comet ? 0.6 : 0.35);
         server.sendParticles(ParticleTypes.FIREWORK, at.x, at.y + 0.2, at.z, comet ? 40 : 12, 0.2, 0.2, 0.2, comet ? 0.35 : 0.15);
-        // A shockwave ring rolls out along the ground, and stardust hangs in the air afterwards
-        shockwave(server, at, sparkle, comet ? 48 : 20, comet ? 0.9 : 0.5);
-        server.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.6, at.z, comet ? 24 : 6, comet ? 1.5 : 0.7, 0.5, comet ? 1.5 : 0.7, 0.01);
+        // A shockwave rolls out along the ground to the edge of the blast, where a ring lights up the area that was hit.
+        // Sparkles slow by x0.88 a tick, so they cover about 6x their starting speed while still bright.
+        shockwave(server, at, sparkle, comet ? 48 : 24, radius / 6);
+        outline(server, at, sparkle, radius);
+        server.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.6, at.z, comet ? 24 : 8, radius * 0.4, 0.5, radius * 0.4, 0.01);
         server.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 1.5f, 0.8f + random.nextFloat() * 0.4f);
         server.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.PLAYERS, 0.8f, 1.2f);
         if (comet) {
-            shockwave(server, at, ParticleTypes.END_ROD, 32, 0.35);
+            shockwave(server, at, ParticleTypes.END_ROD, 32, radius * 0.09); // end rods slow by x0.91: they travel ~11x their speed
             server.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, 3, 0.6, 0.3, 0.6, 0);
             server.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.PLAYERS, 2.5f, 0.6f);
             server.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.8f, 1.4f);
@@ -142,7 +145,6 @@ public class FallingStar extends Entity {
         }
 
         float damage = comet ? COMET_DAMAGE : DAMAGE;
-        double radius = comet ? COMET_BLAST_RADIUS : BLAST_RADIUS;
         Entity owner = owner();
         DamageSource source = server.damageSources().source(DamageTypes.FIREWORKS, this, owner);
         AABB area = new AABB(at, at).inflate(radius);
@@ -157,6 +159,15 @@ public class FallingStar extends Entity {
             double a = i * Math.PI * 2 / count;
             // count 0 makes sendParticles use the offsets as a velocity
             server.sendParticles(particle, at.x, at.y + 0.15, at.z, 0, Math.cos(a), 0, Math.sin(a), speed);
+        }
+    }
+
+    /** A ring of sparkles standing exactly on the edge of the blast, drifting slowly upwards. */
+    private void outline(ServerLevel server, Vec3 at, ParticleOptions particle, double radius) {
+        int count = (int) Math.ceil(radius * 9);
+        for (int i = 0; i < count; i++) {
+            double a = i * Math.PI * 2 / count;
+            server.sendParticles(particle, at.x + Math.cos(a) * radius, at.y + 0.15, at.z + Math.sin(a) * radius, 0, 0, 1, 0, 0.03);
         }
     }
 

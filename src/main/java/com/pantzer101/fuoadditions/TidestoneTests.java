@@ -6,9 +6,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.armortrim.TrimMaterials;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -21,16 +19,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(FedUpOnionsAdditions.MODID)
 @PrefixGameTestTemplate(false)
 public class TidestoneTests {
-
-    @GameTest(template = "empty")
-    public static void seaGlassIsATrimMaterial(GameTestHelper helper) {
-        ItemStack seaGlass = new ItemStack(FedUpOnionsAdditions.SEA_GLASS_SHARD.get());
-        helper.assertTrue(seaGlass.is(ItemTags.TRIM_MATERIALS), "Sea Glass isn't in the trim materials tag, so smithing tables won't take it");
-        var material = TrimMaterials.getFromIngredient(helper.getLevel().registryAccess(), seaGlass);
-        helper.assertTrue(material.isPresent(), "No trim material is registered for Sea Glass");
-        helper.assertTrue("fuoadditions_sea_glass".equals(material.get().value().assetName()), "Wrong trim asset name");
-        helper.succeed();
-    }
 
     @GameTest(template = "empty")
     public static void seaGlassPaneConnectsLikeGlass(GameTestHelper helper) {

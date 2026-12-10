@@ -36,7 +36,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
  * The visuals are drawn on each client from the synced sky angle and rift distance; the server only launches the stars.
  */
 public class StarShower extends Entity {
-    public static final int STARS = 7;
+    public static final int STARS = 8;
     /** Radius of the circle the stars land in. */
     public static final double SPREAD = 5.0;
     /** Ticks of charge-up before the first star. */
