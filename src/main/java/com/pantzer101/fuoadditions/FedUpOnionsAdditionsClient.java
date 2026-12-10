@@ -51,7 +51,8 @@ public class FedUpOnionsAdditionsClient {
 
         // Starfall Bow: arrow and star renderers, sparkle particle, draw animation, zoom while drawing
         container.getEventBus().addListener(StarfallClient::registerRenderers);
-        container.getEventBus().addListener(com.pantzer101.fuoadditions.bunker.BunkerGuardRenderer::register);
+        container.getEventBus().addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) ->
+                com.pantzer101.fuoadditions.robot.RobotRenderer.register(event));
         container.getEventBus().addListener(StarfallClient::registerParticles);
         container.getEventBus().addListener(StarfallClient::clientSetup);
         container.getEventBus().addListener(StarfallClient::registerGuiLayers);

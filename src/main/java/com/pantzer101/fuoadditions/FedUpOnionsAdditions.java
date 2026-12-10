@@ -270,6 +270,15 @@ public class FedUpOnionsAdditions {
             ITEMS.registerItem("bunker_guard_spawn_egg", props -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     BUNKER_GUARD, 0x3E6B66, 0xA0522D, props));
 
+    // Cinder Sentry: scorched robots that roam the Nether and shoot fireballs
+    public static final DeferredHolder<EntityType<?>, EntityType<com.pantzer101.fuoadditions.robot.CinderSentry>> CINDER_SENTRY =
+            ENTITY_TYPES.register("cinder_sentry", () -> EntityType.Builder
+                    .<com.pantzer101.fuoadditions.robot.CinderSentry>of(com.pantzer101.fuoadditions.robot.CinderSentry::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f).fireImmune().clientTrackingRange(8).build("cinder_sentry"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CINDER_SENTRY_SPAWN_EGG =
+            ITEMS.registerItem("cinder_sentry_spawn_egg", props -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    CINDER_SENTRY, 0x5A1E12, 0xFF8A1E, props));
+
     /** Unbreakable like bedrock, can't be pushed, and mobs can't spawn on it. */
     private static BlockBehaviour.Properties bunkerProperties() {
         return BlockBehaviour.Properties.of()
@@ -328,6 +337,7 @@ public class FedUpOnionsAdditions {
                 output.accept(BUNKER_LOCK_ITEM.get());
                 output.accept(STARFALL_BOW.get());
                 output.accept(BUNKER_GUARD_SPAWN_EGG.get());
+                output.accept(CINDER_SENTRY_SPAWN_EGG.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -354,8 +364,16 @@ public class FedUpOnionsAdditions {
         BunkerProtection.register();
         ENTITY_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
-        modEventBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
-                event.put(BUNKER_GUARD.get(), com.pantzer101.fuoadditions.bunker.BunkerGuard.createAttributes().build()));
+        modEventBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) -> {
+            event.put(BUNKER_GUARD.get(), com.pantzer101.fuoadditions.bunker.BunkerGuard.createAttributes().build());
+            event.put(CINDER_SENTRY.get(), com.pantzer101.fuoadditions.robot.CinderSentry.createAttributes().build());
+        });
+        // Cinder Sentries spawn on the ground at any light level (the Nether is never dark enough for the usual rule)
+        modEventBus.addListener((net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) ->
+                event.register(CINDER_SENTRY.get(), net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                        net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        net.minecraft.world.entity.monster.Monster::checkAnyLightMonsterSpawnRules,
+                        net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE));
         NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.tidestar.TidestarArmorItem::onChangeTarget);
         NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.monument.GeodudeSpots::onPlayerTick);
 

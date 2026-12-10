@@ -242,7 +242,7 @@ public class BunkerTests {
             }
         }
         helper.assertTrue(nuggets >= 40, "Each guard should drop at least 2 Sea Metal Nuggets, got " + nuggets + " over 20 kills");
-        helper.assertTrue(guard.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) == 40, "Guards should be tanky");
+        helper.assertTrue(guard.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) == 50, "Guards should be tanky");
         guard.discard();
         helper.succeed();
     }
