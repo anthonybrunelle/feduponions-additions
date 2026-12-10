@@ -53,6 +53,18 @@ public class TidestarTests {
         helper.succeed();
     }
 
+    /** Template + bow + Tidestar Ingot in a smithing table gives the Starfall Bow. */
+    @GameTest(template = "empty")
+    public static void smithingMakesStarfallBow(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var input = new SmithingRecipeInput(new ItemStack(TidestarGear.UPGRADE_TEMPLATE.get()), new ItemStack(Items.BOW),
+                new ItemStack(FedUpOnionsAdditions.TIDESTAR_INGOT.get()));
+        var recipe = level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, input, level);
+        helper.assertTrue(recipe.isPresent() && recipe.get().value().assemble(input, level.registryAccess()).is(FedUpOnionsAdditions.STARFALL_BOW.get()),
+                "A bow should upgrade into the Starfall Bow");
+        helper.succeed();
+    }
+
     /** Every Tidestar piece beats its netherite version. */
     @GameTest(template = "empty")
     public static void tidestarBeatsNetherite(GameTestHelper helper) {

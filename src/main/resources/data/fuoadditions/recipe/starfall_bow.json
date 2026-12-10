@@ -1,14 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "III",
-    "IBI",
-    "III"
-  ],
-  "key": {
-    "B": { "item": "minecraft:bow" },
-    "I": { "item": "fuoadditions:tidestar_nugget" }
-  },
+  "type": "minecraft:smithing_transform",
+  "template": { "item": "fuoadditions:tidestar_upgrade_smithing_template" },
+  "base": { "item": "minecraft:bow" },
+  "addition": { "item": "fuoadditions:tidestar_ingot" },
   "result": { "id": "fuoadditions:starfall_bow", "count": 1 }
 }
