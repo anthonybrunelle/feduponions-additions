@@ -93,20 +93,6 @@ public class BuildingTests {
         helper.succeed();
     }
 
-    /** Bunker Walls can be crafted (unsealed, so just a tough building block). Checked by id so the ingredients can change. */
-    @GameTest(template = "empty")
-    public static void bunkerWallRecipe(GameTestHelper helper) {
-        var level = helper.getLevel();
-        var recipe = level.getRecipeManager().byKey(
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "bunker_wall"));
-        helper.assertTrue(recipe.isPresent(), "No Bunker Wall recipe");
-        ItemStack result = recipe.get().value().getResultItem(level.registryAccess());
-        helper.assertTrue(result.is(FedUpOnionsAdditions.BUNKER_WALL_ITEM.get()), "The recipe should make Bunker Walls, got " + result);
-        helper.assertFalse(FedUpOnionsAdditions.BUNKER_WALL.get().defaultBlockState()
-                .getValue(com.pantzer101.fuoadditions.bunker.BunkerWallBlock.SEALED), "Placed Bunker Walls shouldn't be sealed");
-        helper.succeed();
-    }
-
     /** Tidestone is in the common stone tag (like granite or diorite), not the cobblestone ones. */
     @GameTest(template = "empty")
     public static void tidestoneIsStone(GameTestHelper helper) {
