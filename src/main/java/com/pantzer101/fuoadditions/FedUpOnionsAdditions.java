@@ -32,6 +32,7 @@ import com.pantzer101.fuoadditions.starfall.FallingStar;
 import com.pantzer101.fuoadditions.starfall.StarArrow;
 import com.pantzer101.fuoadditions.starfall.StarShower;
 import com.pantzer101.fuoadditions.starfall.StarfallBowItem;
+import com.pantzer101.fuoadditions.satchel.WorkstationSatchel;
 import com.pantzer101.fuoadditions.tidestar.TidestarGear;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -297,6 +298,7 @@ public class FedUpOnionsAdditions {
                 output.accept(TidestarGear.SHOVEL.get());
                 output.accept(TidestarGear.HOE.get());
                 output.accept(HOME_KEY.get());
+                output.accept(WorkstationSatchel.SATCHEL.get());
                 output.accept(RGB_LAMP_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());
                 output.accept(DEEPSLATE_PRISMATIC_ORE_ITEM.get());
@@ -317,6 +319,7 @@ public class FedUpOnionsAdditions {
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         TidestarGear.register(modEventBus); // also loads its items onto ITEMS, so it must come first
+        WorkstationSatchel.register(modEventBus); // same
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);

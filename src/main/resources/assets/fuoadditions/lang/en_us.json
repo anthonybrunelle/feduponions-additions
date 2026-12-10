@@ -91,5 +91,12 @@
   "message.fuoadditions.starfall_recharging": "✦ Star Shower",
   "entity.fuoadditions.star_arrow": "Star Arrow",
   "entity.fuoadditions.falling_star": "Falling Star",
-  "entity.fuoadditions.star_shower": "Star Shower"
+  "entity.fuoadditions.star_shower": "Star Shower",
+  "item.fuoadditions.workstation_satchel": "Workstation Satchel",
+  "tooltip.fuoadditions.workstation_satchel.empty": "Craft it with a workstation to pack it in",
+  "message.fuoadditions.workstation_satchel.empty": "This satchel is empty. Craft it with a workstation to pack one in.",
+  "message.fuoadditions.workstation_satchel.not_worn": "Wear a Workstation Satchel in its Curios slot to use this key",
+  "curios.identifier.workstation_satchel": "Workstation Satchel",
+  "key.fuoadditions.open_satchel": "Open Workstation Satchel",
+  "station.fuoadditions.chipped": "Chipped Workbench"
 }

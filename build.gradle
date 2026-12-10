@@ -153,6 +153,21 @@ dependencies {
     localRuntime "maven.modrinth:jade:${jade_version}"
     // Create: so Create recipes (like crushing Tidestone) can be tested, also only for testing
     localRuntime "maven.modrinth:create:${create_version}"
+    // Easy Anvils (optional): the Workstation Satchel opens its anvil screen when it's installed.
+    // Compiled against only (the bridge class is only loaded when the mod is present), and run in dev for testing.
+    compileOnly "maven.modrinth:easy-anvils:${easy_anvils_version}"
+    compileOnly "maven.modrinth:puzzles-lib:${puzzles_lib_version}"
+    localRuntime "maven.modrinth:easy-anvils:${easy_anvils_version}"
+    localRuntime "maven.modrinth:puzzles-lib:${puzzles_lib_version}"
+    // Chipped (optional): the Workstation Satchel can carry its workbench
+    compileOnly "maven.modrinth:chipped:${chipped_version}"
+    localRuntime "maven.modrinth:chipped:${chipped_version}"
+    localRuntime "maven.modrinth:resourceful-lib:${resourceful_lib_version}"
+    localRuntime "maven.modrinth:athena-ctm:${athena_version}"
+    // Universal Sawmill (optional): the Workstation Satchel can carry a sawmill
+    compileOnly "maven.modrinth:universal-sawmill:${sawmill_version}"
+    localRuntime "maven.modrinth:universal-sawmill:${sawmill_version}"
+    localRuntime "maven.modrinth:moonlight:${moonlight_version}"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

@@ -1,0 +1,6 @@
+{
+  "size": 1,
+  "order": 211,
+  "icon": "fuoadditions:slot/empty_workstation_satchel_slot",
+  "validators": ["curios:tag"]
+}

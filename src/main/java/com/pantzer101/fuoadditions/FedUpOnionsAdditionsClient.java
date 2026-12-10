@@ -4,6 +4,7 @@ import com.pantzer101.fuoadditions.crate.StorageCrateScreen;
 import com.pantzer101.fuoadditions.homekey.HomeKeyClient;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import com.pantzer101.fuoadditions.rgblamp.RgbLampClient;
+import com.pantzer101.fuoadditions.satchel.SatchelClient;
 import com.pantzer101.fuoadditions.starfall.StarfallClient;
 
 import net.minecraft.client.Minecraft;
@@ -31,6 +32,11 @@ public class FedUpOnionsAdditionsClient {
         // Home Key keybind
         container.getEventBus().addListener(HomeKeyClient::registerKeys);
         NeoForge.EVENT_BUS.addListener(HomeKeyClient::onClientTick);
+
+        // Workstation Satchel: station wheel and its key
+        SatchelClient.init();
+        container.getEventBus().addListener(SatchelClient::registerKeys);
+        NeoForge.EVENT_BUS.addListener(SatchelClient::onClientTick);
 
         // RGB Lamp tinting
         container.getEventBus().addListener(RgbLampClient::registerBlockColors);
