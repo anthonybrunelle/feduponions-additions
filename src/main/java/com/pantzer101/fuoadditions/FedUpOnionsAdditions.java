@@ -261,6 +261,15 @@ public class FedUpOnionsAdditions {
             () -> EntityType.Builder.<StarShower>of(StarShower::new, MobCategory.MISC)
                     .sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(20).build("star_shower"));
 
+    // Bunker Guard: rusty robot sentries that wake up when a bunker's lock is cracked
+    public static final DeferredHolder<EntityType<?>, EntityType<com.pantzer101.fuoadditions.bunker.BunkerGuard>> BUNKER_GUARD =
+            ENTITY_TYPES.register("bunker_guard", () -> EntityType.Builder
+                    .<com.pantzer101.fuoadditions.bunker.BunkerGuard>of(com.pantzer101.fuoadditions.bunker.BunkerGuard::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f).clientTrackingRange(8).build("bunker_guard"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> BUNKER_GUARD_SPAWN_EGG =
+            ITEMS.registerItem("bunker_guard_spawn_egg", props -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    BUNKER_GUARD, 0x3E6B66, 0xA0522D, props));
+
     /** Unbreakable like bedrock, can't be pushed, and mobs can't spawn on it. */
     private static BlockBehaviour.Properties bunkerProperties() {
         return BlockBehaviour.Properties.of()
@@ -303,7 +312,6 @@ public class FedUpOnionsAdditions {
                 output.accept(TidestarGear.SHOVEL.get());
                 output.accept(TidestarGear.HOE.get());
                 if (com.pantzer101.fuoadditions.compat.FarmersDelightCompat.loaded()) {
-                    output.accept(com.pantzer101.fuoadditions.compat.FarmersDelightCompat.SEA_METAL_KNIFE.get());
                     output.accept(com.pantzer101.fuoadditions.compat.FarmersDelightCompat.TIDESTAR_KNIFE.get());
                 }
                 output.accept(HOME_KEY.get());
@@ -319,6 +327,7 @@ public class FedUpOnionsAdditions {
                 output.accept(BUNKER_WALL_ITEM.get());
                 output.accept(BUNKER_LOCK_ITEM.get());
                 output.accept(STARFALL_BOW.get());
+                output.accept(BUNKER_GUARD_SPAWN_EGG.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -345,6 +354,8 @@ public class FedUpOnionsAdditions {
         BunkerProtection.register();
         ENTITY_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
+        modEventBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
+                event.put(BUNKER_GUARD.get(), com.pantzer101.fuoadditions.bunker.BunkerGuard.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.tidestar.TidestarArmorItem::onChangeTarget);
         NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.monument.GeodudeSpots::onPlayerTick);
 

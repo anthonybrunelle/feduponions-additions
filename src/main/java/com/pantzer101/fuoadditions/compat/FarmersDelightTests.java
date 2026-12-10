@@ -26,27 +26,21 @@ public class FarmersDelightTests {
         return ResourceLocation.fromNamespaceAndPath(FarmersDelightCompat.MODID, path);
     }
 
-    /** Both knives exist, count as knives, are made the right way and the Tidestar one never breaks. */
+    /** The Tidestar knife exists, counts as a knife, is made from a netherite knife and never breaks. */
     @GameTest(template = "empty")
     public static void knivesWork(GameTestHelper helper) {
         if (!FarmersDelightCompat.loaded()) { helper.succeed(); return; }
         var level = helper.getLevel();
         var knives = TagKey.create(Registries.ITEM, fd("tools/knives"));
         var cKnives = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "tools/knife"));
-        ItemStack sea = new ItemStack(FarmersDelightCompat.SEA_METAL_KNIFE.get());
         ItemStack tide = new ItemStack(FarmersDelightCompat.TIDESTAR_KNIFE.get());
-        for (ItemStack knife : new ItemStack[] { sea, tide }) {
+        for (ItemStack knife : new ItemStack[] { tide }) {
             helper.assertTrue(knife.is(knives) && knife.is(cKnives), knife.getItem() + " should be tagged as a knife");
             helper.assertTrue(knife.getItem().getClass().getName().equals("vectorwing.farmersdelight.common.item.KnifeItem"),
                     knife.getItem() + " should be a Farmer's Delight knife so it can cut on the cutting board");
         }
-        helper.assertTrue(sea.getMaxDamage() > new ItemStack(BuiltInRegistries.ITEM.get(fd("iron_knife"))).getMaxDamage(),
-                "The Sea Metal knife should outlast an iron knife");
         helper.assertTrue(tide.has(net.minecraft.core.component.DataComponents.UNBREAKABLE)
                 && tide.has(net.minecraft.core.component.DataComponents.FIRE_RESISTANT), "The Tidestar knife should be unbreakable and fireproof");
-
-        var craft = level.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "sea_metal_knife"));
-        helper.assertTrue(craft.isPresent() && craft.get().value().getResultItem(level.registryAccess()).is(sea.getItem()), "No Sea Metal knife recipe");
 
         var input = new SmithingRecipeInput(new ItemStack(TidestarGear.UPGRADE_TEMPLATE.get()),
                 new ItemStack(BuiltInRegistries.ITEM.get(fd("netherite_knife"))), new ItemStack(FedUpOnionsAdditions.TIDESTAR_INGOT.get()));

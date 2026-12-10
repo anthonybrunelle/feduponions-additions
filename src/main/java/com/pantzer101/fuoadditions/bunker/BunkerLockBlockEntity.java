@@ -98,10 +98,13 @@ public class BunkerLockBlockEntity extends BlockEntity {
         if (level instanceof net.minecraft.server.level.ServerLevel server) {
             com.pantzer101.fuoadditions.ModAdvancements.awardNearby(server, worldPosition, 16, com.pantzer101.fuoadditions.ModAdvancements.BUNKER_OPEN);
         }
-        for (BlockPos pos : findShell()) {
+        List<BlockPos> shell = findShell();
+        for (BlockPos pos : shell) {
             BlockState state = level.getBlockState(pos);
             if (state.hasProperty(BunkerWallBlock.SEALED)) level.setBlock(pos, state.setValue(BunkerWallBlock.SEALED, false), Block.UPDATE_ALL);
         }
+        // The guards inside wake up
+        if (level instanceof net.minecraft.server.level.ServerLevel server) BunkerGuard.wakeInside(server, shell);
         level.playSound(null, worldPosition, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.6f);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 1.5f, 0.6f);
         for (Direction dir : Direction.values()) {

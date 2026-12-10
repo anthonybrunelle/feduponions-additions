@@ -214,8 +214,37 @@ public class BunkerTests {
             boolean computerDropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(COMPUTER)).inflate(3))
                     .stream().anyMatch(item -> BuiltInRegistries.ITEM.getKey(item.getItem().getItem()).getNamespace().equals("computercraft"));
             helper.assertTrue(computerDropped, "The computer should drop as an item");
+            // Opening woke the guards inside
+            var guards = helper.getLevel().getEntitiesOfClass(BunkerGuard.class,
+                    new AABB(helper.absolutePos(new BlockPos(1, 1, 4))).minmax(new AABB(helper.absolutePos(new BlockPos(3, 2, 6)))));
+            helper.assertTrue(guards.size() >= BunkerGuard.MIN_GUARDS && guards.size() <= BunkerGuard.MAX_GUARDS,
+                    "Expected 2-3 guards inside, found " + guards.size());
+            helper.assertTrue(guards.stream().allMatch(guard -> guard.isPersistenceRequired()), "Woken guards shouldn't despawn");
+            guards.forEach(guard -> guard.discard());
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty")
+    public static void guardDropsSeaMetal(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var table = level.getServer().reloadableRegistries().getLootTable(FedUpOnionsAdditions.BUNKER_GUARD.get().getDefaultLootTable());
+        BunkerGuard guard = helper.spawn(FedUpOnionsAdditions.BUNKER_GUARD.get(), new BlockPos(1, 1, 1));
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, guard)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, guard.position())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+        int nuggets = 0;
+        for (int i = 0; i < 20; i++) {
+            for (var stack : table.getRandomItems(params)) {
+                if (stack.is(FedUpOnionsAdditions.SEA_METAL_NUGGET.get())) nuggets += stack.getCount();
+            }
+        }
+        helper.assertTrue(nuggets >= 40, "Each guard should drop at least 2 Sea Metal Nuggets, got " + nuggets + " over 20 kills");
+        helper.assertTrue(guard.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) == 40, "Guards should be tanky");
+        guard.discard();
+        helper.succeed();
     }
 
     @GameTest(template = "empty_large")
