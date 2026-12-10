@@ -58,6 +58,37 @@ public class SatchelTests {
         return satchel;
     }
 
+    /** Sneak-using the satchel on a station block picks it up and packs it in; again on the same kind does nothing. */
+    @GameTest(template = "empty")
+    public static void sneakUsePacksStationBlock(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        player.setShiftKeyDown(true);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(WorkstationSatchel.SATCHEL.get()));
+        var table = new net.minecraft.core.BlockPos(1, 1, 1);
+        helper.setBlock(table, net.minecraft.world.level.block.Blocks.CRAFTING_TABLE);
+
+        var result = useOn(helper, player, table);
+        helper.assertTrue(result.consumesAction(), "Packing should succeed, got " + result);
+        helper.assertBlockNotPresent(net.minecraft.world.level.block.Blocks.CRAFTING_TABLE, table);
+        var packed = WorkstationSatchel.stations(player.getMainHandItem());
+        helper.assertTrue(packed.equals(java.util.EnumSet.of(Station.CRAFTING)), "The satchel should hold just a crafting table, got " + packed);
+
+        helper.setBlock(table, net.minecraft.world.level.block.Blocks.CRAFTING_TABLE);
+        helper.assertFalse(useOn(helper, player, table).consumesAction(), "A second crafting table shouldn't pack");
+        helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.CRAFTING_TABLE, table);
+
+        player.setShiftKeyDown(false);
+        helper.setBlock(table.east(), net.minecraft.world.level.block.Blocks.ANVIL);
+        helper.assertFalse(useOn(helper, player, table.east()).consumesAction(), "Without sneaking it shouldn't pack");
+        helper.succeed();
+    }
+
+    private static net.minecraft.world.InteractionResult useOn(GameTestHelper helper, ServerPlayer player, net.minecraft.core.BlockPos relative) {
+        var pos = helper.absolutePos(relative);
+        var hit = new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), net.minecraft.core.Direction.UP, pos, false);
+        return player.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+    }
+
     /** The base satchel is craftable and starts empty. */
     @GameTest(template = "empty")
     public static void baseSatchelIsEmpty(GameTestHelper helper) {
@@ -87,8 +118,8 @@ public class SatchelTests {
                 "One station at a time");
         helper.assertTrue(craft(helper, satchel, satchel.copy(), new ItemStack(Items.LOOM)).isEmpty(), "One satchel at a time");
         for (Station station : Station.values()) {
-            helper.assertTrue(WorkstationSatchel.stations(craft(helper, satchel, station.icon())).contains(station),
-                    station.id() + " should pack in");
+            var packed = WorkstationSatchel.stations(craft(helper, satchel, station.icon()));
+            helper.assertTrue(packed.equals(java.util.EnumSet.of(station)), station.id() + " should pack in on its own, got " + packed);
         }
         helper.succeed();
     }

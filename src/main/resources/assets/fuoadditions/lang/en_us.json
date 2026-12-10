@@ -118,7 +118,6 @@
   "entity.fuoadditions.falling_star": "Falling Star",
   "entity.fuoadditions.star_shower": "Star Shower",
   "item.fuoadditions.workstation_satchel": "Workstation Satchel",
-  "tooltip.fuoadditions.workstation_satchel.empty": "Craft it with a workstation to pack it in",
   "message.fuoadditions.workstation_satchel.empty": "This satchel is empty!",
   "curios.identifier.workstation_satchel": "Workstation Satchel",
   "key.fuoadditions.open_satchel": "Open Workstation Satchel",
@@ -146,5 +145,7 @@
   "advancements.fuoadditions.starfall.shower.title": "Make a Wish",
   "advancements.fuoadditions.starfall.shower.description": "Call down a Star Shower",
   "advancements.fuoadditions.starfall.comet.title": "Extinction Event",
-  "advancements.fuoadditions.starfall.comet.description": "Finish off a mob with a Star Shower's comet"
+  "advancements.fuoadditions.starfall.comet.description": "Finish off a mob with a Star Shower's comet",
+  "advancements.fuoadditions.geodude.title": "Geo-Dude!",
+  "advancements.fuoadditions.geodude.description": "Find a giant Geodude in the mountains"
 }

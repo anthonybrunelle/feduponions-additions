@@ -35,7 +35,7 @@ public final class SatchelClient {
     private SatchelClient() {}
 
     public static void init() {
-        WorkstationSatchelItem.openPicker = () -> openWheel(false);
+        WorkstationSatchelItem.openPicker = stack -> openWheel(WorkstationSatchel.stations(stack), false);
     }
 
     public static void registerKeys(RegisterKeyMappingsEvent event) {
@@ -46,15 +46,15 @@ public final class SatchelClient {
         while (OPEN_SATCHEL.consumeClick()) {
             Player player = Minecraft.getInstance().player;
             if (player == null) return;
-            if (WorkstationSatchel.wornInCurios(player)) openWheel(true); // without one worn, the key does nothing
+            if (WorkstationSatchel.wornInCurios(player)) openWheel(WorkstationSatchel.worn(player), true); // without one worn, the key does nothing
         }
     }
 
-    /** Opens the wheel of every station the player carries; with just one there's nothing to pick. */
-    private static void openWheel(boolean fromKey) {
+    /** Opens the wheel of one satchel's stations (the one used, or the worn one for the key); with just one there's nothing to pick. */
+    private static void openWheel(java.util.Set<Station> packed, boolean fromKey) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) return;
-        List<Station> stations = Station.alphabetical(WorkstationSatchel.carried(minecraft.player));
+        List<Station> stations = Station.alphabetical(packed);
         if (stations.isEmpty()) {
             minecraft.player.displayClientMessage(Component.translatable("message.fuoadditions.workstation_satchel.empty").withStyle(ChatFormatting.RED), true);
         } else if (stations.size() == 1) {

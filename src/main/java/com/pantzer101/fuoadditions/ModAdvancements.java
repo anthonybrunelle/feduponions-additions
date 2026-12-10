@@ -17,6 +17,7 @@ public final class ModAdvancements {
     public static final String BUNKER_OPEN = "bunker/open";
     public static final String STAR_SHOWER = "starfall/shower";
     public static final String COMET_KILL = "starfall/comet";
+    public static final String FIND_GEODUDE = "geodude";
 
     public static void award(Entity entity, String path) {
         if (!(entity instanceof ServerPlayer player)) return;

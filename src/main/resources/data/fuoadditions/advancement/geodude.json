@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:root",
+  "display": {
+    "icon": { "id": "minecraft:cobblestone" },
+    "title": { "translate": "advancements.fuoadditions.geodude.title" },
+    "description": { "translate": "advancements.fuoadditions.geodude.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

@@ -99,6 +99,17 @@ public final class WorkstationSatchel {
         return stations;
     }
 
+    /** The stations in the satchel(s) worn in Curios slots: what the key opens. */
+    public static Set<Station> worn(Player player) {
+        Set<Station> stations = EnumSet.noneOf(Station.class);
+        CuriosApi.getCuriosInventory(player).ifPresent(curios -> {
+            for (SlotResult slot : curios.findCurios(stack -> stack.is(SATCHEL.get()))) {
+                stations.addAll(stations(slot.stack()));
+            }
+        });
+        return stations;
+    }
+
     /** True if the satchel is worn in a Curios slot, so the key can open it. */
     public static boolean wornInCurios(Player player) {
         return CuriosApi.getCuriosInventory(player)

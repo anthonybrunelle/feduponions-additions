@@ -26,14 +26,14 @@ public class AdvancementTests {
         var advancements = helper.getLevel().getServer().getAdvancements();
         var ours = advancements.getAllAdvancements().stream()
                 .filter(a -> a.id().getNamespace().equals(FedUpOnionsAdditions.MODID)).toList();
-        helper.assertTrue(ours.size() == 12, "Expected 12 advancements, found " + ours.size());
+        helper.assertTrue(ours.size() == 13, "Expected 13 advancements, found " + ours.size());
         for (var holder : ours) {
             var root = advancements.tree().get(holder).root().holder().id();
             helper.assertTrue(root.getPath().equals("root"), holder.id() + " isn't in the mod's tab");
             String key = "advancements." + FedUpOnionsAdditions.MODID + "." + holder.id().getPath().replace('/', '.');
             helper.assertTrue(lang.has(key + ".title") && lang.has(key + ".description"), "Missing lang for " + key);
         }
-        for (String path : new String[] { ModAdvancements.BUNKER_CONNECT, ModAdvancements.BUNKER_OPEN, ModAdvancements.STAR_SHOWER, ModAdvancements.COMET_KILL }) {
+        for (String path : new String[] { ModAdvancements.BUNKER_CONNECT, ModAdvancements.BUNKER_OPEN, ModAdvancements.STAR_SHOWER, ModAdvancements.COMET_KILL, ModAdvancements.FIND_GEODUDE }) {
             helper.assertTrue(ours.stream().anyMatch(a -> a.id().getPath().equals(path)), "Code awards a missing advancement: " + path);
         }
         helper.succeed();

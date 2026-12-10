@@ -236,6 +236,8 @@ public class FedUpOnionsAdditions {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BunkerLockBlockEntity>> BUNKER_LOCK_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("bunker_lock", () -> BlockEntityType.Builder.of(BunkerLockBlockEntity::new, BUNKER_LOCK.get()).build(null));
     public static final DeferredHolder<Feature<?>, BunkerFeature> BUNKER_FEATURE = FEATURES.register("bunker", BunkerFeature::new);
+    public static final DeferredHolder<Feature<?>, com.pantzer101.fuoadditions.monument.GeodudeFeature> GEODUDE_FEATURE =
+            FEATURES.register("geodude", com.pantzer101.fuoadditions.monument.GeodudeFeature::new);
 
     // Starfall Bow: endgame bow, fires star arrows without ammo; full-power shots call down a star shower
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
@@ -344,6 +346,7 @@ public class FedUpOnionsAdditions {
         ENTITY_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.tidestar.TidestarArmorItem::onChangeTarget);
+        NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.monument.GeodudeSpots::onPlayerTick);
 
         // Lets CC: Tweaked computers use File Servers
         modEventBus.addListener(FileServerPeripheral::registerCapability);
