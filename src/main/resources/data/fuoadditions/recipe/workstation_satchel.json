@@ -9,7 +9,7 @@
   "key": {
     "L": { "item": "minecraft:leather" },
     "S": { "item": "minecraft:string" },
-    "M": { "tag": "fuoadditions:sea_metal_ingot" }
+    "M": { "item": "fuoadditions:sea_metal_ingot" }
   },
   "result": {
     "id": "fuoadditions:workstation_satchel",

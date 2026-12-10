@@ -6,6 +6,7 @@ import org.lwjgl.glfw.GLFW;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -43,11 +44,7 @@ public final class SatchelClient {
         while (OPEN_SATCHEL.consumeClick()) {
             Player player = Minecraft.getInstance().player;
             if (player == null) return;
-            if (!WorkstationSatchel.wornInCurios(player)) {
-                player.displayClientMessage(Component.translatable("message.fuoadditions.workstation_satchel.not_worn"), true);
-            } else {
-                openWheel(true);
-            }
+            if (WorkstationSatchel.wornInCurios(player)) openWheel(true); // without one worn, the key does nothing
         }
     }
 
@@ -57,7 +54,7 @@ public final class SatchelClient {
         if (minecraft.player == null) return;
         List<Station> stations = Station.alphabetical(WorkstationSatchel.carried(minecraft.player));
         if (stations.isEmpty()) {
-            minecraft.player.displayClientMessage(Component.translatable("message.fuoadditions.workstation_satchel.empty"), true);
+            minecraft.player.displayClientMessage(Component.translatable("message.fuoadditions.workstation_satchel.empty").withStyle(ChatFormatting.RED), true);
         } else if (stations.size() == 1) {
             playOpenSound(minecraft);
             choose(stations.get(0));

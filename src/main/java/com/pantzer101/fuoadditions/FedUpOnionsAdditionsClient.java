@@ -48,6 +48,7 @@ public class FedUpOnionsAdditionsClient {
         container.getEventBus().addListener(StarfallClient::clientSetup);
         container.getEventBus().addListener(StarfallClient::registerGuiLayers);
         NeoForge.EVENT_BUS.addListener(StarfallClient::onComputeFov);
+        NeoForge.EVENT_BUS.addListener(StarfallClient::onClientTick);
     }
 
     @SubscribeEvent

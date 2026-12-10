@@ -22,6 +22,7 @@ import net.minecraft.world.entity.player.Player;
 
 import javax.annotation.Nullable;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -81,6 +82,23 @@ public final class StarfallClient {
         int width = font.width(text);
         int y = graphics.guiHeight() - Math.max(Math.max(minecraft.gui.leftHeight, minecraft.gui.rightHeight) + 9, 68);
         graphics.drawStringWithBackdrop(font, text, (graphics.guiWidth() - width) / 2, y - 4, width, 0xFFFFFFFF);
+    }
+
+    private static boolean wasHoldingBow;
+
+    /** Switching to the bow while the Star Shower is charged says so, like when the recharge ends. */
+    public static void onClientTick(ClientTickEvent.Post event) {
+        Player player = Minecraft.getInstance().player;
+        boolean holding = player != null && (isBow(player.getMainHandItem()) || isBow(player.getOffhandItem()));
+        if (holding && !wasHoldingBow
+                && heldCooldown(player.getMainHandItem()) <= 0 && heldCooldown(player.getOffhandItem()) <= 0) {
+            Minecraft.getInstance().gui.setOverlayMessage(StarfallBowItem.readyMessage(), false);
+        }
+        wasHoldingBow = holding;
+    }
+
+    private static boolean isBow(ItemStack stack) {
+        return stack.is(FedUpOnionsAdditions.STARFALL_BOW.get());
     }
 
     private static int heldCooldown(ItemStack stack) {

@@ -3,6 +3,7 @@ package com.pantzer101.fuoadditions.homekey;
 import com.pantzer101.fuoadditions.Config;
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -18,15 +19,15 @@ public final class HomeKeyTeleport {
     public static boolean canStart(ServerPlayer player) {
         HomeLocation home = HomeData.get(player).orElse(null);
         if (home == null) {
-            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.unbound"), true);
+            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.unbound").withStyle(ChatFormatting.RED), true);
             return false;
         }
         if (player.getCooldowns().isOnCooldown(FedUpOnionsAdditions.HOME_KEY.get())) {
-            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.cooldown"), true);
+            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.cooldown").withStyle(ChatFormatting.RED), true);
             return false;
         }
         if (!Config.HOME_KEY_CROSS_DIMENSION.getAsBoolean() && !home.pos().dimension().equals(player.level().dimension())) {
-            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.wrong_dimension"), true);
+            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.wrong_dimension").withStyle(ChatFormatting.RED), true);
             return false;
         }
         return true;
@@ -39,13 +40,13 @@ public final class HomeKeyTeleport {
         HomeLocation home = HomeData.get(player).orElseThrow();
         ServerLevel target = player.server.getLevel(home.pos().dimension());
         if (target == null) {
-            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.missing_dimension"), true);
+            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.missing_dimension").withStyle(ChatFormatting.RED), true);
             return false;
         }
 
         BlockPos pos = home.pos().pos();
         if (!isClear(target, pos) || !isClear(target, pos.above())) {
-            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.blocked"), true);
+            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.blocked").withStyle(ChatFormatting.RED), true);
             return false;
         }
 

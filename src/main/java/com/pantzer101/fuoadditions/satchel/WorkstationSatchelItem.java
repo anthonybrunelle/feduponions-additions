@@ -29,7 +29,7 @@ public class WorkstationSatchelItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (WorkstationSatchel.stations(stack).isEmpty()) {
             if (!level.isClientSide) {
-                player.displayClientMessage(Component.translatable("message.fuoadditions.workstation_satchel.empty"), true);
+                player.displayClientMessage(Component.translatable("message.fuoadditions.workstation_satchel.empty").withStyle(ChatFormatting.RED), true);
             }
             return InteractionResultHolder.fail(stack);
         }

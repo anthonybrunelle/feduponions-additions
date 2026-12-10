@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -52,7 +53,7 @@ public final class HomeKeyChannels {
 
     private static void cancel(ServerPlayer player, String reasonKey) {
         if (CHANNELS.remove(player.getUUID()) != null) {
-            player.displayClientMessage(Component.translatable(reasonKey), true);
+            player.displayClientMessage(Component.translatable(reasonKey).withStyle(ChatFormatting.RED), true);
         }
     }
 

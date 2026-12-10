@@ -62,10 +62,10 @@ public class SatchelTests {
     @GameTest(template = "empty")
     public static void baseSatchelIsEmpty(GameTestHelper helper) {
         ItemStack leather = new ItemStack(Items.LEATHER);
-        ItemStack satchel = craft(helper, leather, new ItemStack(Items.STRING), leather,
-                leather, new ItemStack(Items.OAK_PLANKS), leather,
-                leather, new ItemStack(Items.IRON_INGOT), leather);
-        helper.assertTrue(satchel.is(WorkstationSatchel.SATCHEL.get()), "Leather, string, planks and iron should make a satchel");
+        ItemStack satchel = craft(helper, ItemStack.EMPTY, new ItemStack(Items.STRING), ItemStack.EMPTY,
+                leather, new ItemStack(FedUpOnionsAdditions.SEA_METAL_INGOT.get()), leather,
+                leather, leather, leather);
+        helper.assertTrue(satchel.is(WorkstationSatchel.SATCHEL.get()), "Leather, string and a Sea Metal Ingot should make a satchel");
         helper.assertTrue(WorkstationSatchel.stations(satchel).isEmpty(), "A new satchel should have no stations");
         helper.succeed();
     }

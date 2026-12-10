@@ -151,8 +151,15 @@ public class StarfallBowItem extends BowItem {
         stack.remove(FedUpOnionsAdditions.STARFALL_COOLDOWN.get());
         if (entity instanceof Player player) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.2f);
-            player.displayClientMessage(Component.translatable("message.fuoadditions.starfall_ready").withStyle(ChatFormatting.GOLD), true);
+            player.displayClientMessage(readyMessage(), true);
         }
+    }
+
+    /** "✦ Star Shower ✦ Ready!": when the recharge ends, and when you pick up a charged bow. */
+    static Component readyMessage() {
+        return Component.translatable("item.fuoadditions.starfall_bow.shower").withStyle(ChatFormatting.GOLD)
+                .append(Component.literal(" "))
+                .append(Component.translatable("message.fuoadditions.starfall_ready").withStyle(ChatFormatting.WHITE));
     }
 
     /** The recharge counting down shouldn't make the bow bob in your hand every few ticks. */
@@ -161,7 +168,7 @@ public class StarfallBowItem extends BowItem {
         return slotChanged || !ItemStack.isSameItem(oldStack, newStack);
     }
 
-    /** "✦ Star Shower ■■■■■■□□□□ 4s", drawn above the hotbar while the bow is held and recharging. */
+    /** "✦ Star Shower ✦ ■■■■■■□□□□ 4s", drawn above the hotbar while the bow is held and recharging. */
     static Component rechargeMessage(int cooldown) {
         int segments = 10;
         int filled = Math.round(segments * (1.0f - (float) cooldown / SHOWER_COOLDOWN));
@@ -174,7 +181,7 @@ public class StarfallBowItem extends BowItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         // Kept short; the recharge shows above the hotbar while held
-        tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.desc").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.shower").withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("item.fuoadditions.starfall_bow.full_draw").withStyle(ChatFormatting.GRAY)
+                .append(Component.translatable("item.fuoadditions.starfall_bow.shower").withStyle(ChatFormatting.GOLD)));
     }
 }
