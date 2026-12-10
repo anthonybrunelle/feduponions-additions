@@ -5,7 +5,6 @@ import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -122,10 +121,8 @@ public class FileServerBlock extends BaseEntityBlock {
             if (server.insertDrive()) {
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1f, 0.8f);
-                player.displayClientMessage(Component.translatable("message.fuoadditions.file_server.drive_added",
-                        server.getDriveCount(), FileServerBlockEntity.MAX_DRIVES, megabytes(server.getCapacity())), true);
             } else {
-                player.displayClientMessage(Component.translatable("message.fuoadditions.file_server.full"), true);
+                fail(level, pos); // all bays full
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -137,15 +134,12 @@ public class FileServerBlock extends BaseEntityBlock {
         FileServerBlockEntity server = serverAt(level, pos, state);
         if (!level.isClientSide && server != null) {
             if (server.getDriveCount() == 0) {
-                player.displayClientMessage(Component.translatable("message.fuoadditions.file_server.no_drives"), true);
+                fail(level, pos);
             } else if (server.removeDrive()) {
                 player.getInventory().placeItemBackInInventory(new ItemStack(FedUpOnionsAdditions.HARD_DRIVE.get()));
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1f, 0.8f);
-                player.displayClientMessage(Component.translatable("message.fuoadditions.file_server.drive_removed",
-                        server.getDriveCount(), FileServerBlockEntity.MAX_DRIVES, megabytes(server.getCapacity())), true);
             } else {
-                player.displayClientMessage(Component.translatable("message.fuoadditions.file_server.too_full",
-                        kilobytes(server.bytesBlockingRemoval())), true);
+                fail(level, pos); // the files wouldn't fit without it
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -179,11 +173,12 @@ public class FileServerBlock extends BaseEntityBlock {
         return super.playerWillDestroy(level, pos, state, player);
     }
 
-    static String megabytes(long bytes) {
-        return String.format("%.1f", bytes / 1_000_000.0);
+    /** A dull click when a drive can't go in or come out. */
+    private static void fail(Level level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 0.6f, 1.2f);
     }
 
-    static String kilobytes(long bytes) {
-        return String.valueOf((bytes + 999) / 1000);
+    static String megabytes(long bytes) {
+        return String.format("%.1f", bytes / 1_000_000.0);
     }
 }

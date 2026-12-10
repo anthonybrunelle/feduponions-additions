@@ -130,6 +130,31 @@ public class StarfallBowItem extends BowItem {
         } else if (power >= 1.0f && used % 3 == 0) {
             level.addParticle(sparkle, tip.x, tip.y, tip.z, 0, 0.02, 0);
         }
+        // Fully drawn with the shower ready: mark where it will land (only the shooter sees it)
+        if (power >= 1.0f && showerReady && used % 4 == 0 && user instanceof Player player && player.isLocalPlayer()) {
+            Vec3 landing = landingSpot(level, user);
+            if (landing != null) {
+                for (int i = 0; i < 16; i++) {
+                    double angle = i * Mth.TWO_PI / 16 + used * 0.05;
+                    level.addParticle(sparkle, landing.x + Math.cos(angle) * 1.2, landing.y + 0.1, landing.z + Math.sin(angle) * 1.2, 0, 0.01, 0);
+                }
+            }
+        }
+    }
+
+    /** Where a full-power shot would land, following the star arrow's flight (its gravity and drag); null if it flies too far. */
+    private static Vec3 landingSpot(Level level, LivingEntity user) {
+        Vec3 pos = new Vec3(user.getX(), user.getEyeY() - 0.1, user.getZ());
+        Vec3 velocity = user.getLookAngle().scale(ARROW_SPEED);
+        for (int tick = 0; tick < 200; tick++) {
+            Vec3 next = pos.add(velocity);
+            var hit = level.clip(new net.minecraft.world.level.ClipContext(pos, next, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, user));
+            if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) return hit.getLocation();
+            pos = next;
+            velocity = velocity.scale(0.99).subtract(0, StarArrow.GRAVITY, 0);
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ star shower recharge

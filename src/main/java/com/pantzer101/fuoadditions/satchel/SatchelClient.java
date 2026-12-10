@@ -72,7 +72,13 @@ public final class SatchelClient {
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BUNDLE_DROP_CONTENTS, 1.0f, 0.8f));
     }
 
+    /** The station opened last (this session): a quick tap of the key reopens it. */
+    private static Station lastStation;
+    /** Let go of the key within this many ticks without pointing at anything = a tap. */
+    private static final int TAP_TICKS = 5;
+
     private static void choose(Station station) {
+        lastStation = station;
         PacketDistributor.sendToServer(new OpenStationPayload(station.id()));
     }
 
@@ -88,6 +94,7 @@ public final class SatchelClient {
 
         private final List<Station> stations;
         private boolean fromKey; // true while the key that opened it is still held
+        private int age;
         private int hovered = -1;
 
         WheelScreen(List<Station> stations, boolean fromKey) {
@@ -103,6 +110,7 @@ public final class SatchelClient {
 
         @Override
         public void tick() {
+            age++;
             if (!fromKey) return;
             long window = Minecraft.getInstance().getWindow().getWindow();
             InputConstants.Key key = OPEN_SATCHEL.getKey();
@@ -111,6 +119,7 @@ public final class SatchelClient {
                     : InputConstants.isKeyDown(window, key.getValue());
             if (!held) {
                 if (hovered >= 0) pick(hovered);
+                else if (age <= TAP_TICKS && stations.contains(lastStation)) pick(stations.indexOf(lastStation)); // a tap: reopen the last one
                 else onClose(); // let go pointing at nothing: cancel
             }
         }
@@ -129,7 +138,9 @@ public final class SatchelClient {
                 boolean selected = i == hovered;
                 int half = selected ? 13 : 11;
                 graphics.fill(x - half, y - half, x + half, y + half, selected ? 0xC04ECDC4 : 0x90000000);
-                graphics.renderOutline(x - half, y - half, half * 2, half * 2, selected ? 0xFFFFFFFF : 0x60FFFFFF);
+                // The last-used station has a gold frame: tap the key to reopen it
+                int outline = selected ? 0xFFFFFFFF : stations.get(i) == lastStation ? 0xFFE0B040 : 0x60FFFFFF;
+                graphics.renderOutline(x - half, y - half, half * 2, half * 2, outline);
                 graphics.renderItem(stations.get(i).icon(), x - 8, y - 8);
             }
 

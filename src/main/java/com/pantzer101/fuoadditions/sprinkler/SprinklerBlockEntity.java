@@ -5,7 +5,15 @@ import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import java.util.UUID;
+
+import org.joml.Vector3f;
+
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -56,17 +64,66 @@ public class SprinklerBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SprinklerBlockEntity sprinkler) {
+        if (sprinkler.outlineTicks > 0) sprinkler.drawOutline((ServerLevel) level);
         if (--sprinkler.cooldown > 0) return;
         sprinkler.cooldown = ServerConfig.SPRINKLER_INTERVAL_TICKS.getAsInt();
 
-        int cost = ServerConfig.SPRINKLER_WATER_PER_SPRAY.getAsInt();
-        boolean running = !level.hasNeighborSignal(pos) // redstone turns it off
-                && sprinkler.tank.drain(cost, IFluidHandler.FluidAction.SIMULATE).getAmount() >= cost;
+        // Out in the rain it slowly fills itself
+        int rain = ServerConfig.SPRINKLER_RAIN_WATER.getAsInt();
+        if (rain > 0 && level.isRainingAt(pos.above())) {
+            sprinkler.tank.fill(new FluidStack(Fluids.WATER, rain), IFluidHandler.FluidAction.EXECUTE);
+        }
+
+        boolean running = sprinkler.status() == Status.RUNNING;
         sprinkler.updateWaterTicket(running);
         if (!running) return;
 
-        sprinkler.tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
+        sprinkler.tank.drain(ServerConfig.SPRINKLER_WATER_PER_SPRAY.getAsInt(), IFluidHandler.FluidAction.EXECUTE);
         sprinkler.spray((ServerLevel) level, pos);
+    }
+
+    public enum Status { RUNNING, POWERED, DRY }
+
+    /** Whether it sprays next time: a redstone signal turns it off, and it needs enough water for a spray. */
+    public Status status() {
+        if (level != null && level.hasNeighborSignal(worldPosition)) return Status.POWERED;
+        int cost = ServerConfig.SPRINKLER_WATER_PER_SPRAY.getAsInt();
+        return tank.getFluidAmount() >= cost ? Status.RUNNING : Status.DRY;
+    }
+
+    // ------------------------------------------------------------------ showing the area
+
+    private static final int OUTLINE_TICKS = 100;
+    private static final DustParticleOptions OUTLINE = new DustParticleOptions(new Vector3f(0.35f, 0.7f, 1.0f), 1.0f);
+    private int outlineTicks;
+    private UUID outlineViewer;
+
+    /** Outlines the watered area for a few seconds, for this player only. */
+    public void showArea(ServerPlayer player) {
+        outlineTicks = OUTLINE_TICKS;
+        outlineViewer = player.getUUID();
+    }
+
+    private void drawOutline(ServerLevel level) {
+        if (--outlineTicks % 10 != 0) return;
+        if (!(level.getPlayerByUUID(outlineViewer) instanceof ServerPlayer viewer)) {
+            outlineTicks = 0;
+            return;
+        }
+        int r = ServerConfig.SPRINKLER_RADIUS.getAsInt();
+        double minX = worldPosition.getX() - r, maxX = worldPosition.getX() + r + 1;
+        double minZ = worldPosition.getZ() - r, maxZ = worldPosition.getZ() + r + 1;
+        double y = worldPosition.getY() + 0.1;
+        for (double d = 0; d <= maxX - minX; d += 0.5) {
+            outlinePoint(level, viewer, minX + d, y, minZ);
+            outlinePoint(level, viewer, minX + d, y, maxZ);
+            outlinePoint(level, viewer, minX, y, minZ + d);
+            outlinePoint(level, viewer, maxX, y, minZ + d);
+        }
+    }
+
+    private static void outlinePoint(ServerLevel level, ServerPlayer viewer, double x, double y, double z) {
+        level.sendParticles(viewer, OUTLINE, true, x, y, z, 1, 0, 0, 0, 0);
     }
 
     /**

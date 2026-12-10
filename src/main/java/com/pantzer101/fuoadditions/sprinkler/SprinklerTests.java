@@ -65,6 +65,18 @@ public class SprinklerTests {
         });
     }
 
+    /** The status shown on click: running, off by redstone, or out of water. */
+    @GameTest(template = "empty")
+    public static void reportsStatus(GameTestHelper helper) {
+        SprinklerBlockEntity sprinkler = setUp(helper, 1000);
+        helper.assertTrue(sprinkler.status() == SprinklerBlockEntity.Status.RUNNING, "Should be running with water");
+        sprinkler.tank.drain(1000, IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(sprinkler.status() == SprinklerBlockEntity.Status.DRY, "Should be dry without water");
+        helper.setBlock(new BlockPos(2, 1, 1), Blocks.REDSTONE_BLOCK);
+        helper.assertTrue(sprinkler.status() == SprinklerBlockEntity.Status.POWERED, "Should be off with redstone");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void redstoneTurnsItOff(GameTestHelper helper) {
         helper.setBlock(new BlockPos(2, 1, 1), Blocks.REDSTONE_BLOCK);

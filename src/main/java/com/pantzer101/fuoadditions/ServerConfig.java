@@ -69,6 +69,10 @@ public class ServerConfig {
             .comment("Water used per spray, in millibuckets")
             .defineInRange("waterPerSpray", 10, 0, 1000);
 
+    public static final ModConfigSpec.IntValue SPRINKLER_RAIN_WATER = BUILDER
+            .comment("Water a Sprinkler out in the rain collects between sprays, in millibuckets (0 = none)")
+            .defineInRange("rainWater", 25, 0, 1000);
+
     // [starfallBow]
     public static final ModConfigSpec.IntValue SHOWER_COOLDOWN_SECONDS = BUILDER
             .pop()

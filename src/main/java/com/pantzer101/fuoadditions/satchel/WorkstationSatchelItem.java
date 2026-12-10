@@ -1,7 +1,10 @@
 package com.pantzer101.fuoadditions.satchel;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -51,10 +54,19 @@ public class WorkstationSatchelItem extends Item {
         Set<Station> stations = WorkstationSatchel.stations(stack);
         if (stations.isEmpty()) {
             tooltip.add(Component.translatable("tooltip.fuoadditions.workstation_satchel.empty").withStyle(ChatFormatting.GRAY));
-            return;
+        } else if (flag.isAdvanced()) {
+            // F3+H: names too, under the icons
+            for (Station station : Station.alphabetical(stations)) {
+                tooltip.add(Component.literal(" ").append(station.blockName()).withStyle(ChatFormatting.GRAY));
+            }
         }
-        for (Station station : Station.alphabetical(stations)) {
-            tooltip.add(Component.literal(" ").append(station.blockName()).withStyle(ChatFormatting.GRAY));
-        }
+    }
+
+    /** The packed stations as a row of icons. */
+    @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        Set<Station> stations = WorkstationSatchel.stations(stack);
+        if (stations.isEmpty()) return Optional.empty();
+        return Optional.of(new StationIcons(Station.alphabetical(stations).stream().map(Station::icon).toList()));
     }
 }

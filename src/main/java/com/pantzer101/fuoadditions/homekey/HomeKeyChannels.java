@@ -39,7 +39,7 @@ public final class HomeKeyChannels {
         if (!hasKey(player) || !HomeKeyTeleport.canStart(player)) return;
 
         CHANNELS.put(player.getUUID(), new Channel(player.position(), new int[] {0}));
-        player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.channeling"), true);
+        player.displayClientMessage(progress(0), true);
     }
 
     /** True if the player carries a Home Key anywhere: inventory, offhand, or Curios slots. */
@@ -47,7 +47,7 @@ public final class HomeKeyChannels {
         HomeKeyItem key = FedUpOnionsAdditions.HOME_KEY.get();
         if (player.getInventory().contains(stack -> stack.is(key))) return true;
         return CuriosApi.getCuriosInventory(player)
-                .flatMap(inv -> inv.findFirstCurio(key))
+                .flatMap(inv -> inv.findFirstCurio(stack -> stack.is(key)))
                 .isPresent();
     }
 
@@ -72,12 +72,25 @@ public final class HomeKeyChannels {
             level.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY() + 1, player.getZ(), 4, 0.4, 0.6, 0.4, 0.5);
         }
 
-        if (++channel.ticks()[0] < HomeKeyTeleport.channelTicks()) return;
+        int ticks = ++channel.ticks()[0];
+        if (ticks < HomeKeyTeleport.channelTicks()) {
+            if (ticks % 2 == 0) player.displayClientMessage(progress(ticks), true);
+            return;
+        }
 
         CHANNELS.remove(player.getUUID());
         if (hasKey(player)) {
             HomeKeyTeleport.teleport(player);
         }
+    }
+
+    /** "Returning home... ■■■■■□□□□□": fills up as the channel goes. */
+    static Component progress(int ticks) {
+        int segments = 10;
+        int filled = Math.min(segments, Math.round(segments * (float) ticks / HomeKeyTeleport.channelTicks()));
+        return Component.translatable("message.fuoadditions.home_key.channeling")
+                .append(Component.literal(" " + "■".repeat(filled)).withStyle(ChatFormatting.AQUA))
+                .append(Component.literal("■".repeat(segments - filled)).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     @SubscribeEvent

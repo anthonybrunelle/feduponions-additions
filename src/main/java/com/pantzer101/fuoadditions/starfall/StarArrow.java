@@ -26,6 +26,8 @@ import net.minecraft.world.phys.Vec3;
 public class StarArrow extends AbstractArrow {
     private static final EntityDataAccessor<Boolean> SHOWER = SynchedEntityData.defineId(StarArrow.class, EntityDataSerializers.BOOLEAN);
     private static final int MAX_FLIGHT_TICKS = 200;
+    /** Vanilla arrows: 0.05. The bow's landing marker follows the same curve. */
+    static final double GRAVITY = 0.02;
 
     public StarArrow(EntityType<? extends StarArrow> type, Level level) {
         super(type, level);
@@ -54,7 +56,7 @@ public class StarArrow extends AbstractArrow {
 
     @Override
     protected double getDefaultGravity() {
-        return 0.02; // vanilla arrows: 0.05
+        return GRAVITY;
     }
 
     @Override

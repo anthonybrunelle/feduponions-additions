@@ -3,7 +3,9 @@ package com.pantzer101.fuoadditions.sprinkler;
 import com.mojang.serialization.MapCodec;
 import com.pantzer101.fuoadditions.FedUpOnionsAdditions;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -76,12 +78,17 @@ public class SprinklerBlock extends BaseEntityBlock {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    // Empty hand: show the water level
+    // Empty hand: show the water level and whether it's running, and outline the area it waters
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof SprinklerBlockEntity sprinkler) {
+        if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof SprinklerBlockEntity sprinkler) {
+            var status = sprinkler.status();
             player.displayClientMessage(Component.translatable("message.fuoadditions.sprinkler.water",
-                    sprinkler.tank.getFluidAmount(), sprinkler.tank.getCapacity()), true);
+                    sprinkler.tank.getFluidAmount(), sprinkler.tank.getCapacity())
+                    .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(Component.translatable("message.fuoadditions.sprinkler." + status.name().toLowerCase(java.util.Locale.ROOT))
+                            .withStyle(status == SprinklerBlockEntity.Status.RUNNING ? ChatFormatting.AQUA : ChatFormatting.RED)), true);
+            sprinkler.showArea(serverPlayer);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

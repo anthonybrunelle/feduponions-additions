@@ -23,7 +23,10 @@ public final class HomeKeyTeleport {
             return false;
         }
         if (player.getCooldowns().isOnCooldown(FedUpOnionsAdditions.HOME_KEY.get())) {
-            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.cooldown").withStyle(ChatFormatting.RED), true);
+            int total = ServerConfig.HOME_KEY_COOLDOWN_SECONDS.getAsInt() * 20;
+            int seconds = (int) Math.ceil(player.getCooldowns().getCooldownPercent(FedUpOnionsAdditions.HOME_KEY.get(), 0f) * total / 20.0);
+            player.displayClientMessage(Component.translatable("message.fuoadditions.home_key.cooldown").withStyle(ChatFormatting.RED)
+                    .append(Component.literal(" " + seconds + "s").withStyle(ChatFormatting.GRAY)), true);
             return false;
         }
         if (!ServerConfig.HOME_KEY_CROSS_DIMENSION.getAsBoolean() && !home.pos().dimension().equals(player.level().dimension())) {

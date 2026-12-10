@@ -42,6 +42,8 @@ public class FedUpOnionsAdditionsClient {
         SatchelClient.init();
         container.getEventBus().addListener(SatchelClient::registerKeys);
         NeoForge.EVENT_BUS.addListener(SatchelClient::onClientTick);
+        container.getEventBus().addListener((net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent event) ->
+                event.register(com.pantzer101.fuoadditions.satchel.StationIcons.class, com.pantzer101.fuoadditions.satchel.StationIcons.Client::new));
 
         // RGB Lamp tinting
         container.getEventBus().addListener(RgbLampClient::registerBlockColors);
