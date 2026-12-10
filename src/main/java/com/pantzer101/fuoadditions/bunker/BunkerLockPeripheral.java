@@ -13,7 +13,7 @@ import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
- * Lua API for a bunker's Vault Lock. Peripheral type: "bunker_lock".
+ * Lua API for a Bunker Lock. Peripheral type: "bunker_lock".
  * A computer next to the lock also gets a read-only /bunker folder with the clue files,
  * and a /startup folder with the VAULT-OS file browser, which runs on boot.
  *

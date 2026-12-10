@@ -3,12 +3,13 @@
   "category": "redstone",
   "pattern": [
     "IDI",
-    "IDI",
+    "ICI",
     "IDI"
   ],
   "key": {
     "I": { "item": "fuoadditions:sea_metal_ingot" },
-    "D": { "item": "computercraft:disk_drive" }
+    "D": { "item": "computercraft:disk_drive" },
+    "C": { "item": "fuoadditions:circuit_board" }
   },
   "result": {
     "id": "fuoadditions:file_server",

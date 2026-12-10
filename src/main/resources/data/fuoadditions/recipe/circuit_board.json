@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CDC",
+    "GSG",
+    "III"
+  ],
+  "key": {
+    "C": { "item": "minecraft:copper_ingot" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "I": { "item": "fuoadditions:sea_metal_ingot" },
+    "S": { "item": "fuoadditions:sea_glass" },
+    "D": { "item": "minecraft:diamond" }
+  },
+  "result": { "id": "fuoadditions:circuit_board", "count": 1 }
+}

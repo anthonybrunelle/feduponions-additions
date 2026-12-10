@@ -209,7 +209,7 @@ public class BunkerTests {
             helper.assertTrue(miningSpeed(helper, new BlockPos(0, 1, 4)) > 0, "Unsealed walls should be mineable");
             boolean lockDropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(LOCK)).inflate(3))
                     .stream().anyMatch(item -> item.getItem().is(FedUpOnionsAdditions.BUNKER_LOCK_ITEM.get()));
-            helper.assertFalse(lockDropped, "The Vault Lock shouldn't drop");
+            helper.assertFalse(lockDropped, "The Bunker Lock shouldn't drop");
             helper.assertBlockPresent(Blocks.BARREL, new BlockPos(1, 1, 6));
             boolean computerDropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(COMPUTER)).inflate(3))
                     .stream().anyMatch(item -> BuiltInRegistries.ITEM.getKey(item.getItem().getItem()).getNamespace().equals("computercraft"));

@@ -8,7 +8,7 @@
   ],
   "key": {
     "T": { "item": "fuoadditions:sea_glass_shard" },
-    "R": { "item": "minecraft:redstone" },
+    "R": { "item": "fuoadditions:circuit_board" },
     "G": { "item": "minecraft:gold_ingot" }
   },
   "result": {

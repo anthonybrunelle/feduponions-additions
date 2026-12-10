@@ -33,7 +33,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
  *  z=6  W e m s W    e = End City barrel, m = bunker supplies (this mod), s = dungeon, Ancient City or buried treasure barrel
  *  z=5  W . . . W
  *  z=4  W . . . W
- *  z=3  W W C W W    C = CC computer set into the wall, with the Vault Lock right above it
+ *  z=3  W W C W W    C = CC computer set into the wall, with the Bunker Lock right above it
  *  z=2    . . .
  *  z=1    . . .      small room in front, 3 tall, lit
  *  z=0    l . .      l = lantern

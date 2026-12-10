@@ -15,7 +15,7 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 /**
  * A bunker's computer is set into its wall, so it's as unbreakable as the wall until the bunker opens.
- * A computer counts as the bunker's when it touches a Vault Lock. Creative players can still break it.
+ * A computer counts as the bunker's when it touches a Bunker Lock. Creative players can still break it.
  */
 public final class BunkerProtection {
     private BunkerProtection() {}

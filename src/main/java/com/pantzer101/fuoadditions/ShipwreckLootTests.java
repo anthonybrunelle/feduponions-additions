@@ -48,6 +48,28 @@ public class ShipwreckLootTests {
     }
 
     @GameTest(template = "empty")
+    public static void brokenCircuitBoardsInChests(GameTestHelper helper) {
+        Item board = FedUpOnionsAdditions.BROKEN_CIRCUIT_BOARD.get();
+        for (String chest : new String[] { "chests/simple_dungeon", "chests/abandoned_mineshaft", "chests/stronghold_corridor",
+                "chests/stronghold_crossing", "chests/ancient_city", "chests/shipwreck_supply" }) {
+            helper.assertTrue(rollMany(helper, chest, 200).contains(board), "200 " + chest + " chests never had a Broken Circuit Board");
+        }
+        helper.assertFalse(rollMany(helper, "chests/village/village_weaponsmith", 200).contains(board), "Only the listed chests get boards");
+        // The mod's own bunker barrels
+        var level = helper.getLevel();
+        var bunker = level.getServer().reloadableRegistries().getLootTable(
+                ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "chests/bunker_supplies")));
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, helper.absoluteVec(Vec3.ZERO))
+                .create(LootContextParamSets.CHEST);
+        boolean inBunker = false;
+        for (int i = 0; i < 100 && !inBunker; i++) {
+            inBunker = bunker.getRandomItems(params).stream().anyMatch(stack -> stack.is(board));
+        }
+        helper.assertTrue(inBunker, "100 bunker supply barrels never had a Broken Circuit Board");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void supplyChestsHaveSeaLoot(GameTestHelper helper) {
         Set<Item> seen = rollMany(helper, "chests/shipwreck_supply", 300);
         for (Item item : new Item[] { FedUpOnionsAdditions.SEA_GLASS_SHARD.get(), FedUpOnionsAdditions.RAW_SEA_METAL.get(),

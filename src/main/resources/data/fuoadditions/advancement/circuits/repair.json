@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:root",
+  "display": {
+    "icon": { "id": "fuoadditions:circuit_board" },
+    "title": { "translate": "advancements.fuoadditions.circuits.repair.title" },
+    "description": { "translate": "advancements.fuoadditions.circuits.repair.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:recipe_crafted", "conditions": { "recipe_id": "fuoadditions:circuit_board_from_salvage" } }
+  }
+}

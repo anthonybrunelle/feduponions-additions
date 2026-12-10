@@ -278,6 +278,10 @@ public class FedUpOnionsAdditions {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CINDER_SENTRY_SPAWN_EGG =
             ITEMS.registerItem("cinder_sentry_spawn_egg", props -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     CINDER_SENTRY, 0x5A1E12, 0xFF8A1E, props));
+    /** Salvaged from robots (Bunker Guards, Cinder Sentries); a crafting part for robot gear. */
+    public static final DeferredItem<Item> BROKEN_CIRCUIT_BOARD = ITEMS.registerSimpleItem("broken_circuit_board");
+    /** A Broken Circuit Board repaired with copper and redstone; a crafting part. */
+    public static final DeferredItem<Item> CIRCUIT_BOARD = ITEMS.registerSimpleItem("circuit_board");
 
     /** Unbreakable like bedrock, can't be pushed, and mobs can't spawn on it. */
     private static BlockBehaviour.Properties bunkerProperties() {
@@ -332,6 +336,8 @@ public class FedUpOnionsAdditions {
                 output.accept(END_STONE_PRISMATIC_ORE_ITEM.get());
                 output.accept(FILE_SERVER_ITEM.get());
                 output.accept(HARD_DRIVE.get());
+                output.accept(BROKEN_CIRCUIT_BOARD.get());
+                output.accept(CIRCUIT_BOARD.get());
                 output.accept(STORAGE_CRATE_ITEM.get());
                 output.accept(BUNKER_WALL_ITEM.get());
                 output.accept(BUNKER_LOCK_ITEM.get());

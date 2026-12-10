@@ -4,8 +4,7 @@
   "ingredients": [
     { "item": "fuoadditions:sea_metal_ingot" }, { "item": "fuoadditions:sea_metal_ingot" },
     { "item": "fuoadditions:sea_metal_ingot" }, { "item": "fuoadditions:sea_metal_ingot" },
-    { "item": "minecraft:amethyst_shard" }, { "item": "minecraft:amethyst_shard" },
-    { "item": "minecraft:amethyst_shard" }, { "item": "minecraft:amethyst_shard" },
+    { "item": "minecraft:echo_shard" }, { "item": "minecraft:echo_shard" },
     { "item": "minecraft:nether_star" }
   ],
   "result": { "id": "fuoadditions:raw_tidestar", "count": 1 }

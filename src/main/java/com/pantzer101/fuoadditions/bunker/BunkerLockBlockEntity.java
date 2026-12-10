@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The bunker's Vault Lock. Holds the puzzle (from a seed, so it never changes),
+ * The Bunker Lock. Holds the puzzle (from a seed, so it never changes),
  * checks answers, and opens the bunker when the right one comes in.
  */
 public class BunkerLockBlockEntity extends BlockEntity {

@@ -6,7 +6,7 @@
     "AB"
   ],
   "key": {
-    "B": { "item": "minecraft:stone" },
+    "B": { "item": "minecraft:diorite" },
     "A": { "item": "minecraft:clay" }
   },
   "result": {

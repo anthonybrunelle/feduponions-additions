@@ -51,7 +51,7 @@
   "tooltip.fuoadditions.file_server.id": "Server ID: %s",
   "block.fuoadditions.storage_crate": "Storage Crate",
   "block.fuoadditions.bunker_wall": "Bunker Wall",
-  "block.fuoadditions.bunker_lock": "Vault Lock",
+  "block.fuoadditions.bunker_lock": "Bunker Lock",
   "message.fuoadditions.storage_crate.too_full": "Too full to break safely. Sneak while breaking to spill everything anyway.",
 
   "tooltip.fuoadditions.home_key.unbound": "Sneak and use to set your home where you stand",
@@ -119,6 +119,8 @@
   "entity.fuoadditions.bunker_guard": "Bunker Guard",
   "item.fuoadditions.bunker_guard_spawn_egg": "Bunker Guard Spawn Egg",
   "entity.fuoadditions.cinder_sentry": "Cinder Sentry",
+  "item.fuoadditions.broken_circuit_board": "Broken Circuit Board",
+  "item.fuoadditions.circuit_board": "Circuit Board",
   "item.fuoadditions.cinder_sentry_spawn_egg": "Cinder Sentry Spawn Egg",
   "item.fuoadditions.workstation_satchel": "Workstation Satchel",
   "message.fuoadditions.workstation_satchel.empty": "This satchel is empty!",
@@ -138,7 +140,7 @@
   "advancements.fuoadditions.tidestar_armor.title": "Cover Me in Starlight",
   "advancements.fuoadditions.tidestar_armor.description": "Have a full set of Tidestar armor",
   "advancements.fuoadditions.bunker.connect.title": "Hacker Voice",
-  "advancements.fuoadditions.bunker.connect.description": "Hook a computer up to a bunker's Vault Lock",
+  "advancements.fuoadditions.bunker.connect.description": "Hook a computer up to a bunker's lock",
   "advancements.fuoadditions.bunker.open.title": "I'm In",
   "advancements.fuoadditions.bunker.open.description": "Crack a bunker's lock",
   "advancements.fuoadditions.bunker.template.title": "Smithing Secrets",
@@ -150,5 +152,9 @@
   "advancements.fuoadditions.starfall.comet.title": "Extinction Event",
   "advancements.fuoadditions.starfall.comet.description": "Finish off a mob with a Star Shower's comet",
   "advancements.fuoadditions.geodude.title": "Geo-Dude!",
-  "advancements.fuoadditions.geodude.description": "Find a giant Geodude in the mountains"
+  "advancements.fuoadditions.geodude.description": "Find a giant Geodude in the mountains",
+  "advancements.fuoadditions.circuits.repair.title": "Good as New",
+  "advancements.fuoadditions.circuits.repair.description": "Repair a Broken Circuit Board with copper and redstone",
+  "advancements.fuoadditions.circuits.scratch.title": "Built from Scratch",
+  "advancements.fuoadditions.circuits.scratch.description": "Craft a Circuit Board without salvage"
 }

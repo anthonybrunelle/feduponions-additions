@@ -1,0 +1,14 @@
+{
+  "parent": "fuoadditions:root",
+  "display": {
+    "icon": { "id": "minecraft:diamond" },
+    "title": { "translate": "advancements.fuoadditions.circuits.scratch.title" },
+    "description": { "translate": "advancements.fuoadditions.circuits.scratch.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:recipe_crafted", "conditions": { "recipe_id": "fuoadditions:circuit_board" } }
+  }
+}
