@@ -1,6 +1,11 @@
 package com.pantzer101.fuoadditions.crate;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -57,6 +62,29 @@ public class CrateItemHandler extends ItemStackHandler {
 
     public void clear() {
         for (int i = 0; i < getSlots(); i++) stacks.set(i, ItemStack.EMPTY);
+    }
+
+    /** Merges matching items into as few slots as possible, then orders them A–Z by name (as shown, so renamed items use their new name), fullest first. */
+    public void sort() {
+        List<ItemStack> merged = new ArrayList<>();
+        for (int i = 0; i < getSlots(); i++) {
+            ItemStack stack = getStackInSlot(i).copy();
+            for (ItemStack into : merged) {
+                if (stack.isEmpty()) break;
+                if (!ItemStack.isSameItemSameComponents(into, stack)) continue;
+                int amount = Math.min(limitFor(into) - into.getCount(), stack.getCount());
+                into.grow(amount);
+                stack.shrink(amount);
+            }
+            if (!stack.isEmpty()) merged.add(stack);
+        }
+        merged.sort(Comparator.comparing((ItemStack s) -> s.getHoverName().getString(), String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).toString())
+                .thenComparing(s -> s.getComponentsPatch().toString())
+                .thenComparing(Comparator.comparingInt(ItemStack::getCount).reversed()));
+        clear();
+        for (int i = 0; i < merged.size(); i++) stacks.set(i, merged.get(i));
+        onContentsChanged(0);
     }
 
     @Override

@@ -34,6 +34,11 @@ public class FedUpOnionsAdditionsClient {
         // Chime when the game reaches the main menu
         NeoForge.EVENT_BUS.addListener(LoadChime::onScreenRender);
 
+        // Mass Storage Crate: sort key (middle-click by default)
+        container.getEventBus().addListener(StorageCrateScreen::registerKeys);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, StorageCrateScreen::onMouseClick);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, StorageCrateScreen::onKeyPress);
+
         // Home Key keybind
         container.getEventBus().addListener(HomeKeyClient::registerKeys);
         NeoForge.EVENT_BUS.addListener(HomeKeyClient::onClientTick);

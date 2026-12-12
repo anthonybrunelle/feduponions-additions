@@ -31,6 +31,27 @@ public class CrateTests {
         return (StorageCrateBlockEntity) helper.getBlockEntity(CRATE);
     }
 
+    /** Sorting (middle-click) merges split stacks and packs slots in item order, with no items lost. */
+    @GameTest(template = "empty")
+    public static void sortMergesAndOrders(GameTestHelper helper) {
+        var crate = placeCrate(helper);
+        CrateItemHandler items = crate.items();
+        items.setStackInSlot(5, new ItemStack(Items.STONE, 300));
+        items.setStackInSlot(9, new ItemStack(Items.DIRT, 200));
+        items.setStackInSlot(20, new ItemStack(Items.STONE, 900)); // 1200 stone: one full slot of 1024 + 176
+        items.setStackInSlot(40, new ItemStack(Items.DIAMOND, 7));
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var menu = new StorageCrateMenu(0, player.getInventory(), crate);
+        helper.assertTrue(menu.clickMenuButton(player, StorageCrateMenu.SORT_BUTTON), "The sort button wasn't handled");
+
+        var order = java.util.stream.IntStream.range(0, 5).mapToObj(items::getStackInSlot)
+                .map(s -> s.getCount() + " " + s.getItem()).toList();
+        // A–Z by name: Diamond, Dirt, Stone (fullest first)
+        helper.assertTrue(order.equals(List.of("7 minecraft:diamond", "200 minecraft:dirt", "1024 minecraft:stone",
+                "176 minecraft:stone", "0 minecraft:air")), "Unexpected order after sorting: " + order);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void slotsHold1024Or16(GameTestHelper helper) {
         CrateItemHandler items = placeCrate(helper).items();

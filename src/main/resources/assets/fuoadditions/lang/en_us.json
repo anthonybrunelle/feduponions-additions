@@ -83,6 +83,7 @@
 
   "key.categories.fuoadditions": "FedUpOnion's Additions",
   "key.fuoadditions.use_home_key": "Use Home Key",
+  "key.fuoadditions.sort_crate": "Sort Mass Storage Crate",
 
   "fuoadditions.configuration.title": "FedUpOnion's Additions Configs",
   "fuoadditions.configuration.section.fuoadditions.client.toml": "Client Settings",

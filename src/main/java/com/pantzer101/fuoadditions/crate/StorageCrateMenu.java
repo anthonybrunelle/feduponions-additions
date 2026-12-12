@@ -24,7 +24,11 @@ public class StorageCrateMenu extends AbstractContainerMenu {
     private static final int CRATE_SLOTS = CrateItemHandler.SLOTS;
     private static final int PLAYER_SLOTS_END = CRATE_SLOTS + 36;
 
+    /** Menu button id the screen sends (vanilla's button-click packet) to sort the crate. */
+    public static final int SORT_BUTTON = 0;
+
     private final ContainerLevelAccess access;
+    private final CrateItemHandler items;
 
     /** Client side: the contents arrive from the server through normal menu syncing. */
     public StorageCrateMenu(int id, Inventory inventory, RegistryFriendlyByteBuf extraData) {
@@ -39,6 +43,7 @@ public class StorageCrateMenu extends AbstractContainerMenu {
     private StorageCrateMenu(int id, Inventory inventory, CrateItemHandler items, ContainerLevelAccess access) {
         super(FedUpOnionsAdditions.STORAGE_CRATE_MENU.get(), id);
         this.access = access;
+        this.items = items;
 
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < 9; col++) {
@@ -59,6 +64,15 @@ public class StorageCrateMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return stillValid(access, player, FedUpOnionsAdditions.STORAGE_CRATE.get());
+    }
+
+    /** Middle-click in the crate's slots sorts it (the screen sends SORT_BUTTON). */
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id != SORT_BUTTON) return false;
+        items.sort();
+        access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1.0f));
+        return true;
     }
 
     @Override
