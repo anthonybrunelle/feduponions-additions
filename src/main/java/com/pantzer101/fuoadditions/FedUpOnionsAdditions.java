@@ -349,6 +349,8 @@ public class FedUpOnionsAdditions {
                     CINDER_SENTRY, 0x5A1E12, 0xFF8A1E, props));
     /** Salvaged from robots (Bunker Guards, Cinder Sentries); a crafting part for robot gear. */
     public static final DeferredItem<Item> BROKEN_CIRCUIT_BOARD = ITEMS.registerSimpleItem("broken_circuit_board");
+    /** Dropped by wither skeletons that don't drop their skull; 9 craft a Wither Skeleton Skull. */
+    public static final DeferredItem<Item> WITHER_SKULL_FRAGMENT = ITEMS.registerSimpleItem("wither_skull_fragment");
     /** A Broken Circuit Board repaired with copper and redstone; a crafting part. */
     public static final DeferredItem<Item> CIRCUIT_BOARD = ITEMS.registerSimpleItem("circuit_board");
 
@@ -420,6 +422,7 @@ public class FedUpOnionsAdditions {
                 output.accept(HARD_DRIVE.get());
                 output.accept(BROKEN_CIRCUIT_BOARD.get());
                 output.accept(CIRCUIT_BOARD.get());
+                output.accept(WITHER_SKULL_FRAGMENT.get());
                 output.accept(STORAGE_CRATE_ITEM.get());
                 output.accept(BUNKER_WALL_ITEM.get());
                 output.accept(BUNKER_LOCK_ITEM.get());
@@ -465,6 +468,7 @@ public class FedUpOnionsAdditions {
                         net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE));
         NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.tidestar.TidestarArmorItem::onChangeTarget);
         NeoForge.EVENT_BUS.addListener(com.pantzer101.fuoadditions.monument.GeodudeSpots::onPlayerTick);
+        com.pantzer101.fuoadditions.wither.WitherTweaks.register();
 
         // Lets CC: Tweaked computers use File Servers
         modEventBus.addListener(FileServerPeripheral::registerCapability);

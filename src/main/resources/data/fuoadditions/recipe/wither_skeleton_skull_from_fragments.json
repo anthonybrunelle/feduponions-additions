@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["###", "###", "###"],
+  "key": { "#": { "item": "fuoadditions:wither_skull_fragment" } },
+  "result": { "id": "minecraft:wither_skeleton_skull", "count": 1 }
+}
