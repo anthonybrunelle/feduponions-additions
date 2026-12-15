@@ -40,10 +40,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * armor         3/8/6/3     4/9/7/4      (helmet/chest/legs/boots)
  * toughness     3           4
  * knockback res 0.1         0.15
- * durability    x37         x45 (armor), 2031 -> 2600 (tools)
- * mining speed  9           10.5
- * damage bonus  4           5            (sword 8 -> 9, axe 10 -> 11)
- * enchantability 15         18
+ * durability    x37 / 2031  unbreakable  (the durability values below are still required, but never get used up)
+ * mining speed  9           11
+ * damage bonus  4           6            (sword 8 -> 10, axe 10 -> 12, pickaxe 6 -> 8, shovel 6.5 -> 8.5)
+ * enchantability 15         18           (tools and armor)
  * </pre>
  */
 public final class TidestarGear {
@@ -69,7 +69,7 @@ public final class TidestarGear {
             0.15f));
     private static final int ARMOR_DURABILITY = 45;
 
-    public static final Tier TIER = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2600, 10.5f, 5.0f, 18,
+    public static final Tier TIER = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2600, 11.0f, 6.0f, 18,
             () -> Ingredient.of(FedUpOnionsAdditions.TIDESTAR_INGOT.get()));
 
     public static final DeferredItem<TidestarArmorItem> HELMET = armor("tidestar_helmet", ArmorItem.Type.HELMET);
@@ -77,7 +77,7 @@ public final class TidestarGear {
     public static final DeferredItem<TidestarArmorItem> LEGGINGS = armor("tidestar_leggings", ArmorItem.Type.LEGGINGS);
     public static final DeferredItem<TidestarArmorItem> BOOTS = armor("tidestar_boots", ArmorItem.Type.BOOTS);
 
-    // Same attack/speed modifiers as the netherite tools; the tier adds one more damage
+    // Same attack/speed modifiers as the netherite tools; the tier adds two more damage
     public static final DeferredItem<SwordItem> SWORD = ITEMS.register("tidestar_sword",
             () -> new SwordItem(TIER, tool().attributes(SwordItem.createAttributes(TIER, 3, -2.4f))));
     public static final DeferredItem<PickaxeItem> PICKAXE = ITEMS.register("tidestar_pickaxe",
@@ -87,7 +87,7 @@ public final class TidestarGear {
     public static final DeferredItem<ShovelItem> SHOVEL = ITEMS.register("tidestar_shovel",
             () -> new ShovelItem(TIER, tool().attributes(ShovelItem.createAttributes(TIER, 1.5f, -3.0f))));
     public static final DeferredItem<HoeItem> HOE = ITEMS.register("tidestar_hoe",
-            () -> new HoeItem(TIER, tool().attributes(HoeItem.createAttributes(TIER, -5.0f, 0.0f))));
+            () -> new HoeItem(TIER, tool().attributes(HoeItem.createAttributes(TIER, -6.0f, 0.0f)))); // 1 damage, like every hoe
 
     public static final DeferredItem<SmithingTemplateItem> UPGRADE_TEMPLATE = ITEMS.register("tidestar_upgrade_smithing_template",
             () -> new SmithingTemplateItem(

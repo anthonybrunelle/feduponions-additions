@@ -148,6 +148,23 @@ public class TidestarTests {
         });
     }
 
+    /** The exact numbers shown in the tooltip (attack damage there is 1 + the modifiers). */
+    @GameTest(template = "empty")
+    public static void toolStats(GameTestHelper helper) {
+        String[] names = { "sword", "axe", "pickaxe", "shovel", "hoe" };
+        Item[] tools = { TidestarGear.SWORD.get(), TidestarGear.AXE.get(), TidestarGear.PICKAXE.get(),
+                TidestarGear.SHOVEL.get(), TidestarGear.HOE.get() };
+        double[] expected = { 10, 12, 8, 8.5, 1 };
+        for (int i = 0; i < tools.length; i++) {
+            double shown = 1 + attack(new ItemStack(tools[i]));
+            helper.assertTrue(Math.abs(shown - expected[i]) < 1e-6, "Tidestar " + names[i] + " should do " + expected[i] + ", got " + shown);
+        }
+        helper.assertTrue(TidestarGear.TIER.getSpeed() == 11.0f, "Mining speed should be 11");
+        helper.assertTrue(TidestarGear.TIER.getEnchantmentValue() == 18, "Tool enchantability should be 18");
+        helper.assertTrue(TidestarGear.ARMOR_MATERIAL.value().enchantmentValue() == 18, "Armor enchantability should be 18");
+        helper.succeed();
+    }
+
     private static double attack(ItemStack stack) {
         double[] total = { 0 };
         stack.forEachModifier(EquipmentSlot.MAINHAND, (attribute, modifier) -> {
