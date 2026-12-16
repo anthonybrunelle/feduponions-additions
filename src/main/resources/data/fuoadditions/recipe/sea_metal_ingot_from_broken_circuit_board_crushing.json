@@ -8,8 +8,8 @@
   ],
   "processing_time": 150,
   "results": [
-    { "id": "fuoadditions:crushed_raw_sea_metal" },
-    { "id": "fuoadditions:crushed_raw_sea_metal", "chance": 0.25 },
+    { "id": "fuoadditions:sea_metal_ingot" },
+    { "id": "fuoadditions:sea_metal_ingot", "chance": 0.25 },
     { "id": "create:experience_nugget", "chance": 0.25 }
   ]
 }

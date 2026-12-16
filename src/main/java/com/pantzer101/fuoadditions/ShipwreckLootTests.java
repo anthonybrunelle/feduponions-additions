@@ -40,7 +40,7 @@ public class ShipwreckLootTests {
     public static void treasureChestsHaveSeaLoot(GameTestHelper helper) {
         Set<Item> seen = rollMany(helper, "chests/shipwreck_treasure", 300);
         for (Item item : new Item[] { FedUpOnionsAdditions.SEA_METAL_INGOT.get(), FedUpOnionsAdditions.SEA_METAL_NUGGET.get(),
-                FedUpOnionsAdditions.RAW_SEA_METAL.get(), FedUpOnionsAdditions.SEA_GLASS_SHARD.get(), FedUpOnionsAdditions.TIDESTAR_NUGGET.get() }) {
+                FedUpOnionsAdditions.SEA_GLASS_SHARD.get(), FedUpOnionsAdditions.TIDESTAR_NUGGET.get() }) {
             helper.assertTrue(seen.contains(item), "300 shipwreck treasure chests never had " + item);
         }
         helper.assertTrue(seen.contains(net.minecraft.world.item.Items.IRON_INGOT), "The vanilla loot should still be there");
@@ -72,7 +72,7 @@ public class ShipwreckLootTests {
     @GameTest(template = "empty")
     public static void supplyChestsHaveSeaLoot(GameTestHelper helper) {
         Set<Item> seen = rollMany(helper, "chests/shipwreck_supply", 300);
-        for (Item item : new Item[] { FedUpOnionsAdditions.SEA_GLASS_SHARD.get(), FedUpOnionsAdditions.RAW_SEA_METAL.get(),
+        for (Item item : new Item[] { FedUpOnionsAdditions.SEA_GLASS_SHARD.get(), FedUpOnionsAdditions.SEA_METAL_INGOT.get(),
                 FedUpOnionsAdditions.SEA_METAL_NUGGET.get() }) {
             helper.assertTrue(seen.contains(item), "300 shipwreck supply chests never had " + item);
         }

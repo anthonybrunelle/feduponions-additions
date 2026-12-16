@@ -178,16 +178,13 @@ public class FedUpOnionsAdditions {
             IronBarsBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE).mapColor(MapColor.COLOR_CYAN));
     public static final DeferredItem<BlockItem> SEA_GLASS_PANE_ITEM = ITEMS.registerSimpleBlockItem("sea_glass_pane", SEA_GLASS_PANE);
 
-    // Metals: sea glass shards + iron → Raw Sea Metal → (smelt) Sea Metal Ingot → (+ nether star, amethyst) Tidestar Ingot
-    public static final DeferredItem<Item> RAW_SEA_METAL = ITEMS.registerSimpleItem("raw_sea_metal");
-    public static final DeferredItem<Item> CRUSHED_RAW_SEA_METAL = ITEMS.registerSimpleItem("crushed_raw_sea_metal");
+    // Metals, crafted straight into ingots: sea glass shards + iron nuggets → Sea Metal Ingot;
+    // sea metal ingots + echo shards + a nether star → Tidestar Ingot
     public static final DeferredItem<Item> SEA_METAL_INGOT = ITEMS.registerSimpleItem("sea_metal_ingot");
     public static final DeferredItem<Item> SEA_METAL_NUGGET = ITEMS.registerSimpleItem("sea_metal_nugget");
     public static final DeferredBlock<Block> SEA_METAL_BLOCK = BLOCKS.registerSimpleBlock("sea_metal_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_CYAN));
     public static final DeferredItem<BlockItem> SEA_METAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("sea_metal_block", SEA_METAL_BLOCK);
-    public static final DeferredItem<Item> RAW_TIDESTAR = ITEMS.registerSimpleItem("raw_tidestar");
-    public static final DeferredItem<Item> CRUSHED_RAW_TIDESTAR = ITEMS.registerSimpleItem("crushed_raw_tidestar");
     public static final DeferredItem<Item> TIDESTAR_INGOT = ITEMS.registerSimpleItem("tidestar_ingot", new Item.Properties().fireResistant());
     public static final DeferredItem<Item> TIDESTAR_NUGGET = ITEMS.registerSimpleItem("tidestar_nugget", new Item.Properties().fireResistant());
     public static final DeferredBlock<Block> TIDESTAR_BLOCK = BLOCKS.registerSimpleBlock("tidestar_block",
@@ -387,13 +384,9 @@ public class FedUpOnionsAdditions {
                 output.accept(SEA_GLASS_SHARD.get());
                 output.accept(SEA_GLASS_ITEM.get());
                 output.accept(SEA_GLASS_PANE_ITEM.get());
-                output.accept(RAW_SEA_METAL.get());
-                output.accept(CRUSHED_RAW_SEA_METAL.get());
                 output.accept(SEA_METAL_NUGGET.get());
                 output.accept(SEA_METAL_INGOT.get());
                 output.accept(SEA_METAL_BLOCK_ITEM.get());
-                output.accept(RAW_TIDESTAR.get());
-                output.accept(CRUSHED_RAW_TIDESTAR.get());
                 output.accept(TIDESTAR_NUGGET.get());
                 output.accept(TIDESTAR_INGOT.get());
                 output.accept(TIDESTAR_BLOCK_ITEM.get());

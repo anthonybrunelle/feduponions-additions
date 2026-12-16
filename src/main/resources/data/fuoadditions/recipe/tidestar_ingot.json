@@ -7,5 +7,5 @@
     { "item": "minecraft:echo_shard" }, { "item": "minecraft:echo_shard" },
     { "item": "minecraft:nether_star" }
   ],
-  "result": { "id": "fuoadditions:raw_tidestar", "count": 1 }
+  "result": { "id": "fuoadditions:tidestar_ingot", "count": 1 }
 }

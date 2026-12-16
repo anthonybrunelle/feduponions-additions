@@ -46,10 +46,26 @@ public class TidestoneTests {
         helper.assertTrue(recipe.get().value().getResultItem(helper.getLevel().registryAccess()).is(FedUpOnionsAdditions.SEA_GLASS_SHARD.get()),
                 "Crushing Tidestone doesn't give a Sea Glass Shard");
         var board = helper.getLevel().getRecipeManager()
-                .byKey(ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "crushed_raw_sea_metal_from_broken_circuit_board_crushing"));
+                .byKey(ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, "sea_metal_ingot_from_broken_circuit_board_crushing"));
         helper.assertTrue(board.isPresent(), "Create didn't load the Broken Circuit Board crushing recipe");
-        helper.assertTrue(board.get().value().getResultItem(helper.getLevel().registryAccess()).is(FedUpOnionsAdditions.CRUSHED_RAW_SEA_METAL.get()),
-                "Crushing a Broken Circuit Board doesn't give Crushed Raw Sea Metal");
+        helper.assertTrue(board.get().value().getResultItem(helper.getLevel().registryAccess()).is(FedUpOnionsAdditions.SEA_METAL_INGOT.get()),
+                "Crushing a Broken Circuit Board doesn't give a Sea Metal Ingot");
+        helper.succeed();
+    }
+
+    /** The metals are crafted straight into ingots, with no raw step to smelt. Checked by id so the ingredients can change. */
+    @GameTest(template = "empty")
+    public static void metalsCraftStraightIntoIngots(GameTestHelper helper) {
+        var level = helper.getLevel();
+        String[][] recipes = { { "sea_metal_ingot", "Sea Metal Ingot" }, { "tidestar_ingot", "Tidestar Ingot" } };
+        net.minecraft.world.item.Item[] results = { FedUpOnionsAdditions.SEA_METAL_INGOT.get(), FedUpOnionsAdditions.TIDESTAR_INGOT.get() };
+        for (int i = 0; i < recipes.length; i++) {
+            var recipe = level.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(FedUpOnionsAdditions.MODID, recipes[i][0]));
+            helper.assertTrue(recipe.isPresent(), "No crafting recipe for the " + recipes[i][1]);
+            helper.assertTrue(recipe.get().value().getType() == net.minecraft.world.item.crafting.RecipeType.CRAFTING
+                    && recipe.get().value().getResultItem(level.registryAccess()).is(results[i]),
+                    "The " + recipes[i][1] + " recipe should be a crafting recipe for the ingot");
+        }
         helper.succeed();
     }
 

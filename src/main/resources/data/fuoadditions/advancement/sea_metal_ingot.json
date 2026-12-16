@@ -1,5 +1,5 @@
 {
-  "parent": "fuoadditions:raw_sea_metal",
+  "parent": "fuoadditions:root",
   "display": {
     "icon": { "id": "fuoadditions:sea_metal_ingot" },
     "title": { "translate": "advancements.fuoadditions.sea_metal_ingot.title" },

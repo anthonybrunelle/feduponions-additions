@@ -1,5 +1,5 @@
 {
-  "parent": "fuoadditions:raw_tidestar",
+  "parent": "fuoadditions:sea_metal_ingot",
   "display": {
     "icon": { "id": "fuoadditions:tidestar_ingot" },
     "title": { "translate": "advancements.fuoadditions.tidestar_ingot.title" },
