@@ -41,8 +41,8 @@ public class BunkerGuard extends Monster {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 50.0)
                 .add(Attributes.ARMOR, 8.0)
-                .add(Attributes.ATTACK_DAMAGE, 7.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.23)
+                .add(Attributes.ATTACK_DAMAGE, 10.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.28)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }

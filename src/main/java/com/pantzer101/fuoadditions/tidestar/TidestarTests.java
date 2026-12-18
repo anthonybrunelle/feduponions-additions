@@ -207,4 +207,35 @@ public class TidestarTests {
         helper.assertTrue(dupe.isPresent() && dupe.get().value().getResultItem(level.registryAccess()).getCount() == 2, "The template should duplicate into 2");
         helper.succeed();
     }
+
+    /** The Tidal Wave hurts and throws back a nearby zombie, spares your wolf, then has to recharge. */
+    @GameTest(template = "empty_large")
+    public static void tidalWaveHitsMobsAndRecharges(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(7.5, 2, 7.5)));
+        ItemStack sword = new ItemStack(TidestarGear.SWORD.get());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sword);
+
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new net.minecraft.world.phys.Vec3(9.5, 2, 7.5));
+        var wolf = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.WOLF, new net.minecraft.world.phys.Vec3(5.5, 2, 7.5));
+        wolf.tame(player);
+        var far = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new net.minecraft.world.phys.Vec3(7.5, 2, 14.5));
+        double zombieX = zombie.getX();
+
+        var result = sword.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        helper.assertTrue(result.getResult().consumesAction(), "The wave should go off");
+        helper.assertTrue(TidestarSwordItem.cooldown(sword) == TidestarSwordItem.COOLDOWN_TICKS, "The wave should start recharging");
+        helper.assertFalse(sword.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(),
+                "The wave shouldn't go off while recharging");
+
+        // The crest rolls outward over a few ticks
+        helper.runAfterDelay(12, () -> {
+            helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "The nearby zombie should be hurt");
+            helper.assertTrue(zombie.getX() > zombieX + 0.3, "The zombie should be pushed away from the player");
+            helper.assertTrue(zombie.getX() < zombieX + 4, "The push shouldn't launch it");
+            helper.assertTrue(wolf.getHealth() == wolf.getMaxHealth(), "Your own wolf should be spared");
+            helper.assertTrue(far.getHealth() == far.getMaxHealth(), "A zombie out of range should be untouched");
+            helper.succeed();
+        });
+    }
 }

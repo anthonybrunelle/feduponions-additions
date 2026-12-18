@@ -42,6 +42,7 @@ public class FedUpOnionsAdditionsClient {
         // Home Key keybind
         container.getEventBus().addListener(HomeKeyClient::registerKeys);
         NeoForge.EVENT_BUS.addListener(HomeKeyClient::onClientTick);
+        container.getEventBus().addListener(HomeKeyClient::registerGuiLayers); // recharge bar while held
 
         // Workstation Satchel: station wheel and its key
         SatchelClient.init();

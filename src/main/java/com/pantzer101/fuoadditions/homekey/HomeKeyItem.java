@@ -1,9 +1,6 @@
 package com.pantzer101.fuoadditions.homekey;
 
-import java.util.List;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +11,6 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
@@ -48,18 +44,5 @@ public class HomeKeyItem extends Item {
     @Override
     public boolean isFoil(ItemStack stack) {
         return SyncHomePayload.clientHome != null;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        HomeLocation home = SyncHomePayload.clientHome;
-        if (home == null) {
-            tooltip.add(Component.translatable("tooltip.fuoadditions.home_key.unbound").withStyle(ChatFormatting.GRAY));
-            return;
-        }
-        BlockPos pos = home.pos().pos();
-        tooltip.add(Component.translatable("tooltip.fuoadditions.home_key.bound",
-                pos.getX(), pos.getY(), pos.getZ(), home.pos().dimension().location().toString())
-                .withStyle(ChatFormatting.GRAY));
     }
 }

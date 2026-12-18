@@ -86,7 +86,7 @@ public class TidestarArmorItem extends ArmorItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fuoadditions.tidestar_armor.bonus." + getType().getName())
-                .withStyle(ChatFormatting.AQUA));
+                .withStyle(ChatFormatting.GRAY));
     }
 
     @Override

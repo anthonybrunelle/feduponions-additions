@@ -7,7 +7,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
+import com.pantzer101.fuoadditions.tidestar.TidestarGear;
+import com.pantzer101.fuoadditions.tidestar.TidestarSwordItem;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
@@ -75,34 +79,56 @@ public final class StarfallClient {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
         if (player == null || minecraft.options.hideGui) return;
-        int cooldown = Math.max(heldCooldown(player.getMainHandItem()), heldCooldown(player.getOffhandItem()));
-        if (cooldown <= 0) return;
-        Component text = StarfallBowItem.rechargeMessage(cooldown);
+        Component text = rechargeText(player.getMainHandItem());
+        if (text == null) text = rechargeText(player.getOffhandItem());
+        if (text == null) return;
         Font font = minecraft.font;
         int width = font.width(text);
         int y = graphics.guiHeight() - Math.max(Math.max(minecraft.gui.leftHeight, minecraft.gui.rightHeight) + 9, 68);
         graphics.drawStringWithBackdrop(font, text, (graphics.guiWidth() - width) / 2, y - 4, width, 0xFFFFFFFF);
     }
 
-    private static boolean wasHoldingBow;
+    /** Whether a recharge bar (Star Shower or Tidal Wave) is on screen (so other bars can make room). */
+    public static boolean showingRecharge(Player player) {
+        return rechargeText(player.getMainHandItem()) != null || rechargeText(player.getOffhandItem()) != null;
+    }
 
-    /** Switching to the bow while the Star Shower is charged says so, like when the recharge ends. */
+    /** The recharge bar for a Starfall Bow or Tidestar Sword that's recharging, else null. */
+    @Nullable
+    private static Component rechargeText(ItemStack stack) {
+        if (stack.is(FedUpOnionsAdditions.STARFALL_BOW.get()) && StarfallBowItem.cooldown(stack) > 0) {
+            return StarfallBowItem.rechargeMessage(StarfallBowItem.cooldown(stack));
+        }
+        if (stack.is(TidestarGear.SWORD.get()) && TidestarSwordItem.cooldown(stack) > 0) {
+            return TidestarSwordItem.rechargeMessage(TidestarSwordItem.cooldown(stack));
+        }
+        return null;
+    }
+
+    /** The "Ready!" message for a charged bow or sword, else null. */
+    @Nullable
+    private static Component readyText(ItemStack stack) {
+        if (stack.is(FedUpOnionsAdditions.STARFALL_BOW.get()) && StarfallBowItem.cooldown(stack) <= 0) return StarfallBowItem.readyMessage();
+        if (stack.is(TidestarGear.SWORD.get()) && TidestarSwordItem.cooldown(stack) <= 0) return TidestarSwordItem.readyMessage();
+        return null;
+    }
+
+    private static Item wasHolding;
+
+    /** Switching to a charged bow or sword says so, like when the recharge ends. */
     public static void onClientTick(ClientTickEvent.Post event) {
         Player player = Minecraft.getInstance().player;
-        boolean holding = player != null && (isBow(player.getMainHandItem()) || isBow(player.getOffhandItem()));
-        if (holding && !wasHoldingBow
-                && heldCooldown(player.getMainHandItem()) <= 0 && heldCooldown(player.getOffhandItem()) <= 0) {
-            Minecraft.getInstance().gui.setOverlayMessage(StarfallBowItem.readyMessage(), false);
+        if (player == null) {
+            wasHolding = null;
+            return;
         }
-        wasHoldingBow = holding;
-    }
-
-    private static boolean isBow(ItemStack stack) {
-        return stack.is(FedUpOnionsAdditions.STARFALL_BOW.get());
-    }
-
-    private static int heldCooldown(ItemStack stack) {
-        return stack.is(FedUpOnionsAdditions.STARFALL_BOW.get()) ? StarfallBowItem.cooldown(stack) : 0;
+        ItemStack main = player.getMainHandItem();
+        Item holding = main.getItem();
+        if (holding != wasHolding) {
+            Component ready = readyText(main);
+            if (ready != null) Minecraft.getInstance().gui.setOverlayMessage(ready, false);
+        }
+        wasHolding = holding;
     }
 
     /** Zoom in while drawing, like a vanilla bow (vanilla only does it for its own bow). */

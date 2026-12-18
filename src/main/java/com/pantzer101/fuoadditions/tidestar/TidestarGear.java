@@ -78,8 +78,8 @@ public final class TidestarGear {
     public static final DeferredItem<TidestarArmorItem> BOOTS = armor("tidestar_boots", ArmorItem.Type.BOOTS);
 
     // Same attack/speed modifiers as the netherite tools; the tier adds two more damage
-    public static final DeferredItem<SwordItem> SWORD = ITEMS.register("tidestar_sword",
-            () -> new SwordItem(TIER, tool().attributes(SwordItem.createAttributes(TIER, 3, -2.4f))));
+    public static final DeferredItem<TidestarSwordItem> SWORD = ITEMS.register("tidestar_sword",
+            () -> new TidestarSwordItem(TIER, tool().attributes(SwordItem.createAttributes(TIER, 3, -2.4f))));
     public static final DeferredItem<PickaxeItem> PICKAXE = ITEMS.register("tidestar_pickaxe",
             () -> new PickaxeItem(TIER, tool().attributes(PickaxeItem.createAttributes(TIER, 1.0f, -2.8f))));
     public static final DeferredItem<AxeItem> AXE = ITEMS.register("tidestar_axe",
@@ -104,6 +104,7 @@ public final class TidestarGear {
 
     public static void register(IEventBus modEventBus) {
         ARMOR_MATERIALS.register(modEventBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(TidestarSwordItem::onLevelTick); // rolls Tidal Waves outward
     }
 
     private static DeferredItem<TidestarArmorItem> armor(String name, ArmorItem.Type type) {

@@ -38,7 +38,6 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import com.pantzer101.fuoadditions.crate.StorageCrateBlock;
 import com.pantzer101.fuoadditions.crate.StorageCrateBlockEntity;
@@ -314,8 +313,11 @@ public class FedUpOnionsAdditions {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STARFALL_COOLDOWN =
             DATA_COMPONENTS.registerComponentType("starfall_cooldown", builder -> builder
                     .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TIDAL_WAVE_COOLDOWN =
+            DATA_COMPONENTS.registerComponentType("tidal_wave_cooldown", builder -> builder
+                    .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredItem<StarfallBowItem> STARFALL_BOW = ITEMS.registerItem("starfall_bow", StarfallBowItem::new,
-            new Item.Properties().durability(1500).rarity(Rarity.EPIC).fireResistant()
+            new Item.Properties().durability(1500).fireResistant()
                     .component(DataComponents.UNBREAKABLE, new Unbreakable(true)));
     public static final DeferredHolder<EntityType<?>, EntityType<StarArrow>> STAR_ARROW = ENTITY_TYPES.register("star_arrow",
             () -> EntityType.Builder.<StarArrow>of(StarArrow::new, MobCategory.MISC)
